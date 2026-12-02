@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The 10-Minute Front Door Check for Insurance Agencies | Griffin Creative Labs</title>
+<meta name="description" content="A free, 10-minute self-check for insurance agencies: 20 yes/no questions on how you are found, answered, followed up with and booked. Get a score and a fix-first list.">
+<link rel="canonical" href="https://www.griffincreativelab.com/front-door-check-insurance-agencies.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Griffin Creative Labs">
+<meta property="og:title" content="The 10-Minute Front Door Check for Insurance Agencies">
+<meta property="og:description" content="A free, 10-minute self-check for insurance agencies: 20 yes/no questions on how you are found, answered, followed up with and booked. Get a score and a fix-first list.">
+<meta property="og:url" content="https://www.griffincreativelab.com/front-door-check-insurance-agencies.html">
+<meta property="og:image" content="https://www.griffincreativelab.com/images/logo-badge-griffin.webp">
+<meta name="twitter:card" content="summary">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --black: #080808; --white: #f0ece3; --orange: #ff4d00; --gray: #888; --card: #111; --border: #1e1e1e; }
+html { scroll-behavior: smooth; }
+body { font-family: 'DM Sans', sans-serif; background: var(--black); color: var(--white); overflow-x: hidden; }
+
+/* NAV */
+nav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; background: rgba(8,8,8,0.9); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+.logo { font-family: 'Bebas Neue', sans-serif; font-size: 28px; letter-spacing: 0.04em; }
+.logo span { color: var(--orange); }
+.nav-links { display: flex; gap: 32px; align-items: center; }
+.nav-links a { font-size: 13px; font-weight: 500; color: var(--gray); text-decoration: none; letter-spacing: 0.06em; text-transform: uppercase; transition: color 0.2s; }
+.nav-links a:hover { color: var(--white); }
+.nav-cta { padding: 8px 20px; background: var(--orange) !important; color: #fff !important; border-radius: 2px; }
+
+/* HERO */
+.hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 160px 40px 80px; position: relative; overflow: hidden; }
+.hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 60% at 60% 40%, rgba(255,77,0,0.07) 0%, transparent 70%); pointer-events: none; }
+.hero-logo { position: absolute; right: clamp(24px, 6vw, 110px); top: 41%; transform: translateY(-50%); width: clamp(240px, 31vw, 480px); height: auto; pointer-events: none; }
+.hero-tag { font-family: 'DM Mono', monospace; font-size: 12px; color: var(--orange); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 24px; }
+.hero h1 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(64px, 11vw, 150px); line-height: 0.92; letter-spacing: 0.01em; max-width: 920px; }
+.hero h1 .outline { -webkit-text-stroke: 1px var(--white); color: transparent; }
+.hero h1 .accent { color: var(--orange); }
+.hero-sub { font-size: 18px; color: var(--gray); max-width: 520px; line-height: 1.65; margin-top: 32px; font-weight: 300; }
+.hero-pitch { margin-top: 28px; padding: 16px 22px; background: var(--card); border: 1px solid var(--border); border-left: 3px solid var(--orange); max-width: 520px; font-size: 15px; line-height: 1.6; color: var(--white); font-weight: 400; }
+.hero-actions { display: flex; gap: 16px; margin-top: 40px; align-items: center; flex-wrap: wrap; }
+.btn-primary { padding: 16px 36px; background: var(--orange); color: #fff; font-size: 15px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; border: none; border-radius: 2px; cursor: pointer; text-decoration: none; transition: opacity 0.2s; display: inline-block; }
+.btn-primary:hover { opacity: 0.85; }
+.btn-ghost { padding: 16px 36px; background: transparent; color: var(--white); font-size: 15px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; border: 1px solid var(--border); border-radius: 2px; cursor: pointer; text-decoration: none; display: inline-block; }
+
+/* TICKER */
+.ticker { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 14px 0; overflow: hidden; white-space: nowrap; background: var(--card); }
+.ticker-inner { display: inline-flex; gap: 48px; animation: ticker 28s linear infinite; }
+.ticker-item { font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 0.06em; color: var(--gray); }
+.ticker-item span { color: var(--orange); margin-right: 48px; }
+@keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* SECTIONS */
+.section { padding: 100px 40px; max-width: 1200px; margin: 0 auto; }
+.sec-tag { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--orange); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 16px; display: block; }
+.sec-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(42px, 6vw, 72px); line-height: 1; letter-spacing: 0.02em; margin-bottom: 16px; }
+
+/* WHAT WE DELIVER */
+.deliver-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); margin-top: 48px; }
+.deliver-card { background: var(--black); padding: 36px 28px; position: relative; overflow: hidden; transition: background 0.2s; }
+.deliver-card:hover { background: var(--card); }
+.deliver-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--orange); transform: scaleX(0); transition: transform 0.3s; transform-origin: left; }
+.deliver-card:hover::before { transform: scaleX(1); }
+.deliver-num { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--orange); letter-spacing: 0.1em; margin-bottom: 16px; }
+.deliver-card h3 { font-family: 'Bebas Neue', sans-serif; font-size: 26px; letter-spacing: 0.03em; margin-bottom: 10px; }
+.deliver-card p { font-size: 13px; color: var(--gray); line-height: 1.7; font-weight: 300; }
+.deliver-tag { display: inline-block; margin-top: 12px; padding: 3px 10px; background: rgba(255,77,0,0.1); border: 1px solid rgba(255,77,0,0.2); border-radius: 999px; font-size: 11px; color: var(--orange); font-family: 'DM Mono', monospace; }
+
+/* PRICING */
+.pricing-section { background: var(--card); border-top: 1px solid var(--border); padding: 100px 40px; }
+.pricing-inner { max-width: 1200px; margin: 0 auto; }
+.pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); margin-top: 48px; }
+.pricing-grid.single { grid-template-columns: 1fr; max-width: 420px; }
+.price-card { background: var(--black); padding: 36px 24px; position: relative; }
+.price-card.featured { background: #0d0800; }
+.price-card.featured::before { content: 'MOST POPULAR'; position: absolute; top: -1px; left: 50%; transform: translateX(-50%); background: var(--orange); color: #fff; font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.1em; padding: 3px 14px; white-space: nowrap; }
+.price-name { font-family: 'Bebas Neue', sans-serif; font-size: 28px; letter-spacing: 0.04em; margin-bottom: 4px; }
+.price-desc { font-size: 12px; color: var(--gray); margin-bottom: 20px; font-weight: 300; line-height: 1.5; }
+.price-amount { font-family: 'Bebas Neue', sans-serif; font-size: 52px; line-height: 1; margin-bottom: 4px; }
+.price-amount span { font-family: 'DM Sans', sans-serif; font-size: 16px; font-weight: 300; color: var(--gray); }
+.price-period { font-size: 12px; color: var(--gray); margin-bottom: 24px; }
+.price-features { list-style: none; margin-bottom: 28px; }
+.price-features li { font-size: 13px; color: var(--gray); padding: 9px 0; border-bottom: 1px solid var(--border); display: flex; gap: 8px; align-items: flex-start; font-weight: 300; line-height: 1.5; }
+.price-features li::before { content: '✓'; color: var(--orange); font-weight: 700; font-size: 11px; flex-shrink: 0; margin-top: 2px; }
+.price-features li.highlight { color: var(--white); font-weight: 500; }
+.price-btn { width: 100%; padding: 12px; font-size: 14px; font-weight: 500; font-family: 'DM Sans', sans-serif; letter-spacing: 0.04em; text-transform: uppercase; border-radius: 2px; cursor: pointer; text-decoration: none; display: block; text-align: center; transition: all 0.15s; }
+.price-btn-outline { background: transparent; color: var(--white); border: 1px solid var(--border); }
+.price-btn-outline:hover { border-color: var(--gray); }
+.price-btn-filled { background: var(--orange); color: #fff; border: none; }
+.price-btn-filled:hover { opacity: 0.85; }
+.pricing-note { margin-top: 28px; font-size: 13px; color: var(--gray); font-weight: 300; max-width: 640px; }
+
+/* WHY IT WORKS */
+.math-box { background: var(--black); border: 1px solid var(--border); padding: 40px; margin-top: 40px; }
+.math-row { display: flex; justify-content: space-between; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--border); font-size: 15px; }
+.math-row:last-child { border-bottom: none; }
+.math-row .label { color: var(--gray); font-weight: 300; }
+.math-row .value { font-family: 'Bebas Neue', sans-serif; font-size: 24px; color: var(--orange); letter-spacing: 0.02em; }
+.math-row.total .value { color: var(--white); }
+
+/* HOW IT WORKS */
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); margin-top: 48px; }
+.step { background: var(--black); padding: 36px 28px; }
+.step-num { font-family: 'Bebas Neue', sans-serif; font-size: 56px; color: var(--border); line-height: 1; margin-bottom: 16px; }
+.step h4 { font-size: 15px; font-weight: 500; margin-bottom: 10px; }
+.step p { font-size: 13px; color: var(--gray); line-height: 1.7; font-weight: 300; }
+
+/* ADD-ONS */
+.addons-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); margin-top: 48px; }
+.addon { background: var(--black); padding: 28px; }
+.addon h4 { font-size: 15px; font-weight: 500; margin-bottom: 6px; }
+.addon p { font-size: 13px; color: var(--gray); font-weight: 300; line-height: 1.6; margin-bottom: 14px; }
+.addon-price { font-family: 'Bebas Neue', sans-serif; font-size: 28px; color: var(--orange); }
+.addon-price span { font-family: 'DM Sans', sans-serif; font-size: 13px; color: var(--gray); font-weight: 300; }
+
+/* CTA */
+.cta-section { padding: 120px 40px; text-align: center; position: relative; }
+.cta-section::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 80% at 50% 50%, rgba(255,77,0,0.05) 0%, transparent 70%); pointer-events: none; }
+.cta-section h2 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(48px, 8vw, 96px); line-height: 0.95; max-width: 760px; margin: 0 auto 24px; }
+.cta-section h2 .outline { -webkit-text-stroke: 1px rgba(240,236,227,0.25); color: transparent; }
+.cta-section p { font-size: 17px; color: var(--gray); margin-bottom: 48px; font-weight: 300; }
+
+/* FOOTER */
+footer { border-top: 1px solid var(--border); padding: 40px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+footer p { font-size: 13px; color: #2e2e2e; }
+
+@media(max-width: 900px) {
+  nav { padding: 16px 20px; }
+  .nav-links { display: none; }
+  
+  .hero { padding: 150px 20px 60px; }
+  .hero-logo { position: static; transform: none; order: 10; width: 220px; margin-top: 44px; }
+  .section { padding: 60px 20px; }
+  .deliver-grid { grid-template-columns: 1fr; }
+  .pricing-section { padding: 60px 20px; }
+  .pricing-grid { grid-template-columns: 1fr 1fr; }
+  .steps { grid-template-columns: 1fr 1fr; }
+  .addons-grid { grid-template-columns: 1fr; }
+  .cta-section { padding: 80px 20px; }
+  footer { padding: 24px 20px; }
+}
+@media(max-width: 600px) {
+  .pricing-grid { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: 1fr; }
+  
+}
+
+/* LIFE: motion, hero card, path, faq */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+@keyframes heroIn { from { opacity: 0; transform: translateY(calc(-50% + 22px)); } to { opacity: 1; transform: translateY(-50%); } }
+@keyframes drift { 0% { transform: translate(0,0) scale(1); } 50% { transform: translate(-3%, 4%) scale(1.08); } 100% { transform: translate(0,0) scale(1); } }
+@keyframes barfill { from { width: 0; } to { width: var(--w); } }
+@keyframes draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(255,77,0,.45); } 50% { box-shadow: 0 0 0 10px rgba(255,77,0,0); } }
+.hero-bg { animation: drift 16s ease-in-out infinite; }
+.hero-tag, .hero h1, .hero-sub, .hero-pitch, .hero-actions { opacity: 0; animation: fadeUp .8s ease forwards; }
+.hero-tag { animation-delay: .05s; } .hero h1 { animation-delay: .15s; } .hero-sub { animation-delay: .35s; } .hero-pitch { animation-delay: .5s; } .hero-actions { animation-delay: .65s; }
+.btn-primary, .btn-ghost, .price-btn { transition: transform .18s ease, opacity .2s, border-color .2s, box-shadow .2s; }
+.btn-primary:hover, .price-btn-filled:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(255,77,0,.28); opacity: 1; }
+.btn-ghost:hover { border-color: var(--orange); transform: translateY(-2px); }
+.price-card { transition: background .25s, transform .25s; }
+.price-card:hover { background: #0e0e0e; transform: translateY(-4px); }
+.price-card.featured:hover { background: #130a02; }
+.step { transition: background .25s; } .step:hover { background: var(--card); }
+.step:hover .step-num { color: var(--orange); } .step-num { transition: color .3s; }
+.addon { transition: background .25s; } .addon:hover { background: var(--card); }
+.hero-visual { position: absolute; right: clamp(24px, 6vw, 110px); top: 46%; transform: translateY(-50%); width: clamp(290px, 30vw, 430px); background: linear-gradient(160deg, #141414, #0b0b0b); border: 1px solid var(--border); border-top: 2px solid var(--orange); padding: 24px 26px; box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 60px rgba(255,77,0,.06); opacity: 0; animation: heroIn 1s ease .5s forwards; }
+.sc-head { display: flex; justify-content: space-between; align-items: center; font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--gray); margin-bottom: 18px; }
+.sc-tag { color: var(--orange); border: 1px solid rgba(255,77,0,.35); border-radius: 999px; padding: 2px 10px; }
+.sc-row { display: grid; grid-template-columns: 92px 1fr 30px; gap: 12px; align-items: center; padding: 9px 0; font-size: 13px; }
+.sc-row span { color: var(--white); font-weight: 500; } .sc-row b { font-family: 'DM Mono', monospace; font-weight: 500; font-size: 12px; color: var(--gray); text-align: right; }
+.sc-bar { height: 6px; background: #1c1c1c; border-radius: 999px; overflow: hidden; }
+.sc-bar i { display: block; height: 100%; width: var(--w); background: linear-gradient(90deg, #ff4d00, #ff8a4d); border-radius: 999px; animation: barfill 1.4s cubic-bezier(.2,.7,.2,1) .9s backwards; }
+.sc-fix { margin-top: 16px; padding: 12px 14px; background: rgba(255,77,0,.07); border: 1px solid rgba(255,77,0,.22); font-size: 12.5px; line-height: 1.55; color: var(--white); }
+.sc-fix small { display: block; font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--orange); margin-bottom: 4px; }
+.sc-foot { margin-top: 14px; font-size: 11px; color: #5a5a5a; line-height: 1.5; }
+.path { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; margin-top: 56px; position: relative; }
+.path::before { content: ''; position: absolute; left: 10%; right: 10%; top: 22px; height: 2px; background: linear-gradient(90deg, var(--orange), rgba(255,77,0,.15)); transform-origin: left; transform: scaleX(0); }
+.path.in::before { animation: draw 1.6s ease .2s forwards; }
+.path-node { text-align: center; padding: 0 10px; position: relative; }
+.path-dot { width: 46px; height: 46px; margin: 0 auto 16px; border-radius: 50%; background: var(--black); border: 2px solid var(--orange); display: flex; align-items: center; justify-content: center; font-family: 'Bebas Neue', sans-serif; font-size: 22px; color: var(--orange); position: relative; z-index: 1; }
+.path.in .path-dot { animation: pulse 2.4s ease-in-out infinite; }
+.path-node h4 { font-size: 15px; font-weight: 500; margin-bottom: 6px; }
+.path-node p { font-size: 12.5px; color: var(--gray); font-weight: 300; line-height: 1.6; }
+.faq { max-width: 820px; margin-top: 40px; border-top: 1px solid var(--border); }
+.faq details { border-bottom: 1px solid var(--border); }
+.faq summary { cursor: pointer; list-style: none; padding: 22px 40px 22px 0; font-size: 17px; font-weight: 500; position: relative; transition: color .2s; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: '+'; position: absolute; right: 6px; top: 50%; transform: translateY(-50%); font-family: 'DM Mono', monospace; font-size: 22px; color: var(--orange); transition: transform .25s; }
+.faq details[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+.faq summary:hover { color: var(--orange); }
+.faq .ans { padding: 0 40px 24px 0; font-size: 15px; color: var(--gray); font-weight: 300; line-height: 1.75; }
+.sticky-cta { display: none; }
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.in { opacity: 1; transform: none; }
+@media(max-width: 900px) {
+  .hero-visual { position: relative; right: auto; top: auto; transform: none; width: 100%; max-width: 440px; margin-top: 44px; animation-name: fadeUp; }
+  .path { grid-template-columns: 1fr; gap: 28px; margin-top: 40px; }
+  .path::before { left: 22px; right: auto; top: 22px; bottom: 22px; width: 2px; height: auto; transform-origin: top; transform: scaleY(0); }
+  .path.in::before { animation: drawy 1.6s ease .2s forwards; }
+  .path-node { display: grid; grid-template-columns: 46px 1fr; gap: 16px; text-align: left; padding: 0; }
+  .path-dot { margin: 0; }
+  .sticky-cta { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: rgba(8,8,8,.94); backdrop-filter: blur(10px); border-top: 1px solid var(--border); }
+  .sticky-cta a { display: block; text-align: center; padding: 14px; background: var(--orange); color: #fff; font-weight: 500; font-size: 14px; letter-spacing: .04em; text-transform: uppercase; text-decoration: none; border-radius: 2px; }
+  body { padding-bottom: 72px; }
+}
+@keyframes drawy { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .hero-tag, .hero h1, .hero-sub, .hero-pitch, .hero-actions, .hero-visual, .reveal { opacity: 1 !important; }
+  .reveal { transform: none !important; }
+  .path::before { transform: none !important; }
+}
+/* ASSESSMENT TWO-UP + SMALL PRINT */
+.two-up { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); margin-top: 48px; max-width: 880px; }
+.two-up .price-card { padding: 36px 32px; }
+.pricing-inner .small { font-size: 13px; color: var(--gray); font-weight: 300; max-width: 720px; margin-top: 24px; line-height: 1.7; }
+.limits { background: var(--card); border: 1px solid var(--border); border-left: 3px solid var(--orange); padding: 24px 28px; margin-top: 40px; max-width: 760px; font-size: 14px; color: var(--gray); line-height: 1.75; font-weight: 300; }
+.limits strong { color: var(--white); font-weight: 500; }
+.niche-links { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); margin-top: 40px; }
+.niche-links a { background: var(--black); padding: 36px 32px; text-decoration: none; color: var(--white); display: block; transition: background .2s; }
+.niche-links a:hover { background: var(--card); }
+.niche-links h3 { font-family: 'Bebas Neue', sans-serif; font-size: 32px; letter-spacing: .04em; margin-bottom: 10px; }
+.niche-links p { font-size: 14px; color: var(--gray); font-weight: 300; line-height: 1.7; margin-bottom: 14px; }
+.niche-links .go { font-family: 'DM Mono', monospace; font-size: 12px; color: var(--orange); letter-spacing: .08em; text-transform: uppercase; }
+.cta-sub { font-size: 14px; color: var(--gray); margin-top: 22px; }
+.cta-sub a { color: var(--white); }
+.price-tier { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--orange); letter-spacing: .1em; text-transform: uppercase; margin-bottom: 12px; display: block; }
+.price-card.featured::before { content: 'RECOMMENDED'; }
+.price-btn + .price-btn { margin-top: 10px; }
+.addon .price-btn { margin-top: 12px; } .addon .price-btn + .price-btn { margin-top: 10px; }
+.deliver-grid.four { grid-template-columns: repeat(4, 1fr); }
+@media(max-width: 1100px) { .deliver-grid.four { grid-template-columns: repeat(2, 1fr); } }
+@media(max-width: 900px) { .deliver-grid.four { grid-template-columns: 1fr; } .two-up { grid-template-columns: 1fr; } .niche-links { grid-template-columns: 1fr; } }
+</style>
+
+<style>
+.fdc { max-width: 820px; margin: 0 auto; padding: 130px 24px 90px; }
+.fdc h1 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(44px, 7vw, 76px); line-height: .95; letter-spacing: .02em; margin: 10px 0 18px; }
+.fdc .lede { font-size: 18px; line-height: 1.7; color: var(--gray); font-weight: 300; max-width: 640px; margin-bottom: 14px; }
+.fdc .meta { font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--gray); margin-bottom: 40px; }
+.fdc .area { margin-top: 44px; }
+.fdc .area h2 { font-family: 'Bebas Neue', sans-serif; font-size: 34px; letter-spacing: .04em; margin-bottom: 4px; }
+.fdc .area .blurb { color: var(--gray); font-weight: 300; margin-bottom: 18px; }
+.fdc .q { background: var(--card); border: 1px solid var(--border); padding: 18px 20px; margin-bottom: 10px; }
+.fdc .q p { font-size: 15.5px; line-height: 1.6; color: var(--white); margin-bottom: 12px; }
+.fdc .opts { display: flex; gap: 10px; flex-wrap: wrap; }
+.fdc .opts label { cursor: pointer; }
+.fdc .opts input { position: absolute; opacity: 0; pointer-events: none; }
+.fdc .opts span { display: inline-block; padding: 9px 18px; border: 1px solid var(--border); font-size: 14px; color: var(--gray); border-radius: 2px; transition: all .15s; }
+.fdc .opts input:checked + span.y { background: var(--orange); border-color: var(--orange); color: #fff; }
+.fdc .opts input:checked + span.n { background: #1b1b1b; border-color: var(--gray); color: var(--white); }
+.fdc .opts input:focus-visible + span { outline: 2px solid var(--white); outline-offset: 2px; }
+.fdc .bar { position: sticky; bottom: 0; background: rgba(8,8,8,.95); border-top: 1px solid var(--border); padding: 14px 0; margin-top: 30px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.fdc .bar .count { font-family: 'DM Mono', monospace; font-size: 13px; color: var(--gray); }
+.fdc button.go { background: var(--orange); color: #fff; border: 0; padding: 14px 26px; font-weight: 500; font-size: 14px; letter-spacing: .05em; text-transform: uppercase; cursor: pointer; border-radius: 2px; font-family: 'DM Sans', sans-serif; }
+.fdc button.go:disabled { background: #2a2a2a; color: #777; cursor: not-allowed; }
+.fdc .result { display: none; margin-top: 40px; border: 1px solid var(--border); border-left: 3px solid var(--orange); background: var(--card); padding: 32px 28px; }
+.fdc .result.show { display: block; }
+.fdc .total { font-family: 'Bebas Neue', sans-serif; font-size: 96px; line-height: 1; color: var(--orange); }
+.fdc .total small { font-size: 36px; color: var(--gray); }
+.fdc .band { font-size: 17px; margin: 6px 0 24px; }
+.fdc .area-row { margin-bottom: 14px; }
+.fdc .area-row .lab { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 6px; }
+.fdc .area-row .track { height: 8px; background: #222; }
+.fdc .area-row .fill { height: 8px; background: var(--orange); width: 0; transition: width .8s ease; }
+.fdc .fixes { margin: 26px 0 8px; padding-left: 20px; }
+.fdc .fixes li { margin-bottom: 12px; line-height: 1.6; font-size: 15.5px; }
+.fdc .fixes li em { font-style: normal; font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--orange); display: block; }
+.fdc .email-box { margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--border); }
+.fdc .email-box h3 { font-family: 'Bebas Neue', sans-serif; font-size: 28px; letter-spacing: .04em; margin-bottom: 6px; }
+.fdc .email-box p { color: var(--gray); font-weight: 300; margin-bottom: 14px; font-size: 15px; }
+.fdc .email-box form { display: flex; gap: 10px; flex-wrap: wrap; }
+.fdc .email-box input[type=text], .fdc .email-box input[type=email] { flex: 1 1 200px; background: #0e0e0e; border: 1px solid var(--border); color: var(--white); padding: 13px 14px; font-size: 15px; font-family: 'DM Sans', sans-serif; border-radius: 2px; }
+.fdc .hp { position: absolute; left: -9999px; }
+.fdc .msg { margin-top: 12px; font-size: 14px; }
+.fdc .next { margin-top: 34px; background: var(--black); border: 1px solid var(--border); padding: 28px; }
+.fdc .next h3 { font-family: 'Bebas Neue', sans-serif; font-size: 30px; letter-spacing: .04em; margin-bottom: 8px; }
+.fdc .next p { color: var(--gray); font-weight: 300; line-height: 1.7; margin-bottom: 18px; }
+.fdc .next .btns { display: flex; gap: 12px; flex-wrap: wrap; }
+.fdc .next .btns a { display: inline-block; padding: 14px 24px; font-size: 14px; font-weight: 500; letter-spacing: .05em; text-transform: uppercase; text-decoration: none; border-radius: 2px; }
+.fdc .next .buy { background: var(--orange); color: #fff; }
+.fdc .next .book { border: 1px solid var(--border); color: var(--white); }
+.fdc .fine { margin-top: 26px; font-size: 13px; color: var(--gray); line-height: 1.7; font-weight: 300; }
+@media (max-width: 600px) { .fdc .total { font-size: 76px; } }
+</style>
+</head>
+<body>
+<nav>
+  <a href="/" class="logo" style="text-decoration:none;color:inherit;display:flex;align-items:center;gap:10px;"><img src="/images/logo-badge-griffin.webp" width="40" height="40" alt="Griffin Creative Labs" style="border-radius:50%;display:block;"><span style="color:inherit;">GRIFFIN<span style="color:var(--orange);">CREATIVE</span></span></a>
+  <div class="nav-links">
+    <a href="/#assessment">Assessment</a>
+    <a href="/#fixes">Monthly Services</a>
+    <a href="/#who">Who It's For</a>
+    <a href="#contact" class="nav-cta">Book a Call</a>
+  </div>
+</nav>
+<main class="fdc">
+  <span class="sec-tag">// Free self-check</span>
+  <h1>THE 10-MINUTE<br>FRONT DOOR CHECK</h1>
+  <p class="lede">Twenty yes or no questions about how people find, reach and book with your agency. Do it on your phone, ideally standing at the front desk. You get a score out of 100 and a list of what to fix first.</p>
+  <p class="meta">Free · 10 minutes · Nothing is saved unless you ask us to email it to you</p>
+  <form id="fdc-form" novalidate>
+<section class="area"><h2>Found</h2><p class="blurb">Can people who are looking for you find you?</p><div class="q"><p>1. Search &quot;insurance agency&quot; plus your city on your phone. Does your agency show up on the first screen (the map or a listing)?</p><div class="opts"><label><input type="radio" name="q0" value="1" required><span class="y">Yes</span></label><label><input type="radio" name="q0" value="0"><span class="n">No or not sure</span></label></div></div><div class="q"><p>2. Your Google profile shows today's correct hours, phone number and address.</p><div class="opts"><label><input type="radio" name="q1" value="1" required><span class="y">Yes</span></label><label><input type="radio" name="q1" value="0"><span class="n">No or not sure</span></label></div></div><div class="q"><p>3. Your Google profile lists the lines of coverage you write and has at least 10 photos of your real office and team.</p><div class="opts"><label><input type="radio" name="q2" value="1" required><span class="y">Yes</span></label><label><input type="radio" name="q2" value="0"><span class="n">No or not sure</span></label></div></div><div class="q"><p>4. Your website title and first headline say what you write and where (for example, &quot;Independent Insurance Agency in Salem, OR&quot;).</p><div class="opts"><label><input type="radio" name="q3" value="1" required><span class="y">Yes</span></label><label><input type="radio" name="q3" value="0"><span class="n">No or not sure</span></label></div></div><div class="q"><p>5. You have posted an update or photo on your Google profile in the last 60 days.</p><div class="opts"><label><input type="radio" name="q4" value="1" required><span class="y">Yes</span></label><label><input type="radio" name="q4" value="0"><span class="n">No or not sure</span></label></div></div></section>
+<section class="area"><h2>Answered</h2><p class="blurb">When someone reaches out, do they get a response?</p><div class="q"><p>6. Call your main number at lunchtime. Does a person answer, or do you get a clear message with another way to reach the agency?</p><div class="opts"><label><input type="radio" name="q5" value="1" required><span class="y">Yes</span></label><label><input type="radio" name="q5" value="0"><span class="n">No or not sure</span></label></div></div><div class="q"><p>7. Call after hours. Does the message tell callers what to do (claims line, how to request a quote)?</p><div class="opts"><label><input type="radio" name="q6" value="1" required><span class="y">Yes</span></label><label><input type="radio" name="q6" value="0"><span class="n">No or not sure</span></label></div></div><div class="q"><p>8. A missed call gets a call back or a text the same business day.</p><div class="opts"><label><input type="radio" name="q7" value="1" required><span class="y">Yes</span></label><label><input type="radio" name="q7" value="0"><span class="n">No or not sure</span></label></div></div><div class="q"><p>9. On your phone, tapping the phone number on your website starts a call.</p><div class="opts"><label><input type="radio" name="q8" value="1" required><span class="y">Yes</span></label><label><input type="radio" name="q8" value="0"><span class="n">No or not sure</span></label></div></div><div class="q"><p>10. Request a quote through your website. Do you get a reply within one business day?</p><div class="opts"><label><input type="radio" name="q9" value="1" required><span class="y">Yes</span></label><label><input type="radio" name="q9" value="0"><span class="n">No or not sure</span></label></div></div></section>
+<section class="area"><h2>Followed up</h2><p class="blurb">Does anyone who does not book, or who has gone quiet, hear from you?</p><div class="q"><p>11. Quotes that do not close get a follow-up within three days and again about two weeks later.</p><div class="opts"><label><input type="radio" name="q10" value="1" required><span class="y">Yes</span></label><label><input type="radio" name="q10" value="0"><span class="n">No or not sure</span></label></div></div><div class="q"><p>12. Clients get a renewal check-in 60 to 30 days before their policy renews.</p><div class="opts"><label><input type="radio" name="q11" value="1" required><span class="y">Yes</span></label><label><input type="radio" name="q11" value="0"><span class="n">No or not sure</span></label></div></div><div class="q"><p>13. Clients are asked for a Google review after a good experience (a smooth claim or a new policy).</p><div class="opts"><label><input type="radio" name="q12" value="1" required><span class="y">Yes</span></label><label><input type="radio" name="q12" value="0"><span class="n">No or not sure</span></label></div></div><div class="q"><p>14. Every Google review gets a reply within a week, without revealing any client or policy details.</p><div class="opts"><label><input type="radio" name="q13" value="1" required><span class="y">Yes</span></label><label><input type="radio" name="q13" value="0"><span class="n">No or not sure</span></label></div></div><div class="q"><p>15. One named person is responsible for these follow-ups and checks them every week.</p><div class="opts"><label><input type="radio" name="q14" value="1" required><span class="y">Yes</span></label><label><input type="radio" name="q14" value="0"><span class="n">No or not sure</span></label></div></div></section>
+<section class="area"><h2>Turns into a booking</h2><p class="blurb">Can a person who is ready actually book?</p><div class="q"><p>16. On your phone, a visitor can request a quote from your website in under two minutes.</p><div class="opts"><label><input type="radio" name="q15" value="1" required><span class="y">Yes</span></label><label><input type="radio" name="q15" value="0"><span class="n">No or not sure</span></label></div></div><div class="q"><p>17. One page on your site lists the lines of coverage you write and the states you are licensed in.</p><div class="opts"><label><input type="radio" name="q16" value="1" required><span class="y">Yes</span></label><label><input type="radio" name="q16" value="0"><span class="n">No or not sure</span></label></div></div><div class="q"><p>18. Your site explains what to expect when someone becomes a client: how quoting works and how long it takes.</p><div class="opts"><label><input type="radio" name="q17" value="1" required><span class="y">Yes</span></label><label><input type="radio" name="q17" value="0"><span class="n">No or not sure</span></label></div></div><div class="q"><p>19. Claims help is easy to find on your site: who to call and when.</p><div class="opts"><label><input type="radio" name="q18" value="1" required><span class="y">Yes</span></label><label><input type="radio" name="q18" value="0"><span class="n">No or not sure</span></label></div></div><div class="q"><p>20. You know how many quotes you gave and how many policies you bound last month, and where those leads came from.</p><div class="opts"><label><input type="radio" name="q19" value="1" required><span class="y">Yes</span></label><label><input type="radio" name="q19" value="0"><span class="n">No or not sure</span></label></div></div></section>
+    <div class="bar"><span class="count" id="fdc-count">0 of 20 answered</span><button class="go" id="fdc-go" type="submit" disabled>Show my score</button></div>
+  </form>
+
+  <section class="result" id="fdc-result" aria-live="polite">
+    <div class="total" id="fdc-total"></div>
+    <div class="band" id="fdc-band"></div>
+    <div id="fdc-areas"></div>
+    <h3 id="fdc-fixhead" style="font-family:'Bebas Neue',sans-serif;font-size:30px;letter-spacing:.04em;margin-top:26px;">FIX THESE FIRST</h3>
+    <ol class="fixes" id="fdc-fixes"></ol>
+    <div class="email-box">
+      <h3>EMAIL ME THIS</h3>
+      <p>We will email your score and the full list of fixes, so you can hand it to your team. One email, not a mailing list.</p>
+      <form id="fdc-email" novalidate>
+        <input type="text" name="name" placeholder="Your name" autocomplete="name" required>
+        <input type="email" name="email" placeholder="Your email" autocomplete="email" required>
+        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="go" type="submit">Email it to me</button>
+      </form>
+      <div class="msg" id="fdc-msg"></div>
+    </div>
+    <div class="next">
+      <h3>WANT IT DONE PROPERLY?</h3>
+      <p>This is a self-check. Our Practice Assessment does it for you: we review your agency from the outside, score it the same way every time, and hand you a ranked 30-day roadmap. $397, delivered in about 3 business days.</p>
+      <div class="btns"><a class="buy" href="https://buy.stripe.com/4gMbJ38gD3Y14ocbnRbII0c" target="_blank" rel="noopener">Buy Now &rarr;</a><a class="book" href="https://calendly.com/hello-griffincreativelab/15-minute-phone-call" target="_blank" rel="noopener">Book a Call First &rarr;</a></div>
+    </div>
+  </section>
+
+  <p class="fine">This check is a quick self-review, not a certified audit, and it is not legal, medical, tax or insurance advice. The score is for your own use. It does not ask for, and we do not want, any client records or personal information about your clients.</p>
+</main>
+<footer>
+  <div class="logo" style="font-size:20px;display:flex;align-items:center;gap:10px;"><img src="/images/logo-badge-griffin.webp" width="44" height="44" alt="" style="border-radius:50%;display:block;"><span>GRIFFIN<span style="color:var(--orange);">CREATIVE</span></span></div>
+  <p>© 2026 Griffin Creative Labs. All rights reserved.</p>
+  <p>Dental practices and insurance agencies in Oregon, California and Hawaii.</p>
+  <p style="margin-top:14px;font-size:13px;">
+    <a href="/dentists.html" style="color:var(--gray);text-decoration:none;">For dental practices</a> &nbsp;·&nbsp;
+    <a href="/insurance-agencies.html" style="color:var(--gray);text-decoration:none;">For insurance agencies</a> &nbsp;·&nbsp;
+    <a href="/outfitters.html" style="color:var(--gray);text-decoration:none;">Marketing for elk outfitters</a> &nbsp;·&nbsp;
+    <a href="/terms.html" style="color:var(--gray);text-decoration:none;">Terms</a>
+  </p>
+</footer>
+
+<script>
+(function () {
+  var NICHE = "insurance";
+  var Q = [{"i":0,"a":"found","q":"Search \"insurance agency\" plus your city on your phone. Does your agency show up on the first screen (the map or a listing)?","fix":"Fill out your Google Business Profile fully (lines of coverage, photos, hours) and make sure your website title says what you write and where."},{"i":1,"a":"found","q":"Your Google profile shows today's correct hours, phone number and address.","fix":"Open your Google profile and correct the hours, phone and address. Add holiday hours before each holiday."},{"i":2,"a":"found","q":"Your Google profile lists the lines of coverage you write and has at least 10 photos of your real office and team.","fix":"Add each line you write (home, auto, business, life, and so on) to the profile and upload 10 real photos of your office and team."},{"i":3,"a":"found","q":"Your website title and first headline say what you write and where (for example, \"Independent Insurance Agency in Salem, OR\").","fix":"Change your homepage title and headline to include \"insurance agency\", your city and your main lines, in plain words."},{"i":4,"a":"found","q":"You have posted an update or photo on your Google profile in the last 60 days.","fix":"Post one short update or photo to your Google profile each month: a renewal reminder tip, a team photo or a holiday hours note."},{"i":5,"a":"answered","q":"Call your main number at lunchtime. Does a person answer, or do you get a clear message with another way to reach the agency?","fix":"Make sure lunchtime calls reach a person or a message that gives a callback time and a text or web option."},{"i":6,"a":"answered","q":"Call after hours. Does the message tell callers what to do (claims line, how to request a quote)?","fix":"Update your after-hours message: the claims number for your carriers, how to request a quote, and when you will call back."},{"i":7,"a":"answered","q":"A missed call gets a call back or a text the same business day.","fix":"Keep a missed-call list and return every one the same day. Do not put policy or account details in a text."},{"i":8,"a":"answered","q":"On your phone, tapping the phone number on your website starts a call.","fix":"Turn the phone number on your website into a tap-to-call link and add a call button at the top of the mobile page."},{"i":9,"a":"answered","q":"Request a quote through your website. Do you get a reply within one business day?","fix":"Test your quote request form this week. Make sure it reaches a real inbox that someone checks daily and gets a same-day acknowledgement."},{"i":10,"a":"followed","q":"Quotes that do not close get a follow-up within three days and again about two weeks later.","fix":"Log every open quote and follow up twice: once at three days and once at two weeks, by phone or short email."},{"i":11,"a":"followed","q":"Clients get a renewal check-in 60 to 30 days before their policy renews.","fix":"Send a short check-in 60 days before each renewal: ask if anything has changed and offer a quick review. Do not quote rates by email."},{"i":12,"a":"followed","q":"Clients are asked for a Google review after a good experience (a smooth claim or a new policy).","fix":"Send your Google review link to clients after a smooth claim or a new policy, with one reminder a week later."},{"i":13,"a":"followed","q":"Every Google review gets a reply within a week, without revealing any client or policy details.","fix":"Reply to every review in one or two sentences. Never mention a policy, claim or account detail; thank them and invite them to call."},{"i":14,"a":"followed","q":"One named person is responsible for these follow-ups and checks them every week.","fix":"Name one person for follow-ups and give them a 15-minute weekly slot to work through open quotes, renewals and reviews."},{"i":15,"a":"converts","q":"On your phone, a visitor can request a quote from your website in under two minutes.","fix":"Try it from your own phone. Cut the form to name, phone, email and the line they need, and put the button at the top."},{"i":16,"a":"converts","q":"One page on your site lists the lines of coverage you write and the states you are licensed in.","fix":"Add one page that lists every line you write, the carriers you represent, and the states where you are licensed."},{"i":17,"a":"converts","q":"Your site explains what to expect when someone becomes a client: how quoting works and how long it takes.","fix":"Add a short \"how it works\" section: what you will ask for, how long a quote takes and what happens after they say yes."},{"i":18,"a":"converts","q":"Claims help is easy to find on your site: who to call and when.","fix":"Add a claims help section with your carriers' claims numbers and what to do first after an accident or loss."},{"i":19,"a":"converts","q":"You know how many quotes you gave and how many policies you bound last month, and where those leads came from.","fix":"Start a simple tally this month: quotes given, policies bound, and where each lead said they heard about you."}];
+  var AREAS = [{"key":"found","name":"Found","blurb":"Can people who are looking for you find you?"},{"key":"answered","name":"Answered","blurb":"When someone reaches out, do they get a response?"},{"key":"followed","name":"Followed up","blurb":"Does anyone who does not book, or who has gone quiet, hear from you?"},{"key":"converts","name":"Turns into a booking","blurb":"Can a person who is ready actually book?"}];
+  var form = document.getElementById('fdc-form');
+  var go = document.getElementById('fdc-go');
+  var count = document.getElementById('fdc-count');
+  var result = document.getElementById('fdc-result');
+  function answers() {
+    return Q.map(function (q) { var el = form.querySelector('input[name=q' + q.i + ']:checked'); return el ? Number(el.value) : null; });
+  }
+  function update() {
+    var a = answers(), done = a.filter(function (v) { return v !== null; }).length;
+    count.textContent = done + ' of ' + Q.length + ' answered';
+    go.disabled = done < Q.length;
+  }
+  form.addEventListener('change', update);
+  update();
+  var lastAnswers = null;
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var a = answers(); if (a.indexOf(null) !== -1) return;
+    lastAnswers = a;
+    var total = 0, rows = '', miss = [];
+    AREAS.forEach(function (ar) {
+      var idx = Q.filter(function (q) { return q.a === ar.key; });
+      var pts = idx.filter(function (q) { return a[q.i] === 1; }).length * 5, max = idx.length * 5;
+      total += pts;
+      miss.push({ ar: ar, pts: pts, misses: idx.filter(function (q) { return a[q.i] === 0; }) });
+      rows += '<div class="area-row"><div class="lab"><span>' + ar.name + '</span><span>' + pts + ' / ' + max + '</span></div><div class="track"><div class="fill" data-w="' + Math.round(pts / max * 100) + '"></div></div></div>';
+    });
+    miss.sort(function (x, y) { return x.pts - y.pts; });
+    var fixes = [];
+    miss.forEach(function (m) { m.misses.forEach(function (q) { fixes.push({ area: m.ar.name, fix: q.fix }); }); });
+    var band = total < 40 ? 'Several leaks: this is where the quickest wins are.' : total < 70 ? 'A solid base with real gaps worth closing.' : 'A strong front door. The details are what is left.';
+    document.getElementById('fdc-total').innerHTML = total + ' <small>/ 100</small>';
+    document.getElementById('fdc-band').textContent = band;
+    document.getElementById('fdc-areas').innerHTML = rows;
+    var top = fixes.slice(0, 5);
+    document.getElementById('fdc-fixes').innerHTML = top.length ? top.map(function (f) { return '<li><em>' + f.area + '</em>' + f.fix + '</li>'; }).join('') : '<li>You answered yes to everything. Nothing to fix from this list.</li>';
+    document.getElementById('fdc-fixhead').style.display = top.length ? 'block' : 'none';
+    result.classList.add('show');
+    setTimeout(function () { Array.prototype.forEach.call(document.querySelectorAll('.fill'), function (f) { f.style.width = f.getAttribute('data-w') + '%'; }); }, 50);
+    result.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  var ef = document.getElementById('fdc-email');
+  ef.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var msg = document.getElementById('fdc-msg'), btn = ef.querySelector('button');
+    if (!lastAnswers) return;
+    btn.disabled = true; msg.textContent = 'Sending...';
+    fetch('/api/send-starter-kit-drip', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: ef.name.value, email: ef.email.value, website: ef.website.value, niche: NICHE, answers: lastAnswers }) })
+      .then(function (r) { return r.json().catch(function () { return {}; }); })
+      .then(function (d) { if (d && d.ok) { msg.textContent = 'Sent. Check your inbox (and spam) in a minute or two.'; } else { btn.disabled = false; msg.textContent = (d && d.error) || 'Something went wrong. Please try again.'; } })
+      .catch(function () { btn.disabled = false; msg.textContent = 'Something went wrong. Please try again.'; });
+  });
+})();
+</script>
+</body>
+</html>

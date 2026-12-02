@@ -24,6 +24,7 @@ const MAX_PER_RUN = 25;
 // instant send is skipped and the daily cron handles the rest.
 const INSTANT_DAILY_CAP = 150;
 const { CALL_URL, CALL_CTA_LABEL, buildCallPitch } = require('../lib/call-pitch');
+const fdc = require('../lib/front-door-check');
 
 const GUIDE_BASE = 'https://www.griffincreativelab.com/guides/';
 const PRICING_URL = 'https://www.griffincreativelab.com/index.html#pricing';
@@ -268,6 +269,63 @@ async function deliverNextStage(signup, { dryRun = false } = {}) {
 // Where a signup came from, when it isn't an outreach email (?src= on the signup page).
 const SRC_MAP = { gads: 'google_ads', web: 'website', scorecard: 'scorecard', meta: 'meta_ads', ioga: 'ioga_handout', 'ioga-news': 'ioga_newsletter' };
 
+// ---------- Front Door Check signup ----------
+// Saves the signup (niche column, drip_stage 6 so the outfitter drip cron never
+// touches it) and sends one email with the score and the fixes. The score is
+// recomputed here from the answers; the browser's number is never trusted.
+async function handleFrontDoorSignup(res, { name, email, niche, answers }) {
+  const result = fdc.score(niche, answers);
+  if (!result) return res.status(400).json({ ok: false, error: 'Please answer all the questions first.' });
+
+  // Safety valve, same idea as the outfitter signup: past the cap, store but do not send.
+  let sendNow = true;
+  try {
+    const { count } = await supabase
+      .from('lead_magnet_signups')
+      .select('id', { count: 'exact', head: true })
+      .gte('created_at', daysFromNow(-1));
+    if ((count || 0) > INSTANT_DAILY_CAP) sendNow = false;
+  } catch { /* keep sending */ }
+
+  const row = { name, email, outreach_lead_id: null, source: 'website', drip_stage: 6, next_drip_at: new Date().toISOString(), niche };
+  const { error } = await supabase.from('lead_magnet_signups').insert(row);
+  const inserted = !error;
+  if (error && error.code === '23505') {
+    // Already on the list. Same niche = already sent, say nothing new.
+    const { data: existing } = await supabase.from('lead_magnet_signups').select('niche').eq('email', email).maybeSingle();
+    if (existing && existing.niche === niche) return res.status(200).json({ ok: true, already: true });
+    await supabase.from('lead_magnet_signups').update({ niche }).eq('email', email);
+  } else if (error) {
+    console.error('front door signup insert failed:', error.message);
+    return res.status(500).json({ ok: false, error: 'Something went wrong. Please try again.' });
+  }
+
+  if (sendNow) {
+    try {
+      const n = fdc.NICHES[niche];
+      const first = name.split(/\s+/)[0];
+      const url = `https://www.griffincreativelab.com${n.assessmentPage}`;
+      const byArea = result.areas.map((a) => `${a.name}: ${a.points} / ${a.max}`).join('\n');
+      const fixes = result.fixes.slice(0, 8).map((f, i) => `${i + 1}. (${f.area}) ${f.fix}`).join('\n\n');
+      const body =
+        `Hi ${first || 'there'},\n\n` +
+        `Your Front Door Check score: ${result.total} / 100. ${fdc.band(result.total)}\n\n` +
+        `By area:\n${byArea}\n\n` +
+        (fixes ? `Fix these first, weakest area first:\n\n${fixes}\n\n` : `You answered yes to everything, so there is nothing to fix from this list.\n\n`) +
+        `This is a self-check, not our assessment. If you would rather have it done for you, the Practice Assessment is $397: we review your ${n.whoShort} from the outside, score it the same way every time, and hand you a ranked 30-day roadmap.\n\n` +
+        `${url}\n\n` +
+        `Gabriel\nGriffin Creative Labs`;
+      await sendEmail({ to: email, subject: `Your Front Door Check score: ${result.total}/100`, body, cta: { url, label: 'See the Practice Assessment' } });
+    } catch (err) {
+      console.error('front door email failed:', err.message);
+      // Remove the row we just added so a retry sends instead of being treated as "already sent".
+      if (inserted) await supabase.from('lead_magnet_signups').delete().eq('email', email);
+      return res.status(500).json({ ok: false, error: 'We could not send the email just now. Please try again in a few minutes.' });
+    }
+  }
+  return res.status(200).json({ ok: true });
+}
+
 async function handleSignup(req, res) {
   let body = req.body;
   if (typeof body === 'string') {
@@ -283,6 +341,10 @@ async function handleSignup(req, res) {
   if (!name || !EMAIL_RE.test(email)) {
     return res.status(400).json({ ok: false, error: 'Please enter your name and a valid email.' });
   }
+  // The Front Door Check (dentists / insurance agencies) is a separate flow: one
+  // email with their result, never the outfitter drip.
+  if (body.niche) return handleFrontDoorSignup(res, { name, email, niche: String(body.niche), answers: body.answers });
+
   const leadId = /^[0-9]{1,12}$/.test(String(body.lead || '')) ? Number(body.lead) : null;
 
   const row = {
