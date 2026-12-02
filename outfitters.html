@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Griffin Creative — Fill Your Calendar | Marketing for Elk Outfitters</title>
+<meta name="description" content="Done-for-you marketing for elk outfitters in the West: your Google profile, review requests and rebooking emails, run for you so your calendar fills every season. Free marketing guides for outfitters.">
+<link rel="canonical" href="https://www.griffincreativelab.com/outfitters.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Griffin Creative Labs">
+<meta property="og:title" content="Griffin Creative Labs: Marketing for Elk Outfitters">
+<meta property="og:description" content="Done-for-you marketing for elk outfitters: Google profile, reviews and rebooking emails. Fill your calendar every season.">
+<meta property="og:url" content="https://www.griffincreativelab.com/outfitters.html">
+<meta property="og:image" content="https://www.griffincreativelab.com/images/logo-badge.webp">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "Griffin Creative Labs",
+  "url": "https://www.griffincreativelab.com/outfitters.html",
+  "logo": "https://www.griffincreativelab.com/images/logo-badge.webp",
+  "image": "https://www.griffincreativelab.com/images/logo-badge.webp",
+  "email": "hello@griffincreativelab.com",
+  "description": "Done-for-you marketing for elk outfitters: Google Business Profile, review requests and rebooking emails.",
+  "serviceType": "Marketing for hunting outfitters",
+  "areaServed": ["Oregon", "Idaho", "Montana", "Washington", "California", "Wyoming", "Colorado", "Utah"]
+}
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --black: #080808; --white: #f0ece3; --orange: #ff4d00; --gray: #888; --card: #111; --border: #1e1e1e; }
+html { scroll-behavior: smooth; }
+body { font-family: 'DM Sans', sans-serif; background: var(--black); color: var(--white); overflow-x: hidden; }
+
+/* NAV */
+nav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; background: rgba(8,8,8,0.9); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+.logo { font-family: 'Bebas Neue', sans-serif; font-size: 28px; letter-spacing: 0.04em; }
+.logo span { color: var(--orange); }
+.nav-links { display: flex; gap: 32px; align-items: center; }
+.nav-links a { font-size: 13px; font-weight: 500; color: var(--gray); text-decoration: none; letter-spacing: 0.06em; text-transform: uppercase; transition: color 0.2s; }
+.nav-links a:hover { color: var(--white); }
+.nav-cta { padding: 8px 20px; background: var(--orange) !important; color: #fff !important; border-radius: 2px; }
+
+/* NICHE TOGGLE */
+.niche-toggle-wrap { position: fixed; top: 76px; left: 0; right: 0; z-index: 49; display: flex; justify-content: center; pointer-events: none; }
+.niche-toggle { pointer-events: all; display: flex; gap: 2px; background: var(--card); border: 1px solid var(--border); border-radius: 999px; padding: 4px; margin-top: 12px; }
+.niche-btn { font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; padding: 9px 20px; border-radius: 999px; border: none; background: transparent; color: var(--gray); cursor: pointer; transition: all 0.2s; }
+.niche-btn.active { background: var(--orange); color: #fff; }
+
+/* Show/hide by niche — salmon is paused (2026-10-08), body is hardcoded to
+   data-active="elk" below with no toggle UI. The salmon blocks and pricing
+   grid stay in this file, fully intact, so bringing the niche back later is
+   just re-adding the toggle — not rebuilding the content. */
+[data-niche-block] { display: none; }
+body[data-active="salmon"] [data-niche-block="salmon" data-nosnippet] { display: block; }
+body[data-active="elk"] [data-niche-block="elk"] { display: block; }
+.pricing-grid[data-niche-block] { display: none; }
+body[data-active="salmon"] .pricing-grid[data-niche-block="salmon" data-nosnippet] { display: grid; }
+body[data-active="elk"] .pricing-grid[data-niche-block="elk"] { display: grid; }
+
+/* HERO */
+.hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 160px 40px 80px; position: relative; overflow: hidden; }
+.hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 60% at 60% 40%, rgba(255,77,0,0.07) 0%, transparent 70%); pointer-events: none; }
+.hero-logo { position: absolute; right: clamp(24px, 6vw, 110px); top: 41%; transform: translateY(-50%); width: clamp(240px, 31vw, 480px); height: auto; pointer-events: none; }
+.hero-tag { font-family: 'DM Mono', monospace; font-size: 12px; color: var(--orange); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 24px; }
+.hero h1 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(64px, 11vw, 150px); line-height: 0.92; letter-spacing: 0.01em; max-width: 920px; }
+.hero h1 .outline { -webkit-text-stroke: 1px var(--white); color: transparent; }
+.hero h1 .accent { color: var(--orange); }
+.hero-sub { font-size: 18px; color: var(--gray); max-width: 520px; line-height: 1.65; margin-top: 32px; font-weight: 300; }
+.hero-pitch { margin-top: 28px; padding: 16px 22px; background: var(--card); border: 1px solid var(--border); border-left: 3px solid var(--orange); max-width: 520px; font-size: 15px; line-height: 1.6; color: var(--white); font-weight: 400; }
+.hero-actions { display: flex; gap: 16px; margin-top: 40px; align-items: center; flex-wrap: wrap; }
+.btn-primary { padding: 16px 36px; background: var(--orange); color: #fff; font-size: 15px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; border: none; border-radius: 2px; cursor: pointer; text-decoration: none; transition: opacity 0.2s; display: inline-block; }
+.btn-primary:hover { opacity: 0.85; }
+.btn-ghost { padding: 16px 36px; background: transparent; color: var(--white); font-size: 15px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; border: 1px solid var(--border); border-radius: 2px; cursor: pointer; text-decoration: none; display: inline-block; }
+
+/* TICKER */
+.ticker { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 14px 0; overflow: hidden; white-space: nowrap; background: var(--card); }
+.ticker-inner { display: inline-flex; gap: 48px; animation: ticker 28s linear infinite; }
+.ticker-item { font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 0.06em; color: var(--gray); }
+.ticker-item span { color: var(--orange); margin-right: 48px; }
+@keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* SECTIONS */
+.section { padding: 100px 40px; max-width: 1200px; margin: 0 auto; }
+.sec-tag { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--orange); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 16px; display: block; }
+.sec-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(42px, 6vw, 72px); line-height: 1; letter-spacing: 0.02em; margin-bottom: 16px; }
+
+/* WHAT WE DELIVER */
+.deliver-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); margin-top: 48px; }
+.deliver-card { background: var(--black); padding: 36px 28px; position: relative; overflow: hidden; transition: background 0.2s; }
+.deliver-card:hover { background: var(--card); }
+.deliver-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--orange); transform: scaleX(0); transition: transform 0.3s; transform-origin: left; }
+.deliver-card:hover::before { transform: scaleX(1); }
+.deliver-num { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--orange); letter-spacing: 0.1em; margin-bottom: 16px; }
+.deliver-card h3 { font-family: 'Bebas Neue', sans-serif; font-size: 26px; letter-spacing: 0.03em; margin-bottom: 10px; }
+.deliver-card p { font-size: 13px; color: var(--gray); line-height: 1.7; font-weight: 300; }
+.deliver-tag { display: inline-block; margin-top: 12px; padding: 3px 10px; background: rgba(255,77,0,0.1); border: 1px solid rgba(255,77,0,0.2); border-radius: 999px; font-size: 11px; color: var(--orange); font-family: 'DM Mono', monospace; }
+
+/* PRICING */
+.pricing-section { background: var(--card); border-top: 1px solid var(--border); padding: 100px 40px; }
+.pricing-inner { max-width: 1200px; margin: 0 auto; }
+.pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); margin-top: 48px; }
+.pricing-grid.single { grid-template-columns: 1fr; max-width: 420px; }
+.price-card { background: var(--black); padding: 36px 24px; position: relative; }
+.price-card.featured { background: #0d0800; }
+.price-card.featured::before { content: 'MOST POPULAR'; position: absolute; top: -1px; left: 50%; transform: translateX(-50%); background: var(--orange); color: #fff; font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.1em; padding: 3px 14px; white-space: nowrap; }
+.price-name { font-family: 'Bebas Neue', sans-serif; font-size: 28px; letter-spacing: 0.04em; margin-bottom: 4px; }
+.price-desc { font-size: 12px; color: var(--gray); margin-bottom: 20px; font-weight: 300; line-height: 1.5; }
+.price-amount { font-family: 'Bebas Neue', sans-serif; font-size: 52px; line-height: 1; margin-bottom: 4px; }
+.price-amount span { font-family: 'DM Sans', sans-serif; font-size: 16px; font-weight: 300; color: var(--gray); }
+.price-period { font-size: 12px; color: var(--gray); margin-bottom: 24px; }
+.price-features { list-style: none; margin-bottom: 28px; }
+.price-features li { font-size: 13px; color: var(--gray); padding: 9px 0; border-bottom: 1px solid var(--border); display: flex; gap: 8px; align-items: flex-start; font-weight: 300; line-height: 1.5; }
+.price-features li::before { content: '✓'; color: var(--orange); font-weight: 700; font-size: 11px; flex-shrink: 0; margin-top: 2px; }
+.price-features li.highlight { color: var(--white); font-weight: 500; }
+.price-btn { width: 100%; padding: 12px; font-size: 14px; font-weight: 500; font-family: 'DM Sans', sans-serif; letter-spacing: 0.04em; text-transform: uppercase; border-radius: 2px; cursor: pointer; text-decoration: none; display: block; text-align: center; transition: all 0.15s; }
+.price-btn-outline { background: transparent; color: var(--white); border: 1px solid var(--border); }
+.price-btn-outline:hover { border-color: var(--gray); }
+.price-btn-filled { background: var(--orange); color: #fff; border: none; }
+.price-btn-filled:hover { opacity: 0.85; }
+.pricing-note { margin-top: 28px; font-size: 13px; color: var(--gray); font-weight: 300; max-width: 640px; }
+
+/* WHY IT WORKS */
+.math-box { background: var(--black); border: 1px solid var(--border); padding: 40px; margin-top: 40px; }
+.math-row { display: flex; justify-content: space-between; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--border); font-size: 15px; }
+.math-row:last-child { border-bottom: none; }
+.math-row .label { color: var(--gray); font-weight: 300; }
+.math-row .value { font-family: 'Bebas Neue', sans-serif; font-size: 24px; color: var(--orange); letter-spacing: 0.02em; }
+.math-row.total .value { color: var(--white); }
+
+/* HOW IT WORKS */
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); margin-top: 48px; }
+.step { background: var(--black); padding: 36px 28px; }
+.step-num { font-family: 'Bebas Neue', sans-serif; font-size: 56px; color: var(--border); line-height: 1; margin-bottom: 16px; }
+.step h4 { font-size: 15px; font-weight: 500; margin-bottom: 10px; }
+.step p { font-size: 13px; color: var(--gray); line-height: 1.7; font-weight: 300; }
+
+/* ADD-ONS */
+.addons-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); margin-top: 48px; }
+.addon { background: var(--black); padding: 28px; }
+.addon h4 { font-size: 15px; font-weight: 500; margin-bottom: 6px; }
+.addon p { font-size: 13px; color: var(--gray); font-weight: 300; line-height: 1.6; margin-bottom: 14px; }
+.addon-price { font-family: 'Bebas Neue', sans-serif; font-size: 28px; color: var(--orange); }
+.addon-price span { font-family: 'DM Sans', sans-serif; font-size: 13px; color: var(--gray); font-weight: 300; }
+
+/* CTA */
+.cta-section { padding: 120px 40px; text-align: center; position: relative; }
+.cta-section::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 80% at 50% 50%, rgba(255,77,0,0.05) 0%, transparent 70%); pointer-events: none; }
+.cta-section h2 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(48px, 8vw, 96px); line-height: 0.95; max-width: 760px; margin: 0 auto 24px; }
+.cta-section h2 .outline { -webkit-text-stroke: 1px rgba(240,236,227,0.25); color: transparent; }
+.cta-section p { font-size: 17px; color: var(--gray); margin-bottom: 48px; font-weight: 300; }
+
+/* FOOTER */
+footer { border-top: 1px solid var(--border); padding: 40px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+footer p { font-size: 13px; color: #2e2e2e; }
+
+@media(max-width: 900px) {
+  nav { padding: 16px 20px; }
+  .nav-links { display: none; }
+  .niche-toggle-wrap { top: 66px; }
+  .hero { padding: 150px 20px 60px; }
+  .hero-logo { position: static; transform: none; order: 10; width: 220px; margin-top: 44px; }
+  .section { padding: 60px 20px; }
+  .deliver-grid { grid-template-columns: 1fr; }
+  .pricing-section { padding: 60px 20px; }
+  .pricing-grid { grid-template-columns: 1fr 1fr; }
+  .steps { grid-template-columns: 1fr 1fr; }
+  .addons-grid { grid-template-columns: 1fr; }
+  .cta-section { padding: 80px 20px; }
+  footer { padding: 24px 20px; }
+}
+@media(max-width: 600px) {
+  .pricing-grid { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: 1fr; }
+  .niche-btn { padding: 8px 14px; font-size: 11px; }
+}
+</style>
+</head>
+<body data-active="elk">
+
+<nav>
+  <div class="logo">GRIFFIN<span>CREATIVE</span></div>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#how">How It Works</a>
+    <a href="#contact" class="nav-cta">Book a Call</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <img class="hero-logo" src="/images/logo-badge.webp" width="900" height="900" alt="Griffin Creative Labs: marketing for outfitters" fetchpriority="high">
+  <div class="hero-tag">// Marketing for Elk Outfitters in the West</div>
+  <h1>FILL YOUR<br><span class="outline">CALENDAR.</span><br><span class="accent">EVERY SEASON.</span></h1>
+  <p class="hero-sub" data-niche-block="salmon" data-nosnippet>You know the water. We fill the boat. Real proof content from your own trips, a system that brings past clients back before next season even opens, and getting found by people already searching for a guide like you.</p>
+  <p class="hero-sub" data-niche-block="elk">You know the country. We fill the tags. We get you found by hunters already searching for an outfitter like you, build real proof content from your own hunts, and bring past clients back before next season's applications open.</p>
+  <div class="hero-pitch">If we even bring in one client, it pays for itself. Potentially then some.</div>
+  <div class="hero-actions">
+    <a href="#pricing" class="btn-primary">See Pricing</a>
+    <a href="#contact" class="btn-ghost">Book a Call</a>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="ticker-item">Book-Next-Season Emails <span>✦</span></span>
+    <span class="ticker-item">Real Trip Proof Content <span>✦</span></span>
+    <span class="ticker-item">Google Business Profile <span>✦</span></span>
+    <span class="ticker-item">Review Automation <span>✦</span></span>
+    <span class="ticker-item">Referral Programs <span>✦</span></span>
+    <span class="ticker-item">Season-Timed Campaigns <span>✦</span></span>
+    <span class="ticker-item">Book-Next-Season Emails <span>✦</span></span>
+    <span class="ticker-item">Real Trip Proof Content <span>✦</span></span>
+    <span class="ticker-item">Google Business Profile <span>✦</span></span>
+    <span class="ticker-item">Review Automation <span>✦</span></span>
+    <span class="ticker-item">Referral Programs <span>✦</span></span>
+    <span class="ticker-item">Season-Timed Campaigns <span>✦</span></span>
+  </div>
+</div>
+
+<!-- BUILT FOR -->
+<div style="background:var(--card);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+  <div class="section" style="padding:80px 40px;">
+    <span class="sec-tag">// Built For Booking, Not Just Looking</span>
+    <h2 class="sec-title">MARKETING THAT<br>FILLS SEATS.</h2>
+    <p style="font-size:17px;color:var(--gray);max-width:640px;font-weight:300;line-height:1.7;" data-niche-block="salmon" data-nosnippet>Your real problem isn't brand awareness — it's empty seats on the boat and a long off-season between runs. We build the system that fixes both: getting found by people already searching for a guide, and bringing your past clients back before the season even opens.</p>
+    <p style="font-size:17px;color:var(--gray);max-width:640px;font-weight:300;line-height:1.7;" data-niche-block="elk">Your real problem isn't brand awareness — it's empty tags and a long stretch between seasons. Most hunters can't book a guided hunt every year, so you need new hunters as much as returning ones. We build the system that does both: getting found by people already searching for an outfitter, and bringing your past clients back before next year's applications open. Everything we build stays yours: your Google profile, your website and your client list. We don't rent you leads.</p>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin-top:48px;">
+      <div style="background:var(--black);padding:36px 32px;">
+        <div style="font-family:'DM Mono',monospace;font-size:11px;color:var(--orange);letter-spacing:0.1em;margin-bottom:14px;">01 // FOUND</div>
+        <h3 style="font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:0.04em;margin-bottom:12px;">GET FOUND FIRST</h3>
+        <p style="font-size:14px;color:var(--gray);font-weight:300;line-height:1.7;">Google Business Profile built out right, real reviews coming in automatically, and your site set up for the exact searches people already run before booking.</p>
+      </div>
+      <div style="background:var(--black);padding:36px 32px;">
+        <div style="font-family:'DM Mono',monospace;font-size:11px;color:var(--orange);letter-spacing:0.1em;margin-bottom:14px;">02 // PROOF</div>
+        <h3 style="font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:0.04em;margin-bottom:12px;">REAL TRIPS, NOT STOCK</h3>
+        <p style="font-size:14px;color:var(--gray);font-weight:300;line-height:1.7;">Your own catch and harvest photos turned into finished, ready-to-post proof content. Nobody books off a stock photo — they book off seeing what actually happens on your trips.</p>
+      </div>
+      <div style="background:var(--black);padding:36px 32px;">
+        <div style="font-family:'DM Mono',monospace;font-size:11px;color:var(--orange);letter-spacing:0.1em;margin-bottom:14px;">03 // RETURN</div>
+        <h3 style="font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:0.04em;margin-bottom:12px;">BRING THEM BACK</h3>
+        <p style="font-size:14px;color:var(--gray);font-weight:300;line-height:1.7;">A written, ready-to-send sequence that reaches your own past clients the moment next season opens — before they book with anyone else.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WHAT WE DELIVER -->
+<div id="services">
+  <div class="section">
+    <span class="sec-tag">// What We Deliver</span>
+    <h2 class="sec-title">EVERYTHING THAT<br>FILLS THE CALENDAR.</h2>
+    <p style="font-size:17px;color:var(--gray);max-width:580px;font-weight:300;line-height:1.7;">No ad jargon, no homework. We hand you a working system — built and running, not a strategy doc you have to execute yourself.</p>
+
+    <div class="deliver-grid">
+      <div class="deliver-card">
+        <div class="deliver-num">01</div>
+        <h3>Book-Next-Season System</h3>
+        <p>A 3-email sequence to your own past clients, timed to launch the moment your season closes — before they book with someone else. Written, reviewed, and running — not a template you fill in yourself.</p>
+      </div>
+      <div class="deliver-card">
+        <div class="deliver-num">02</div>
+        <h3>Real Trip Proof Content</h3>
+        <p>Your own catch and harvest photos turned into finished, ready-to-post ads and social content every month. No stock photography, no staged shots — the real thing, done right.</p>
+      </div>
+      <div class="deliver-card">
+        <div class="deliver-num">03</div>
+        <h3>Google Business Profile</h3>
+        <p>Claimed, filled out, and optimized for the exact searches people run before booking — plus an automated system that asks every client for a review after their trip.</p>
+      </div>
+      <div class="deliver-card">
+        <div class="deliver-num">04</div>
+        <h3>Referral Program</h3>
+        <p>A trackable link for your past clients to send to friends, with a real incentive attached — so word-of-mouth stops being an accident and starts being a system.</p>
+      </div>
+      <div class="deliver-card">
+        <div class="deliver-num">05</div>
+        <h3>Season-Timed Campaigns</h3>
+        <p>Content and outreach queued to your actual calendar — season open, prime dates, off-season check-ins — not a generic monthly schedule that ignores how your business actually runs.</p>
+      </div>
+      <div class="deliver-card">
+        <div class="deliver-num">06</div>
+        <h3>Local Search &amp; Booking</h3>
+        <p>Your Google profile, listings and website tuned so hunters find you when they search for an outfitter in your region, plus a real booking system if you don't already have one — and reporting built around seats filled, not clicks. Paid Google ads are an optional add-on.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WHY IT WORKS -->
+<div style="background:var(--card);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+  <div class="section" style="padding:80px 40px;">
+    <span class="sec-tag">// Why It Works</span>
+    <h2 class="sec-title">THE MATH IS<br><span style="color:var(--orange);">SIMPLE.</span></h2>
+    <p style="font-size:17px;color:var(--gray);max-width:640px;font-weight:300;line-height:1.7;margin-bottom:0;">You don't need a hundred new clients for this to be worth it. You need one.</p>
+
+    <div class="math-box" data-niche-block="salmon" data-nosnippet style="max-width:640px;">
+      <div class="math-row"><span class="label">One full-day charter, booked</span><span class="value">~$1,500–2,000</span></div>
+      <div class="math-row"><span class="label">A season of our Full Season plan</span><span class="value">~$750/mo</span></div>
+      <div class="math-row total"><span class="label">One extra booking covers</span><span class="value">2+ months, paid for</span></div>
+    </div>
+    <div class="math-box" data-niche-block="elk" style="max-width:640px;">
+      <div class="math-row"><span class="label">One guided elk hunt, booked</span><span class="value">~$4,000–7,000</span></div>
+      <div class="math-row total"><span class="label">One extra client</span><span class="value">covers months of the work</span></div>
+    </div>
+    <p style="font-size:13px;color:var(--gray);font-weight:300;margin-top:20px;max-width:640px;">Rough industry ranges, not a quote for your specific trips — the point stands either way: this doesn't need to work a hundred times to be worth it. It needs to work once.</p>
+  </div>
+</div>
+
+<!-- PRICING -->
+<div id="pricing" class="pricing-section">
+  <div class="pricing-inner">
+    <span class="sec-tag">// Pricing</span>
+    <h2 class="sec-title">NO CONTRACTS.<br>CANCEL ANYTIME.</h2>
+    <p style="font-size:16px;color:var(--gray);font-weight:300;max-width:560px;">Priced around what one real client is actually worth to a guided elk hunt — not a generic marketing retainer.</p>
+
+    <!-- SALMON PRICING -->
+    <div class="pricing-grid" data-niche-block="salmon" data-nosnippet>
+      <div class="price-card">
+        <div class="price-name">Get Found</div>
+        <div class="price-desc">Show up when people search for a salmon guide on the Oregon coast.</div>
+        <div class="price-amount">$350<span>/mo</span></div>
+        <div class="price-period">Billed monthly · Cancel anytime</div>
+        <ul class="price-features">
+          <li class="highlight">Google Business Profile setup + optimization</li>
+          <li class="highlight">Automated review requests by email after every trip</li>
+          <li class="highlight">Monthly proof-content batch from your real trips</li>
+          <li>Local search cleanup on your site</li>
+        </ul>
+        <a href="#contact" class="price-btn price-btn-outline">Book a Call →</a>
+      </div>
+      <div class="price-card featured">
+        <div class="price-name">Full Season</div>
+        <div class="price-desc">Everything in Get Found, plus the system that fights the off-season.</div>
+        <div class="price-amount">$750<span>/mo</span></div>
+        <div class="price-period">Billed monthly · Cancel anytime</div>
+        <ul class="price-features">
+          <li class="highlight">Book-next-season email sequence, built &amp; running</li>
+          <li class="highlight">Referral program with a real incentive</li>
+          <li class="highlight">Season-timed campaign calendar</li>
+          <li>Everything in Get Found</li>
+        </ul>
+        <a href="#contact" class="price-btn price-btn-filled">Book a Call →</a>
+      </div>
+      <div class="price-card">
+        <div class="price-name">Booked Out</div>
+        <div class="price-desc">For guides who want every remaining seat actively filled.</div>
+        <div class="price-amount">$1,500<span>/mo</span></div>
+        <div class="price-period">Billed monthly · Cancel anytime</div>
+        <ul class="price-features">
+          <li class="highlight">Managed local search ads (booking-intent only)</li>
+          <li class="highlight">Booking system setup, if you don't have one</li>
+          <li class="highlight">Monthly report built around seats filled</li>
+          <li>Everything in Full Season</li>
+        </ul>
+        <a href="#contact" class="price-btn price-btn-outline">Book a Call →</a>
+      </div>
+    </div>
+
+    <!-- ELK PRICING — single offer only, per 2026-10-08: Get Found / Full
+         Season deliverables are now used as lead magnets to sell this
+         directly, not sold as their own tiers. -->
+    <div class="pricing-grid single" data-niche-block="elk">
+      <div class="price-card">
+        <div class="price-name">Booked Out</div>
+        <div class="price-desc">Everything it takes to keep every remaining tag actively filled.</div>
+        <div class="price-period">Billed monthly · No contract · Cancel anytime</div>
+        <ul class="price-features">
+          <li class="highlight">Google Business Profile setup + optimization</li>
+          <li class="highlight">Automated review requests by email after every hunt</li>
+          <li class="highlight">Monthly proof-content batch from your real hunts</li>
+          <li class="highlight">Book-next-season email sequence, built &amp; running</li>
+          <li class="highlight">Referral program with a real incentive</li>
+          <li class="highlight">Season- &amp; tag-draw-timed campaign calendar</li>
+          <li class="highlight">Help ranking in Google: Search Console set up with you, a title and description for every page, and a page for each hunt you sell</li>
+          <li class="highlight">Managed local search: profile and listings tuned to be found by hunters</li>
+          <li class="highlight">Booking system setup, if you don't have one</li>
+          <li>Monthly check of what hunters searched and which of your pages showed up</li>
+          <li>Monthly report built around tags filled</li>
+        </ul>
+        <a href="#contact" class="price-btn price-btn-filled">Book a Call →</a>
+      </div>
+    </div>
+
+    <p class="pricing-note">No Stripe link yet on purpose — every plan starts with a call, not a credit card, so we can confirm it actually fits your season before anything's billed.</p>
+  </div>
+</div>
+
+<!-- ADD-ONS -->
+<div class="section">
+  <span class="sec-tag">// Add-Ons</span>
+  <h2 class="sec-title">EXTRA SERVICES</h2>
+  <div class="addons-grid">
+    <div class="addon">
+      <h4>Extra Proof-Content Batch</h4>
+      <p>Another round of finished ads from a fresh batch of trip photos — same month, beyond your plan's limit.</p>
+      <div class="addon-price">$150<span> per batch</span></div>
+    </div>
+    <div class="addon">
+      <h4>Rush Setup</h4>
+      <p>Need your Google Business Profile and book-next-season sequence live before a specific date? We prioritize your build.</p>
+      <div class="addon-price">$200<span> one-time</span></div>
+    </div>
+    <div class="addon">
+      <h4>Off-Season Check-In Report</h4>
+      <p>A one-off look at bookings, reviews, and what's working — useful if you're not on a plan that includes monthly reporting.</p>
+      <div class="addon-price">$150<span> per report</span></div>
+    </div>
+    <div class="addon">
+      <h4>Extra Referral Mailer</h4>
+      <p>An additional referral push to your client list beyond the standard program — timed to a slow stretch or a specific goal.</p>
+      <div class="addon-price">$100<span> per send</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<div id="how" style="background:var(--card);border-top:1px solid var(--border);padding:100px 40px;">
+  <div style="max-width:1200px;margin:0 auto;">
+    <span class="sec-tag">// The Process</span>
+    <h2 class="sec-title">SIMPLE. REAL. RUNNING.</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h4>You send a few photos</h4>
+        <p>A handful of real trip photos and, if you have one, a list of past clients. Takes 10 minutes.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h4>We build the system</h4>
+        <p>Your Google Business Profile, proof content, and book-next-season sequence get built — reviewed before anything goes out.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h4>It goes live</h4>
+        <p>Timed to your real season — not a generic monthly schedule that ignores when your business actually runs.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <h4>You fill the calendar</h4>
+        <p>We track what's actually working — real clicks, real bookings — and adjust every season based on results.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div id="contact" class="cta-section">
+  <h2>READY TO<br><span class="outline">BOOK</span> OUT<br>THE SEASON?</h2>
+  <p>Book a free 15-minute call. We'll show you exactly what we'd build for your season.</p>
+  <a href="https://calendly.com/hello-griffincreativelab/15-minute-phone-call" target="_blank" class="btn-primary">Book a Free Call →</a>
+</div>
+
+<footer>
+  <div class="logo" style="font-size:20px;">GRIFFIN<span>CREATIVE</span></div>
+  <p>© 2026 Griffin Creative Labs. All rights reserved.</p>
+  <p>Elk outfitters in the West.</p>
+  <p style="margin-top:14px;font-size:13px;">
+    <a href="outfitter-marketing.html" style="color:var(--gray);text-decoration:none;">How to market an outfitter business</a> &nbsp;·&nbsp;
+    <a href="google-business-profile-for-outfitters.html" style="color:var(--gray);text-decoration:none;">Google Business Profile for outfitters</a> &nbsp;·&nbsp;
+    <a href="rebook-past-hunters.html" style="color:var(--gray);text-decoration:none;">Rebooking emails</a> &nbsp;·&nbsp;
+    <a href="outfitter-google-reviews.html" style="color:var(--gray);text-decoration:none;">Google reviews for outfitters</a> &nbsp;·&nbsp;
+    <a href="outfitter-website-photos.html" style="color:var(--gray);text-decoration:none;">Outfitter website photos</a> &nbsp;·&nbsp;
+    <a href="draw-dates.html" style="color:var(--gray);text-decoration:none;">Elk application dates</a>
+  </p>
+</footer>
+
+</body>
+</html>
