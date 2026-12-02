@@ -3,15 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Griffin Creative — Fill Your Calendar | Marketing for Elk Outfitters</title>
-<meta name="description" content="Done-for-you marketing for elk outfitters in the West: your Google profile, review requests and rebooking emails, run for you so your calendar fills every season. Free marketing guides for outfitters.">
+<title>Griffin Creative Labs | Business Assessments for Dental Practices and Insurance Agencies</title>
+<meta name="description" content="Find where your dental practice or insurance agency is losing patients and leads. Paid assessments with a 30-day or 90-day roadmap, then monthly help fixing it, including website audits and Google rank work. Oregon, California and Hawaii.">
 <link rel="canonical" href="https://www.griffincreativelab.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Griffin Creative Labs">
-<meta property="og:title" content="Griffin Creative Labs: Marketing for Elk Outfitters">
-<meta property="og:description" content="Done-for-you marketing for elk outfitters: Google profile, reviews and rebooking emails. Fill your calendar every season.">
+<meta property="og:title" content="Griffin Creative Labs: Business Assessments">
+<meta property="og:description" content="Find where your dental practice or insurance agency is losing patients and leads. Paid assessments with a 30-day or 90-day roadmap, then monthly help fixing it, including website audits and Google rank work. Oregon, California and Hawaii.">
 <meta property="og:url" content="https://www.griffincreativelab.com/">
-<meta property="og:image" content="https://www.griffincreativelab.com/images/logo-badge.webp">
+<meta property="og:image" content="https://www.griffincreativelab.com/images/logo-badge-griffin.webp">
 <meta name="twitter:card" content="summary">
 <script type="application/ld+json">
 {
@@ -19,14 +19,15 @@
   "@type": "ProfessionalService",
   "name": "Griffin Creative Labs",
   "url": "https://www.griffincreativelab.com/",
-  "logo": "https://www.griffincreativelab.com/images/logo-badge.webp",
-  "image": "https://www.griffincreativelab.com/images/logo-badge.webp",
+  "logo": "https://www.griffincreativelab.com/images/logo-badge-griffin.webp",
+  "image": "https://www.griffincreativelab.com/images/logo-badge-griffin.webp",
   "email": "hello@griffincreativelab.com",
-  "description": "Done-for-you marketing for elk outfitters: Google Business Profile, review requests and rebooking emails.",
-  "serviceType": "Marketing for hunting outfitters",
-  "areaServed": ["Oregon", "Idaho", "Montana", "Washington", "California", "Wyoming", "Colorado", "Utah"]
+  "description": "Business assessments and monthly marketing and automation services for dental practices and insurance agencies.",
+  "serviceType": "Business assessment and local marketing",
+  "areaServed": ["Oregon", "California", "Hawaii"]
 }
 </script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How long does an assessment take?", "acceptedAnswer": {"@type": "Answer", "text": "The Practice Assessment is delivered about 3 business days after our call and your short questionnaire. The Deep Assessment takes about 7 business days because it includes an owner interview and a full website audit."}}, {"@type": "Question", "name": "Do you need access to our patient records?", "acceptedAnswer": {"@type": "Answer", "text": "No. We never ask for patient records or protected health information. The Practice Assessment uses public information and a short questionnaire. The Deep Assessment adds your own totals, such as counts of calls or enquiries, never individual records."}}, {"@type": "Question", "name": "Is this a certified audit?", "acceptedAnswer": {"@type": "Answer", "text": "No. It's an assessment: we review how you're found, answered and followed up, and write down what we see with the evidence behind it. We don't do financial audits and we don't give legal, medical or insurance advice."}}, {"@type": "Question", "name": "Can I use the roadmap without hiring you?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The roadmap is yours to keep and use however you like. If you'd rather have us run the fixes, we do that monthly, and you can stop any time."}}, {"@type": "Question", "name": "Can you guarantee a Google ranking?", "acceptedAnswer": {"@type": "Answer", "text": "No, and neither can anyone else. Local rankings usually take a few months to move. We track where you show up and report it every month so you can see the direction."}}, {"@type": "Question", "name": "We're outside Oregon, California and Hawaii. Can you still help?", "acceptedAnswer": {"@type": "Answer", "text": "We're starting in those three states. Get in touch and we'll tell you honestly whether we can help."}}]}</script>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -42,23 +43,6 @@ nav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; padding: 20px 40p
 .nav-links a { font-size: 13px; font-weight: 500; color: var(--gray); text-decoration: none; letter-spacing: 0.06em; text-transform: uppercase; transition: color 0.2s; }
 .nav-links a:hover { color: var(--white); }
 .nav-cta { padding: 8px 20px; background: var(--orange) !important; color: #fff !important; border-radius: 2px; }
-
-/* NICHE TOGGLE */
-.niche-toggle-wrap { position: fixed; top: 76px; left: 0; right: 0; z-index: 49; display: flex; justify-content: center; pointer-events: none; }
-.niche-toggle { pointer-events: all; display: flex; gap: 2px; background: var(--card); border: 1px solid var(--border); border-radius: 999px; padding: 4px; margin-top: 12px; }
-.niche-btn { font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; padding: 9px 20px; border-radius: 999px; border: none; background: transparent; color: var(--gray); cursor: pointer; transition: all 0.2s; }
-.niche-btn.active { background: var(--orange); color: #fff; }
-
-/* Show/hide by niche — salmon is paused (2026-10-08), body is hardcoded to
-   data-active="elk" below with no toggle UI. The salmon blocks and pricing
-   grid stay in this file, fully intact, so bringing the niche back later is
-   just re-adding the toggle — not rebuilding the content. */
-[data-niche-block] { display: none; }
-body[data-active="salmon"] [data-niche-block="salmon" data-nosnippet] { display: block; }
-body[data-active="elk"] [data-niche-block="elk"] { display: block; }
-.pricing-grid[data-niche-block] { display: none; }
-body[data-active="salmon"] .pricing-grid[data-niche-block="salmon" data-nosnippet] { display: grid; }
-body[data-active="elk"] .pricing-grid[data-niche-block="elk"] { display: grid; }
 
 /* HERO */
 .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 160px 40px 80px; position: relative; overflow: hidden; }
@@ -159,7 +143,7 @@ footer p { font-size: 13px; color: #2e2e2e; }
 @media(max-width: 900px) {
   nav { padding: 16px 20px; }
   .nav-links { display: none; }
-  .niche-toggle-wrap { top: 66px; }
+  
   .hero { padding: 150px 20px 60px; }
   .hero-logo { position: static; transform: none; order: 10; width: 220px; margin-top: 44px; }
   .section { padding: 60px 20px; }
@@ -174,302 +158,325 @@ footer p { font-size: 13px; color: #2e2e2e; }
 @media(max-width: 600px) {
   .pricing-grid { grid-template-columns: 1fr; }
   .steps { grid-template-columns: 1fr; }
-  .niche-btn { padding: 8px 14px; font-size: 11px; }
+  
 }
+
+/* LIFE: motion, hero card, path, faq */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+@keyframes heroIn { from { opacity: 0; transform: translateY(calc(-50% + 22px)); } to { opacity: 1; transform: translateY(-50%); } }
+@keyframes drift { 0% { transform: translate(0,0) scale(1); } 50% { transform: translate(-3%, 4%) scale(1.08); } 100% { transform: translate(0,0) scale(1); } }
+@keyframes barfill { from { width: 0; } to { width: var(--w); } }
+@keyframes draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(255,77,0,.45); } 50% { box-shadow: 0 0 0 10px rgba(255,77,0,0); } }
+.hero-bg { animation: drift 16s ease-in-out infinite; }
+.hero-tag, .hero h1, .hero-sub, .hero-pitch, .hero-actions { opacity: 0; animation: fadeUp .8s ease forwards; }
+.hero-tag { animation-delay: .05s; } .hero h1 { animation-delay: .15s; } .hero-sub { animation-delay: .35s; } .hero-pitch { animation-delay: .5s; } .hero-actions { animation-delay: .65s; }
+.btn-primary, .btn-ghost, .price-btn { transition: transform .18s ease, opacity .2s, border-color .2s, box-shadow .2s; }
+.btn-primary:hover, .price-btn-filled:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(255,77,0,.28); opacity: 1; }
+.btn-ghost:hover { border-color: var(--orange); transform: translateY(-2px); }
+.price-card { transition: background .25s, transform .25s; }
+.price-card:hover { background: #0e0e0e; transform: translateY(-4px); }
+.price-card.featured:hover { background: #130a02; }
+.step { transition: background .25s; } .step:hover { background: var(--card); }
+.step:hover .step-num { color: var(--orange); } .step-num { transition: color .3s; }
+.addon { transition: background .25s; } .addon:hover { background: var(--card); }
+.hero-visual { position: absolute; right: clamp(24px, 6vw, 110px); top: 46%; transform: translateY(-50%); width: clamp(290px, 30vw, 430px); background: linear-gradient(160deg, #141414, #0b0b0b); border: 1px solid var(--border); border-top: 2px solid var(--orange); padding: 24px 26px; box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 60px rgba(255,77,0,.06); opacity: 0; animation: heroIn 1s ease .5s forwards; }
+.sc-head { display: flex; justify-content: space-between; align-items: center; font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--gray); margin-bottom: 18px; }
+.sc-tag { color: var(--orange); border: 1px solid rgba(255,77,0,.35); border-radius: 999px; padding: 2px 10px; }
+.sc-row { display: grid; grid-template-columns: 92px 1fr 30px; gap: 12px; align-items: center; padding: 9px 0; font-size: 13px; }
+.sc-row span { color: var(--white); font-weight: 500; } .sc-row b { font-family: 'DM Mono', monospace; font-weight: 500; font-size: 12px; color: var(--gray); text-align: right; }
+.sc-bar { height: 6px; background: #1c1c1c; border-radius: 999px; overflow: hidden; }
+.sc-bar i { display: block; height: 100%; width: var(--w); background: linear-gradient(90deg, #ff4d00, #ff8a4d); border-radius: 999px; animation: barfill 1.4s cubic-bezier(.2,.7,.2,1) .9s backwards; }
+.sc-fix { margin-top: 16px; padding: 12px 14px; background: rgba(255,77,0,.07); border: 1px solid rgba(255,77,0,.22); font-size: 12.5px; line-height: 1.55; color: var(--white); }
+.sc-fix small { display: block; font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--orange); margin-bottom: 4px; }
+.sc-foot { margin-top: 14px; font-size: 11px; color: #5a5a5a; line-height: 1.5; }
+.path { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; margin-top: 56px; position: relative; }
+.path::before { content: ''; position: absolute; left: 10%; right: 10%; top: 22px; height: 2px; background: linear-gradient(90deg, var(--orange), rgba(255,77,0,.15)); transform-origin: left; transform: scaleX(0); }
+.path.in::before { animation: draw 1.6s ease .2s forwards; }
+.path-node { text-align: center; padding: 0 10px; position: relative; }
+.path-dot { width: 46px; height: 46px; margin: 0 auto 16px; border-radius: 50%; background: var(--black); border: 2px solid var(--orange); display: flex; align-items: center; justify-content: center; font-family: 'Bebas Neue', sans-serif; font-size: 22px; color: var(--orange); position: relative; z-index: 1; }
+.path.in .path-dot { animation: pulse 2.4s ease-in-out infinite; }
+.path-node h4 { font-size: 15px; font-weight: 500; margin-bottom: 6px; }
+.path-node p { font-size: 12.5px; color: var(--gray); font-weight: 300; line-height: 1.6; }
+.faq { max-width: 820px; margin-top: 40px; border-top: 1px solid var(--border); }
+.faq details { border-bottom: 1px solid var(--border); }
+.faq summary { cursor: pointer; list-style: none; padding: 22px 40px 22px 0; font-size: 17px; font-weight: 500; position: relative; transition: color .2s; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: '+'; position: absolute; right: 6px; top: 50%; transform: translateY(-50%); font-family: 'DM Mono', monospace; font-size: 22px; color: var(--orange); transition: transform .25s; }
+.faq details[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+.faq summary:hover { color: var(--orange); }
+.faq .ans { padding: 0 40px 24px 0; font-size: 15px; color: var(--gray); font-weight: 300; line-height: 1.75; }
+.sticky-cta { display: none; }
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.in { opacity: 1; transform: none; }
+@media(max-width: 900px) {
+  .hero-visual { position: relative; right: auto; top: auto; transform: none; width: 100%; max-width: 440px; margin-top: 44px; animation-name: fadeUp; }
+  .path { grid-template-columns: 1fr; gap: 28px; margin-top: 40px; }
+  .path::before { left: 22px; right: auto; top: 22px; bottom: 22px; width: 2px; height: auto; transform-origin: top; transform: scaleY(0); }
+  .path.in::before { animation: drawy 1.6s ease .2s forwards; }
+  .path-node { display: grid; grid-template-columns: 46px 1fr; gap: 16px; text-align: left; padding: 0; }
+  .path-dot { margin: 0; }
+  .sticky-cta { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: rgba(8,8,8,.94); backdrop-filter: blur(10px); border-top: 1px solid var(--border); }
+  .sticky-cta a { display: block; text-align: center; padding: 14px; background: var(--orange); color: #fff; font-weight: 500; font-size: 14px; letter-spacing: .04em; text-transform: uppercase; text-decoration: none; border-radius: 2px; }
+  body { padding-bottom: 72px; }
+}
+@keyframes drawy { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .hero-tag, .hero h1, .hero-sub, .hero-pitch, .hero-actions, .hero-visual, .reveal { opacity: 1 !important; }
+  .reveal { transform: none !important; }
+  .path::before { transform: none !important; }
+}
+/* ASSESSMENT TWO-UP + SMALL PRINT */
+.two-up { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); margin-top: 48px; max-width: 880px; }
+.two-up .price-card { padding: 36px 32px; }
+.pricing-inner .small { font-size: 13px; color: var(--gray); font-weight: 300; max-width: 720px; margin-top: 24px; line-height: 1.7; }
+.limits { background: var(--card); border: 1px solid var(--border); border-left: 3px solid var(--orange); padding: 24px 28px; margin-top: 40px; max-width: 760px; font-size: 14px; color: var(--gray); line-height: 1.75; font-weight: 300; }
+.limits strong { color: var(--white); font-weight: 500; }
+.niche-links { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); margin-top: 40px; }
+.niche-links a { background: var(--black); padding: 36px 32px; text-decoration: none; color: var(--white); display: block; transition: background .2s; }
+.niche-links a:hover { background: var(--card); }
+.niche-links h3 { font-family: 'Bebas Neue', sans-serif; font-size: 32px; letter-spacing: .04em; margin-bottom: 10px; }
+.niche-links p { font-size: 14px; color: var(--gray); font-weight: 300; line-height: 1.7; margin-bottom: 14px; }
+.niche-links .go { font-family: 'DM Mono', monospace; font-size: 12px; color: var(--orange); letter-spacing: .08em; text-transform: uppercase; }
+.cta-sub { font-size: 14px; color: var(--gray); margin-top: 22px; }
+.cta-sub a { color: var(--white); }
+.price-tier { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--orange); letter-spacing: .1em; text-transform: uppercase; margin-bottom: 12px; display: block; }
+.price-card.featured::before { content: 'RECOMMENDED'; }
+.deliver-grid.four { grid-template-columns: repeat(4, 1fr); }
+@media(max-width: 1100px) { .deliver-grid.four { grid-template-columns: repeat(2, 1fr); } }
+@media(max-width: 900px) { .deliver-grid.four { grid-template-columns: 1fr; } .two-up { grid-template-columns: 1fr; } .niche-links { grid-template-columns: 1fr; } }
 </style>
 </head>
-<body data-active="elk">
+<body>
 
 <nav>
-  <div class="logo">GRIFFIN<span>CREATIVE</span></div>
+  <a href="/" class="logo" style="text-decoration:none;color:inherit;display:flex;align-items:center;gap:10px;"><img src="/images/logo-badge-griffin.webp" width="40" height="40" alt="Griffin Creative Labs" style="border-radius:50%;display:block;"><span style="color:inherit;">GRIFFIN<span style="color:var(--orange);">CREATIVE</span></span></a>
   <div class="nav-links">
-    <a href="#services">Services</a>
-    <a href="#pricing">Pricing</a>
-    <a href="#how">How It Works</a>
+    <a href="/#assessment">Assessment</a>
+    <a href="/#fixes">Monthly Services</a>
+    <a href="/#who">Who It's For</a>
     <a href="#contact" class="nav-cta">Book a Call</a>
   </div>
 </nav>
 
-<!-- HERO -->
 <section class="hero">
   <div class="hero-bg"></div>
-  <img class="hero-logo" src="/images/logo-badge.webp" width="900" height="900" alt="Griffin Creative Labs: marketing for outfitters" fetchpriority="high">
-  <div class="hero-tag">// Marketing for Elk Outfitters in the West</div>
-  <h1>FILL YOUR<br><span class="outline">CALENDAR.</span><br><span class="accent">EVERY SEASON.</span></h1>
-  <p class="hero-sub" data-niche-block="salmon" data-nosnippet>You know the water. We fill the boat. Real proof content from your own trips, a system that brings past clients back before next season even opens, and getting found by people already searching for a guide like you.</p>
-  <p class="hero-sub" data-niche-block="elk">You know the country. We fill the tags. We get you found by hunters already searching for an outfitter like you, build real proof content from your own hunts, and bring past clients back before next season's applications open.</p>
-  <div class="hero-pitch">If we even bring in one client, it pays for itself. Potentially then some.</div>
+  <div class="hero-tag">// Business assessments for dental practices and insurance agencies</div>
+  <h1>FIND WHERE<br><span class="outline">YOU'RE LOSING</span><br><span class="accent">NEW BUSINESS.</span></h1>
+  <p class="hero-sub">We review how people find you, reach you and hear back from you. You get a scorecard and a written roadmap, and if you want, we run the fixes every month.</p>
+  <div class="hero-pitch">Paid assessment first. Then a plan you can use with us or without us.</div>
   <div class="hero-actions">
-    <a href="#pricing" class="btn-primary">See Pricing</a>
-    <a href="#contact" class="btn-ghost">Book a Call</a>
+    <a href="#assessment" class="btn-primary">See The Assessments</a>
+    <a href="https://calendly.com/hello-griffincreativelab/15-minute-phone-call" target="_blank" rel="noopener" class="btn-ghost">Book a 15-Minute Call</a>
+  </div>
+  <div class="hero-visual">
+    <div class="sc-head"><span>Sample scorecard</span><span class="sc-tag">Illustration</span></div>
+    <div class="sc-row"><span>Found</span><div class="sc-bar"><i style="--w:72%"></i></div><b>72</b></div>
+    <div class="sc-row"><span>Reachable</span><div class="sc-bar"><i style="--w:48%"></i></div><b>48</b></div>
+    <div class="sc-row"><span>Answered</span><div class="sc-bar"><i style="--w:61%"></i></div><b>61</b></div>
+    <div class="sc-row"><span>Followed up</span><div class="sc-bar"><i style="--w:35%"></i></div><b>35</b></div>
+    <div class="sc-fix"><small>Fix this first</small>Make the phone number tap-to-call on mobile, so a new patient can reach you in one tap.</div>
+    <div class="sc-foot">Example only, not a real client. Your scores come from your own evidence, and anything we can't confirm is marked that way.</div>
   </div>
 </section>
 
-<!-- TICKER -->
-<div class="ticker">
-  <div class="ticker-inner">
-    <span class="ticker-item">Book-Next-Season Emails <span>✦</span></span>
-    <span class="ticker-item">Real Trip Proof Content <span>✦</span></span>
-    <span class="ticker-item">Google Business Profile <span>✦</span></span>
-    <span class="ticker-item">Review Automation <span>✦</span></span>
-    <span class="ticker-item">Referral Programs <span>✦</span></span>
-    <span class="ticker-item">Season-Timed Campaigns <span>✦</span></span>
-    <span class="ticker-item">Book-Next-Season Emails <span>✦</span></span>
-    <span class="ticker-item">Real Trip Proof Content <span>✦</span></span>
-    <span class="ticker-item">Google Business Profile <span>✦</span></span>
-    <span class="ticker-item">Review Automation <span>✦</span></span>
-    <span class="ticker-item">Referral Programs <span>✦</span></span>
-    <span class="ticker-item">Season-Timed Campaigns <span>✦</span></span>
-  </div>
-</div>
+<div class="ticker"><div class="ticker-inner"><span class="ticker-item">Practice Assessment <span>✦</span></span><span class="ticker-item">30-Day Roadmap <span>✦</span></span><span class="ticker-item">90-Day Roadmap <span>✦</span></span><span class="ticker-item">Website Audit <span>✦</span></span><span class="ticker-item">Google Rank Build <span>✦</span></span><span class="ticker-item">Review Requests <span>✦</span></span><span class="ticker-item">Missed-Call Text-Back <span>✦</span></span><span class="ticker-item">Practice Assessment <span>✦</span></span><span class="ticker-item">30-Day Roadmap <span>✦</span></span><span class="ticker-item">90-Day Roadmap <span>✦</span></span><span class="ticker-item">Website Audit <span>✦</span></span><span class="ticker-item">Google Rank Build <span>✦</span></span><span class="ticker-item">Review Requests <span>✦</span></span><span class="ticker-item">Missed-Call Text-Back <span>✦</span></span></div></div>
 
-<!-- BUILT FOR -->
-<div style="background:var(--card);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+<div id="path" class="section" style="padding-bottom:40px;"><span class="sec-tag">// The Path</span><h2 class="sec-title">FROM SEARCH<br>TO BOOKED.</h2><p style="font-size:17px;color:var(--gray);max-width:620px;font-weight:300;line-height:1.7;">Every customer takes the same five steps. A leak at any one of them costs you business, and most owners only ever see the last step. The assessment follows the whole path.</p><div class="path"><div class="path-node"><div class="path-dot">1</div><div><h4>Searches</h4><p>They look for a dentist or an agent near them.</p></div></div><div class="path-node"><div class="path-dot">2</div><div><h4>Finds you</h4><p>Your Google listing and site show up and say what you do.</p></div></div><div class="path-node"><div class="path-dot">3</div><div><h4>Reaches you</h4><p>One tap to call, book or ask for a quote.</p></div></div><div class="path-node"><div class="path-dot">4</div><div><h4>Hears back</h4><p>Someone answers, or a text goes back right away.</p></div></div><div class="path-node"><div class="path-dot">5</div><div><h4>Comes back</h4><p>Reminders and renewals bring them back.</p></div></div></div></div>
+
+<div id="who" style="background:var(--card);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
   <div class="section" style="padding:80px 40px;">
-    <span class="sec-tag">// Built For Booking, Not Just Looking</span>
-    <h2 class="sec-title">MARKETING THAT<br>FILLS SEATS.</h2>
-    <p style="font-size:17px;color:var(--gray);max-width:640px;font-weight:300;line-height:1.7;" data-niche-block="salmon" data-nosnippet>Your real problem isn't brand awareness — it's empty seats on the boat and a long off-season between runs. We build the system that fixes both: getting found by people already searching for a guide, and bringing your past clients back before the season even opens.</p>
-    <p style="font-size:17px;color:var(--gray);max-width:640px;font-weight:300;line-height:1.7;" data-niche-block="elk">Your real problem isn't brand awareness — it's empty tags and a long stretch between seasons. Most hunters can't book a guided hunt every year, so you need new hunters as much as returning ones. We build the system that does both: getting found by people already searching for an outfitter, and bringing your past clients back before next year's applications open. Everything we build stays yours: your Google profile, your website and your client list. We don't rent you leads.</p>
-
-    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);margin-top:48px;">
-      <div style="background:var(--black);padding:36px 32px;">
-        <div style="font-family:'DM Mono',monospace;font-size:11px;color:var(--orange);letter-spacing:0.1em;margin-bottom:14px;">01 // FOUND</div>
-        <h3 style="font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:0.04em;margin-bottom:12px;">GET FOUND FIRST</h3>
-        <p style="font-size:14px;color:var(--gray);font-weight:300;line-height:1.7;">Google Business Profile built out right, real reviews coming in automatically, and your site set up for the exact searches people already run before booking.</p>
-      </div>
-      <div style="background:var(--black);padding:36px 32px;">
-        <div style="font-family:'DM Mono',monospace;font-size:11px;color:var(--orange);letter-spacing:0.1em;margin-bottom:14px;">02 // PROOF</div>
-        <h3 style="font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:0.04em;margin-bottom:12px;">REAL TRIPS, NOT STOCK</h3>
-        <p style="font-size:14px;color:var(--gray);font-weight:300;line-height:1.7;">Your own catch and harvest photos turned into finished, ready-to-post proof content. Nobody books off a stock photo — they book off seeing what actually happens on your trips.</p>
-      </div>
-      <div style="background:var(--black);padding:36px 32px;">
-        <div style="font-family:'DM Mono',monospace;font-size:11px;color:var(--orange);letter-spacing:0.1em;margin-bottom:14px;">03 // RETURN</div>
-        <h3 style="font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:0.04em;margin-bottom:12px;">BRING THEM BACK</h3>
-        <p style="font-size:14px;color:var(--gray);font-weight:300;line-height:1.7;">A written, ready-to-send sequence that reaches your own past clients the moment next season opens — before they book with anyone else.</p>
-      </div>
+    <span class="sec-tag">// Who It's For</span>
+    <h2 class="sec-title">BUILT FOR BUSINESSES<br>THAT LIVE ON PHONE CALLS.</h2>
+    <p style="font-size:17px;color:var(--gray);max-width:640px;font-weight:300;line-height:1.7;">Most owners are busy doing the work, not watching the front door. We look at what happens between someone finding you and someone booking, and we write down where it leaks.</p>
+    <div class="niche-links">
+      <a href="/dentists.html"><h3>Dental Practices</h3><p>New patients search, call and compare. We look at how easily they can find you, reach you, and see that you take their insurance.</p><span class="go">See the dental assessment →</span></a>
+      <a href="/insurance-agencies.html"><h3>Insurance Agencies</h3><p>Quote requests and renewals depend on fast answers. We look at how quickly leads get a reply and how renewals are followed up.</p><span class="go">See the agency assessment →</span></a>
     </div>
+    <p class="small" style="font-size:13px;color:var(--gray);font-weight:300;margin-top:24px;">Serving Oregon, California and Hawaii.</p>
   </div>
 </div>
 
-<!-- WHAT WE DELIVER -->
-<div id="services">
-  <div class="section">
-    <span class="sec-tag">// What We Deliver</span>
-    <h2 class="sec-title">EVERYTHING THAT<br>FILLS THE CALENDAR.</h2>
-    <p style="font-size:17px;color:var(--gray);max-width:580px;font-weight:300;line-height:1.7;">No ad jargon, no homework. We hand you a working system — built and running, not a strategy doc you have to execute yourself.</p>
-
-    <div class="deliver-grid">
-      <div class="deliver-card">
-        <div class="deliver-num">01</div>
-        <h3>Book-Next-Season System</h3>
-        <p>A 3-email sequence to your own past clients, timed to launch the moment your season closes — before they book with someone else. Written, reviewed, and running — not a template you fill in yourself.</p>
-      </div>
-      <div class="deliver-card">
-        <div class="deliver-num">02</div>
-        <h3>Real Trip Proof Content</h3>
-        <p>Your own catch and harvest photos turned into finished, ready-to-post ads and social content every month. No stock photography, no staged shots — the real thing, done right.</p>
-      </div>
-      <div class="deliver-card">
-        <div class="deliver-num">03</div>
-        <h3>Google Business Profile</h3>
-        <p>Claimed, filled out, and optimized for the exact searches people run before booking — plus an automated system that asks every client for a review after their trip.</p>
-      </div>
-      <div class="deliver-card">
-        <div class="deliver-num">04</div>
-        <h3>Referral Program</h3>
-        <p>A trackable link for your past clients to send to friends, with a real incentive attached — so word-of-mouth stops being an accident and starts being a system.</p>
-      </div>
-      <div class="deliver-card">
-        <div class="deliver-num">05</div>
-        <h3>Season-Timed Campaigns</h3>
-        <p>Content and outreach queued to your actual calendar — season open, prime dates, off-season check-ins — not a generic monthly schedule that ignores how your business actually runs.</p>
-      </div>
-      <div class="deliver-card">
-        <div class="deliver-num">06</div>
-        <h3>Local Search &amp; Booking</h3>
-        <p>Your Google profile, listings and website tuned so hunters find you when they search for an outfitter in your region, plus a real booking system if you don't already have one — and reporting built around seats filled, not clicks. Paid Google ads are an optional add-on.</p>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- WHY IT WORKS -->
-<div style="background:var(--card);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
-  <div class="section" style="padding:80px 40px;">
-    <span class="sec-tag">// Why It Works</span>
-    <h2 class="sec-title">THE MATH IS<br><span style="color:var(--orange);">SIMPLE.</span></h2>
-    <p style="font-size:17px;color:var(--gray);max-width:640px;font-weight:300;line-height:1.7;margin-bottom:0;">You don't need a hundred new clients for this to be worth it. You need one.</p>
-
-    <div class="math-box" data-niche-block="salmon" data-nosnippet style="max-width:640px;">
-      <div class="math-row"><span class="label">One full-day charter, booked</span><span class="value">~$1,500–2,000</span></div>
-      <div class="math-row"><span class="label">A season of our Full Season plan</span><span class="value">~$750/mo</span></div>
-      <div class="math-row total"><span class="label">One extra booking covers</span><span class="value">2+ months, paid for</span></div>
-    </div>
-    <div class="math-box" data-niche-block="elk" style="max-width:640px;">
-      <div class="math-row"><span class="label">One guided elk hunt, booked</span><span class="value">~$4,000–7,000</span></div>
-      <div class="math-row total"><span class="label">One extra client</span><span class="value">covers months of the work</span></div>
-    </div>
-    <p style="font-size:13px;color:var(--gray);font-weight:300;margin-top:20px;max-width:640px;">Rough industry ranges, not a quote for your specific trips — the point stands either way: this doesn't need to work a hundred times to be worth it. It needs to work once.</p>
-  </div>
-</div>
-
-<!-- PRICING -->
-<div id="pricing" class="pricing-section">
+<div id="assessment" class="pricing-section">
   <div class="pricing-inner">
-    <span class="sec-tag">// Pricing</span>
-    <h2 class="sec-title">NO CONTRACTS.<br>CANCEL ANYTIME.</h2>
-    <p style="font-size:16px;color:var(--gray);font-weight:300;max-width:560px;">Priced around what one real client is actually worth to a guided elk hunt — not a generic marketing retainer.</p>
+    <span class="sec-tag">// The Assessment</span>
+    <h2 class="sec-title">START WITH A CLEAR<br>PICTURE. THEN A PLAN.</h2>
+    <p style="font-size:16px;color:var(--gray);font-weight:300;max-width:600px;line-height:1.7;">Every client starts with an assessment. You get a scorecard, the specific things we found, and a written roadmap ranked by what to fix first. You can take it and do the work yourself, or we can do it for you.</p>
 
-    <!-- SALMON PRICING -->
-    <div class="pricing-grid" data-niche-block="salmon" data-nosnippet>
+    <div class="two-up">
       <div class="price-card">
-        <div class="price-name">Get Found</div>
-        <div class="price-desc">Show up when people search for a salmon guide on the Oregon coast.</div>
-        <div class="price-amount">$350<span>/mo</span></div>
-        <div class="price-period">Billed monthly · Cancel anytime</div>
+        <span class="price-tier">Start here</span>
+        <div class="price-name">Practice Assessment</div>
+        <div class="price-desc">Outside-in review of how you're found, answered and followed up.</div>
+        <div class="price-amount">$397</div>
+        <div class="price-period">One time · Delivered in about 3 business days</div>
         <ul class="price-features">
-          <li class="highlight">Google Business Profile setup + optimization</li>
-          <li class="highlight">Automated review requests by email after every trip</li>
-          <li class="highlight">Monthly proof-content batch from your real trips</li>
-          <li>Local search cleanup on your site</li>
+          <li class="highlight">30-day roadmap, ranked by what to fix first</li>
+          <li>Review of how you're found, answered and followed up</li>
+          <li>Website check: mobile, tap-to-call, key pages, search listing</li>
+          <li>Four-area scorecard with the evidence behind each finding</li>
+          <li>Short owner questionnaire (about 15 minutes)</li>
+          <li>30-minute walkthrough call</li>
         </ul>
-        <a href="#contact" class="price-btn price-btn-outline">Book a Call →</a>
+        <a href="https://calendly.com/hello-griffincreativelab/15-minute-phone-call" target="_blank" rel="noopener" class="price-btn price-btn-outline">Book a Call →</a>
       </div>
       <div class="price-card featured">
-        <div class="price-name">Full Season</div>
-        <div class="price-desc">Everything in Get Found, plus the system that fights the off-season.</div>
-        <div class="price-amount">$750<span>/mo</span></div>
-        <div class="price-period">Billed monthly · Cancel anytime</div>
+        <span class="price-tier">Go deeper</span>
+        <div class="price-name">Deep Assessment</div>
+        <div class="price-desc">Adds the owner interview and your own numbers for a longer, firmer plan.</div>
+        <div class="price-amount">$1,497</div>
+        <div class="price-period">One time · Delivered in about 7 business days</div>
         <ul class="price-features">
-          <li class="highlight">Book-next-season email sequence, built &amp; running</li>
-          <li class="highlight">Referral program with a real incentive</li>
-          <li class="highlight">Season-timed campaign calendar</li>
-          <li>Everything in Get Found</li>
+          <li class="highlight">90-day roadmap with owners and success measures</li>
+          <li class="highlight">Everything in the Practice Assessment</li>
+          <li class="highlight">Full website audit, page by page</li>
+          <li class="highlight">Google rank baseline: where you show up today for the searches that matter</li>
+          <li>Owner interview and your own totals (counts only, never records)</li>
+          <li>Eight-area scorecard</li>
+          <li>60-minute walkthrough and a 30-day progress check</li>
         </ul>
-        <a href="#contact" class="price-btn price-btn-filled">Book a Call →</a>
-      </div>
-      <div class="price-card">
-        <div class="price-name">Booked Out</div>
-        <div class="price-desc">For guides who want every remaining seat actively filled.</div>
-        <div class="price-amount">$1,500<span>/mo</span></div>
-        <div class="price-period">Billed monthly · Cancel anytime</div>
-        <ul class="price-features">
-          <li class="highlight">Managed local search ads (booking-intent only)</li>
-          <li class="highlight">Booking system setup, if you don't have one</li>
-          <li class="highlight">Monthly report built around seats filled</li>
-          <li>Everything in Full Season</li>
-        </ul>
-        <a href="#contact" class="price-btn price-btn-outline">Book a Call →</a>
+        <a href="https://calendly.com/hello-griffincreativelab/15-minute-phone-call" target="_blank" rel="noopener" class="price-btn price-btn-filled">Book a Call →</a>
       </div>
     </div>
-
-    <!-- ELK PRICING — single offer only, per 2026-10-08: Get Found / Full
-         Season deliverables are now used as lead magnets to sell this
-         directly, not sold as their own tiers. -->
-    <div class="pricing-grid single" data-niche-block="elk">
-      <div class="price-card">
-        <div class="price-name">Booked Out</div>
-        <div class="price-desc">Everything it takes to keep every remaining tag actively filled.</div>
-        <div class="price-period">Billed monthly · No contract · Cancel anytime</div>
-        <ul class="price-features">
-          <li class="highlight">Google Business Profile setup + optimization</li>
-          <li class="highlight">Automated review requests by email after every hunt</li>
-          <li class="highlight">Monthly proof-content batch from your real hunts</li>
-          <li class="highlight">Book-next-season email sequence, built &amp; running</li>
-          <li class="highlight">Referral program with a real incentive</li>
-          <li class="highlight">Season- &amp; tag-draw-timed campaign calendar</li>
-          <li class="highlight">Help ranking in Google: Search Console set up with you, a title and description for every page, and a page for each hunt you sell</li>
-          <li class="highlight">Managed local search: profile and listings tuned to be found by hunters</li>
-          <li class="highlight">Booking system setup, if you don't have one</li>
-          <li>Monthly check of what hunters searched and which of your pages showed up</li>
-          <li>Monthly report built around tags filled</li>
-        </ul>
-        <a href="#contact" class="price-btn price-btn-filled">Book a Call →</a>
-      </div>
-    </div>
-
-    <p class="pricing-note">No Stripe link yet on purpose — every plan starts with a call, not a credit card, so we can confirm it actually fits your season before anything's billed.</p>
+    <p class="small">Prices are where we're starting and may change, and we'll confirm the price with you on the call. Testimonials are loved and welcomed, at your convenience.</p>
   </div>
 </div>
 
-<!-- ADD-ONS -->
-<div class="section">
-  <span class="sec-tag">// Add-Ons</span>
-  <h2 class="sec-title">EXTRA SERVICES</h2>
+<div id="fixes" class="section">
+  <span class="sec-tag">// After The Assessment</span>
+  <h2 class="sec-title">WE FIX WHAT THE<br>ASSESSMENT FINDS.</h2>
+  <p style="font-size:17px;color:var(--gray);max-width:620px;font-weight:300;line-height:1.7;">If you want help with the roadmap, we run the pieces for you every month. We only recommend what the findings support, and you can stop any time.</p>
+
+  <div class="deliver-grid four" style="margin-top:40px;">
+    <div class="deliver-card"><div class="deliver-num">01</div><h3>Website Audit</h3><p>A page-by-page review of your site: how it looks on a phone, how fast it loads, whether people can call or book in one tap, and what's missing. Ranked fix list included.</p><span class="deliver-tag">One time</span></div>
+    <div class="deliver-card"><div class="deliver-num">02</div><h3>Google Profile Management</h3><p>Posts, photos, hours, services and questions kept current, so people who search for you see an active, accurate listing.</p></div>
+    <div class="deliver-card"><div class="deliver-num">03</div><h3>Review Requests &amp; Replies</h3><p>A steady, honest way to ask happy customers for reviews, plus replies drafted for you to approve.</p></div>
+    <div class="deliver-card"><div class="deliver-num">04</div><h3>Automated Email Sequences</h3><p>Written, reviewed and running: follow-ups and reminders that go out without anyone having to remember.</p></div>
+    <div class="deliver-card"><div class="deliver-num">05</div><h3>Google Rank Build</h3><p>Steady work to help you show up higher for the local searches your customers run: your profile, your pages, your listings and your reviews, with a monthly report of where you stand.</p></div>
+    <div class="deliver-card"><div class="deliver-num">06</div><h3>Missed-Call Text &amp; Replies</h3><p>When a call goes unanswered, a text goes back right away and answers common questions. Always identified as automated, handed to your team for anything unclear.</p><span class="deliver-tag">Pilot</span></div>
+    <div class="deliver-card"><div class="deliver-num">07</div><h3>Website Changes</h3><p>We work through the fix list from your website audit: a set number of hours a month of real changes to your site, on the Complete plan.</p></div>
+    <div class="deliver-card"><div class="deliver-num">08</div><h3>Monthly Scorecard</h3><p>One page every month: what we did, what changed, where you show up, and what's next. No jargon, no padding.</p></div>
+  </div>
+
+  <div class="pricing-grid" style="margin-top:56px;">
+    <div class="price-card">
+      <div class="price-name">Foundation</div>
+      <div class="price-desc">Get found and get reviews.</div>
+      <div class="price-amount">$497<span>/mo</span></div>
+      <div class="price-period">+ $500 setup, includes a website audit · Month to month</div>
+      <ul class="price-features">
+        <li class="highlight">Google profile management</li>
+        <li class="highlight">Review requests and replies</li>
+        <li>One automated email sequence</li>
+        <li>Monthly scorecard</li>
+      </ul>
+      <a href="https://calendly.com/hello-griffincreativelab/15-minute-phone-call" target="_blank" rel="noopener" class="price-btn price-btn-outline">Book a Call →</a>
+    </div>
+    <div class="price-card featured">
+      <div class="price-name">Growth</div>
+      <div class="price-desc">Rank higher and never lose a lead to a missed call.</div>
+      <div class="price-amount">$997<span>/mo</span></div>
+      <div class="price-period">+ $500 setup, includes a website audit · Month to month</div>
+      <ul class="price-features">
+        <li class="highlight">Everything in Foundation</li>
+        <li class="highlight">Google Rank Build</li>
+        <li class="highlight">Missed-call text and AI text replies</li>
+        <li>Two automated email sequences</li>
+        <li>Monthly scorecard</li>
+      </ul>
+      <a href="https://calendly.com/hello-griffincreativelab/15-minute-phone-call" target="_blank" rel="noopener" class="price-btn price-btn-filled">Book a Call →</a>
+    </div>
+    <div class="price-card">
+      <div class="price-name">Complete</div>
+      <div class="price-desc">The full front door.</div>
+      <div class="price-amount">$1,397<span>/mo</span></div>
+      <div class="price-period">+ $750 setup, includes a website audit · Month to month</div>
+      <ul class="price-features">
+        <li class="highlight">Everything in Growth</li>
+        <li class="highlight">Up to 4 hours a month of website changes from your audit</li>
+        <li>Three automated email sequences</li>
+        <li>Quarterly review</li>
+      </ul>
+      <a href="https://calendly.com/hello-griffincreativelab/15-minute-phone-call" target="_blank" rel="noopener" class="price-btn price-btn-outline">Book a Call →</a>
+    </div>
+  </div>
   <div class="addons-grid">
-    <div class="addon">
-      <h4>Extra Proof-Content Batch</h4>
-      <p>Another round of finished ads from a fresh batch of trip photos — same month, beyond your plan's limit.</p>
-      <div class="addon-price">$150<span> per batch</span></div>
-    </div>
-    <div class="addon">
-      <h4>Rush Setup</h4>
-      <p>Need your Google Business Profile and book-next-season sequence live before a specific date? We prioritize your build.</p>
-      <div class="addon-price">$200<span> one-time</span></div>
-    </div>
-    <div class="addon">
-      <h4>Off-Season Check-In Report</h4>
-      <p>A one-off look at bookings, reviews, and what's working — useful if you're not on a plan that includes monthly reporting.</p>
-      <div class="addon-price">$150<span> per report</span></div>
-    </div>
-    <div class="addon">
-      <h4>Extra Referral Mailer</h4>
-      <p>An additional referral push to your client list beyond the standard program — timed to a slow stretch or a specific goal.</p>
-      <div class="addon-price">$100<span> per send</span></div>
-    </div>
+    <div class="addon"><h4>Website Audit (on its own)</h4><p>A full page-by-page audit of your website with a ranked fix list and a short walkthrough call. Not ready for a full assessment? Start here.</p><div class="addon-price">$297<span> one time</span></div></div>
+    <div class="addon"><h4>Google Rank Build (add to Foundation)</h4><p>Local ranking work on its own, added to any plan that doesn't already include it, with a monthly report of where you show up.</p><div class="addon-price">$447<span> per month</span></div></div>
   </div>
+  <p class="small" style="font-size:13px;color:var(--gray);font-weight:300;max-width:720px;margin-top:24px;line-height:1.7;">Nobody can promise a specific Google ranking, and we won't. Local rankings usually take a few months to move, so we track where you show up and report it every month. Starting prices, set after your assessment so they match what it found. The missed-call text assistant is a pilot and is reviewed with you before anything goes live. An AI phone receptionist is not available yet; we will offer it only after testing it carefully, and you can ask to be considered.</p>
 </div>
 
-<!-- HOW IT WORKS -->
 <div id="how" style="background:var(--card);border-top:1px solid var(--border);padding:100px 40px;">
   <div style="max-width:1200px;margin:0 auto;">
     <span class="sec-tag">// The Process</span>
-    <h2 class="sec-title">SIMPLE. REAL. RUNNING.</h2>
+    <h2 class="sec-title">SIMPLE. WRITTEN DOWN.</h2>
     <div class="steps">
-      <div class="step">
-        <div class="step-num">01</div>
-        <h4>You send a few photos</h4>
-        <p>A handful of real trip photos and, if you have one, a list of past clients. Takes 10 minutes.</p>
-      </div>
-      <div class="step">
-        <div class="step-num">02</div>
-        <h4>We build the system</h4>
-        <p>Your Google Business Profile, proof content, and book-next-season sequence get built — reviewed before anything goes out.</p>
-      </div>
-      <div class="step">
-        <div class="step-num">03</div>
-        <h4>It goes live</h4>
-        <p>Timed to your real season — not a generic monthly schedule that ignores when your business actually runs.</p>
-      </div>
-      <div class="step">
-        <div class="step-num">04</div>
-        <h4>You fill the calendar</h4>
-        <p>We track what's actually working — real clicks, real bookings — and adjust every season based on results.</p>
-      </div>
+      <div class="step"><div class="step-num">01</div><h4>A 15-minute call</h4><p>We learn how your business works and tell you honestly whether an assessment fits.</p></div>
+      <div class="step"><div class="step-num">02</div><h4>We look closely</h4><p>We review how people find you, reach you and hear back from you, using public information and your short questionnaire.</p></div>
+      <div class="step"><div class="step-num">03</div><h4>You get the roadmap</h4><p>A scorecard and a ranked plan you can act on, walked through with you on a call.</p></div>
+      <div class="step"><div class="step-num">04</div><h4>You choose what's next</h4><p>Do it yourself, or have us run the fixes monthly. No pressure either way.</p></div>
     </div>
   </div>
 </div>
 
-<!-- CTA -->
+<div class="section" style="padding-top:60px;padding-bottom:60px;">
+  <span class="sec-tag">// Straight Talk</span>
+  <h2 class="sec-title">WHAT THIS IS,<br>AND ISN'T.</h2>
+  <div class="limits">
+    <p><strong>It's an assessment, not a certified audit.</strong> We review how your business is found, answered and followed up, and we write down what we see. We don't do financial audits and we don't give legal, medical or insurance advice.</p>
+    <p style="margin-top:12px;"><strong>Every finding shows its evidence.</strong> If we couldn't confirm something, the report says so instead of guessing.</p>
+    <p style="margin-top:12px;"><strong>We use public information. We don't ask for patient or client records for an assessment.</strong></p>
+  </div>
+</div>
+
+<div id="faq" class="section" style="padding-top:60px;"><span class="sec-tag">// Questions</span><h2 class="sec-title">STRAIGHT ANSWERS.</h2><div class="faq"><details><summary>How long does an assessment take?</summary><div class="ans">The Practice Assessment is delivered about 3 business days after our call and your short questionnaire. The Deep Assessment takes about 7 business days because it includes an owner interview and a full website audit.</div></details><details><summary>Do you need access to our patient records?</summary><div class="ans">No. We never ask for patient records or protected health information. The Practice Assessment uses public information and a short questionnaire. The Deep Assessment adds your own totals, such as counts of calls or enquiries, never individual records.</div></details><details><summary>Is this a certified audit?</summary><div class="ans">No. It's an assessment: we review how you're found, answered and followed up, and write down what we see with the evidence behind it. We don't do financial audits and we don't give legal, medical or insurance advice.</div></details><details><summary>Can I use the roadmap without hiring you?</summary><div class="ans">Yes. The roadmap is yours to keep and use however you like. If you'd rather have us run the fixes, we do that monthly, and you can stop any time.</div></details><details><summary>Can you guarantee a Google ranking?</summary><div class="ans">No, and neither can anyone else. Local rankings usually take a few months to move. We track where you show up and report it every month so you can see the direction.</div></details><details><summary>We're outside Oregon, California and Hawaii. Can you still help?</summary><div class="ans">We're starting in those three states. Get in touch and we'll tell you honestly whether we can help.</div></details></div></div>
+
 <div id="contact" class="cta-section">
-  <h2>READY TO<br><span class="outline">BOOK</span> OUT<br>THE SEASON?</h2>
-  <p>Book a free 15-minute call. We'll show you exactly what we'd build for your season.</p>
-  <a href="https://calendly.com/hello-griffincreativelab/15-minute-phone-call" target="_blank" class="btn-primary">Book a Free Call →</a>
+  <h2>FIND OUT WHERE<br><span class="outline">IT'S</span> LEAKING.</h2>
+  <p>Book a free 15-minute call. We'll tell you what we'd look at first, and whether an assessment makes sense for you.</p>
+  <a href="https://calendly.com/hello-griffincreativelab/15-minute-phone-call" target="_blank" rel="noopener" class="btn-primary">Book a Free Call →</a>
+  <p class="cta-sub">Prefer email? <a href="mailto:hello@griffincreativelab.com">hello@griffincreativelab.com</a></p>
 </div>
 
 <footer>
-  <div class="logo" style="font-size:20px;">GRIFFIN<span>CREATIVE</span></div>
+  <div class="logo" style="font-size:20px;display:flex;align-items:center;gap:10px;"><img src="/images/logo-badge-griffin.webp" width="44" height="44" alt="" style="border-radius:50%;display:block;"><span>GRIFFIN<span style="color:var(--orange);">CREATIVE</span></span></div>
   <p>© 2026 Griffin Creative Labs. All rights reserved.</p>
-  <p>Elk outfitters in the West.</p>
+  <p>Dental practices and insurance agencies in Oregon, California and Hawaii.</p>
   <p style="margin-top:14px;font-size:13px;">
-    <a href="outfitter-marketing.html" style="color:var(--gray);text-decoration:none;">How to market an outfitter business</a> &nbsp;·&nbsp;
-    <a href="google-business-profile-for-outfitters.html" style="color:var(--gray);text-decoration:none;">Google Business Profile for outfitters</a> &nbsp;·&nbsp;
-    <a href="rebook-past-hunters.html" style="color:var(--gray);text-decoration:none;">Rebooking emails</a> &nbsp;·&nbsp;
-    <a href="outfitter-google-reviews.html" style="color:var(--gray);text-decoration:none;">Google reviews for outfitters</a> &nbsp;·&nbsp;
-    <a href="outfitter-website-photos.html" style="color:var(--gray);text-decoration:none;">Outfitter website photos</a> &nbsp;·&nbsp;
-    <a href="draw-dates.html" style="color:var(--gray);text-decoration:none;">Elk application dates</a>
+    <a href="/dentists.html" style="color:var(--gray);text-decoration:none;">For dental practices</a> &nbsp;·&nbsp;
+    <a href="/insurance-agencies.html" style="color:var(--gray);text-decoration:none;">For insurance agencies</a> &nbsp;·&nbsp;
+    <a href="/outfitters.html" style="color:var(--gray);text-decoration:none;">Marketing for elk outfitters</a>
   </p>
 </footer>
+
+<div class="sticky-cta"><a href="https://calendly.com/hello-griffincreativelab/15-minute-phone-call" target="_blank" rel="noopener">Book a free 15-minute call</a></div>
+
+<script>
+(function () {
+  try {
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || !('IntersectionObserver' in window)) return;
+    var sel = '.sec-title, .sec-tag, .deliver-card, .price-card, .step, .addon, .niche-links a, .limits, .faq details, .path-node, .math-box';
+    var els = Array.prototype.slice.call(document.querySelectorAll(sel));
+    els.forEach(function (el, i) {
+      var sibs = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
+      el.classList.add('reveal');
+      el.style.transitionDelay = Math.min(sibs, 6) * 70 + 'ms';
+    });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    els.forEach(function (el) { io.observe(el); });
+    var path = document.querySelector('.path');
+    if (path) {
+      var po = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { path.classList.add('in'); po.disconnect(); } }, { threshold: 0.3 });
+      po.observe(path);
+    }
+  } catch (err) {}
+})();
+</script>
 
 </body>
 </html>
