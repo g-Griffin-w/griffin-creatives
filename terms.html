@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terms of Service | Griffin Creative Labs</title>
+<meta name="description" content="The terms for assessments, website audits and monthly services from Griffin Creative Labs: what you get, payment, refunds and cancelling.">
+<link rel="canonical" href="https://www.griffincreativelab.com/terms.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Griffin Creative Labs">
+<meta property="og:title" content="Terms of Service | Griffin Creative Labs">
+<meta property="og:description" content="Terms for assessments, website audits and monthly services.">
+<meta property="og:url" content="https://www.griffincreativelab.com/terms.html">
+<meta property="og:image" content="https://www.griffincreativelab.com/images/logo-badge-griffin.webp">
+<meta name="twitter:card" content="summary">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --black: #080808; --white: #f0ece3; --orange: #ff4d00; --gray: #888; --card: #111; --border: #1e1e1e; }
+html { scroll-behavior: smooth; }
+body { font-family: 'DM Sans', sans-serif; background: var(--black); color: var(--white); overflow-x: hidden; }
+
+/* NAV */
+nav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; background: rgba(8,8,8,0.9); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+.logo { font-family: 'Bebas Neue', sans-serif; font-size: 28px; letter-spacing: 0.04em; }
+.logo span { color: var(--orange); }
+.nav-links { display: flex; gap: 32px; align-items: center; }
+.nav-links a { font-size: 13px; font-weight: 500; color: var(--gray); text-decoration: none; letter-spacing: 0.06em; text-transform: uppercase; transition: color 0.2s; }
+.nav-links a:hover { color: var(--white); }
+.nav-cta { padding: 8px 20px; background: var(--orange) !important; color: #fff !important; border-radius: 2px; }
+
+/* HERO */
+.hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; padding: 160px 40px 80px; position: relative; overflow: hidden; }
+.hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 60% at 60% 40%, rgba(255,77,0,0.07) 0%, transparent 70%); pointer-events: none; }
+.hero-logo { position: absolute; right: clamp(24px, 6vw, 110px); top: 41%; transform: translateY(-50%); width: clamp(240px, 31vw, 480px); height: auto; pointer-events: none; }
+.hero-tag { font-family: 'DM Mono', monospace; font-size: 12px; color: var(--orange); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 24px; }
+.hero h1 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(64px, 11vw, 150px); line-height: 0.92; letter-spacing: 0.01em; max-width: 920px; }
+.hero h1 .outline { -webkit-text-stroke: 1px var(--white); color: transparent; }
+.hero h1 .accent { color: var(--orange); }
+.hero-sub { font-size: 18px; color: var(--gray); max-width: 520px; line-height: 1.65; margin-top: 32px; font-weight: 300; }
+.hero-pitch { margin-top: 28px; padding: 16px 22px; background: var(--card); border: 1px solid var(--border); border-left: 3px solid var(--orange); max-width: 520px; font-size: 15px; line-height: 1.6; color: var(--white); font-weight: 400; }
+.hero-actions { display: flex; gap: 16px; margin-top: 40px; align-items: center; flex-wrap: wrap; }
+.btn-primary { padding: 16px 36px; background: var(--orange); color: #fff; font-size: 15px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; border: none; border-radius: 2px; cursor: pointer; text-decoration: none; transition: opacity 0.2s; display: inline-block; }
+.btn-primary:hover { opacity: 0.85; }
+.btn-ghost { padding: 16px 36px; background: transparent; color: var(--white); font-size: 15px; font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; border: 1px solid var(--border); border-radius: 2px; cursor: pointer; text-decoration: none; display: inline-block; }
+
+/* TICKER */
+.ticker { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 14px 0; overflow: hidden; white-space: nowrap; background: var(--card); }
+.ticker-inner { display: inline-flex; gap: 48px; animation: ticker 28s linear infinite; }
+.ticker-item { font-family: 'Bebas Neue', sans-serif; font-size: 22px; letter-spacing: 0.06em; color: var(--gray); }
+.ticker-item span { color: var(--orange); margin-right: 48px; }
+@keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* SECTIONS */
+.section { padding: 100px 40px; max-width: 1200px; margin: 0 auto; }
+.sec-tag { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--orange); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 16px; display: block; }
+.sec-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(42px, 6vw, 72px); line-height: 1; letter-spacing: 0.02em; margin-bottom: 16px; }
+
+/* WHAT WE DELIVER */
+.deliver-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); margin-top: 48px; }
+.deliver-card { background: var(--black); padding: 36px 28px; position: relative; overflow: hidden; transition: background 0.2s; }
+.deliver-card:hover { background: var(--card); }
+.deliver-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--orange); transform: scaleX(0); transition: transform 0.3s; transform-origin: left; }
+.deliver-card:hover::before { transform: scaleX(1); }
+.deliver-num { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--orange); letter-spacing: 0.1em; margin-bottom: 16px; }
+.deliver-card h3 { font-family: 'Bebas Neue', sans-serif; font-size: 26px; letter-spacing: 0.03em; margin-bottom: 10px; }
+.deliver-card p { font-size: 13px; color: var(--gray); line-height: 1.7; font-weight: 300; }
+.deliver-tag { display: inline-block; margin-top: 12px; padding: 3px 10px; background: rgba(255,77,0,0.1); border: 1px solid rgba(255,77,0,0.2); border-radius: 999px; font-size: 11px; color: var(--orange); font-family: 'DM Mono', monospace; }
+
+/* PRICING */
+.pricing-section { background: var(--card); border-top: 1px solid var(--border); padding: 100px 40px; }
+.pricing-inner { max-width: 1200px; margin: 0 auto; }
+.pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); margin-top: 48px; }
+.pricing-grid.single { grid-template-columns: 1fr; max-width: 420px; }
+.price-card { background: var(--black); padding: 36px 24px; position: relative; }
+.price-card.featured { background: #0d0800; }
+.price-card.featured::before { content: 'MOST POPULAR'; position: absolute; top: -1px; left: 50%; transform: translateX(-50%); background: var(--orange); color: #fff; font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.1em; padding: 3px 14px; white-space: nowrap; }
+.price-name { font-family: 'Bebas Neue', sans-serif; font-size: 28px; letter-spacing: 0.04em; margin-bottom: 4px; }
+.price-desc { font-size: 12px; color: var(--gray); margin-bottom: 20px; font-weight: 300; line-height: 1.5; }
+.price-amount { font-family: 'Bebas Neue', sans-serif; font-size: 52px; line-height: 1; margin-bottom: 4px; }
+.price-amount span { font-family: 'DM Sans', sans-serif; font-size: 16px; font-weight: 300; color: var(--gray); }
+.price-period { font-size: 12px; color: var(--gray); margin-bottom: 24px; }
+.price-features { list-style: none; margin-bottom: 28px; }
+.price-features li { font-size: 13px; color: var(--gray); padding: 9px 0; border-bottom: 1px solid var(--border); display: flex; gap: 8px; align-items: flex-start; font-weight: 300; line-height: 1.5; }
+.price-features li::before { content: '✓'; color: var(--orange); font-weight: 700; font-size: 11px; flex-shrink: 0; margin-top: 2px; }
+.price-features li.highlight { color: var(--white); font-weight: 500; }
+.price-btn { width: 100%; padding: 12px; font-size: 14px; font-weight: 500; font-family: 'DM Sans', sans-serif; letter-spacing: 0.04em; text-transform: uppercase; border-radius: 2px; cursor: pointer; text-decoration: none; display: block; text-align: center; transition: all 0.15s; }
+.price-btn-outline { background: transparent; color: var(--white); border: 1px solid var(--border); }
+.price-btn-outline:hover { border-color: var(--gray); }
+.price-btn-filled { background: var(--orange); color: #fff; border: none; }
+.price-btn-filled:hover { opacity: 0.85; }
+.pricing-note { margin-top: 28px; font-size: 13px; color: var(--gray); font-weight: 300; max-width: 640px; }
+
+/* WHY IT WORKS */
+.math-box { background: var(--black); border: 1px solid var(--border); padding: 40px; margin-top: 40px; }
+.math-row { display: flex; justify-content: space-between; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--border); font-size: 15px; }
+.math-row:last-child { border-bottom: none; }
+.math-row .label { color: var(--gray); font-weight: 300; }
+.math-row .value { font-family: 'Bebas Neue', sans-serif; font-size: 24px; color: var(--orange); letter-spacing: 0.02em; }
+.math-row.total .value { color: var(--white); }
+
+/* HOW IT WORKS */
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); margin-top: 48px; }
+.step { background: var(--black); padding: 36px 28px; }
+.step-num { font-family: 'Bebas Neue', sans-serif; font-size: 56px; color: var(--border); line-height: 1; margin-bottom: 16px; }
+.step h4 { font-size: 15px; font-weight: 500; margin-bottom: 10px; }
+.step p { font-size: 13px; color: var(--gray); line-height: 1.7; font-weight: 300; }
+
+/* ADD-ONS */
+.addons-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); margin-top: 48px; }
+.addon { background: var(--black); padding: 28px; }
+.addon h4 { font-size: 15px; font-weight: 500; margin-bottom: 6px; }
+.addon p { font-size: 13px; color: var(--gray); font-weight: 300; line-height: 1.6; margin-bottom: 14px; }
+.addon-price { font-family: 'Bebas Neue', sans-serif; font-size: 28px; color: var(--orange); }
+.addon-price span { font-family: 'DM Sans', sans-serif; font-size: 13px; color: var(--gray); font-weight: 300; }
+
+/* CTA */
+.cta-section { padding: 120px 40px; text-align: center; position: relative; }
+.cta-section::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 80% at 50% 50%, rgba(255,77,0,0.05) 0%, transparent 70%); pointer-events: none; }
+.cta-section h2 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(48px, 8vw, 96px); line-height: 0.95; max-width: 760px; margin: 0 auto 24px; }
+.cta-section h2 .outline { -webkit-text-stroke: 1px rgba(240,236,227,0.25); color: transparent; }
+.cta-section p { font-size: 17px; color: var(--gray); margin-bottom: 48px; font-weight: 300; }
+
+/* FOOTER */
+footer { border-top: 1px solid var(--border); padding: 40px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+footer p { font-size: 13px; color: #2e2e2e; }
+
+@media(max-width: 900px) {
+  nav { padding: 16px 20px; }
+  .nav-links { display: none; }
+  
+  .hero { padding: 150px 20px 60px; }
+  .hero-logo { position: static; transform: none; order: 10; width: 220px; margin-top: 44px; }
+  .section { padding: 60px 20px; }
+  .deliver-grid { grid-template-columns: 1fr; }
+  .pricing-section { padding: 60px 20px; }
+  .pricing-grid { grid-template-columns: 1fr 1fr; }
+  .steps { grid-template-columns: 1fr 1fr; }
+  .addons-grid { grid-template-columns: 1fr; }
+  .cta-section { padding: 80px 20px; }
+  footer { padding: 24px 20px; }
+}
+@media(max-width: 600px) {
+  .pricing-grid { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: 1fr; }
+  
+}
+
+/* LIFE: motion, hero card, path, faq */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+@keyframes heroIn { from { opacity: 0; transform: translateY(calc(-50% + 22px)); } to { opacity: 1; transform: translateY(-50%); } }
+@keyframes drift { 0% { transform: translate(0,0) scale(1); } 50% { transform: translate(-3%, 4%) scale(1.08); } 100% { transform: translate(0,0) scale(1); } }
+@keyframes barfill { from { width: 0; } to { width: var(--w); } }
+@keyframes draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(255,77,0,.45); } 50% { box-shadow: 0 0 0 10px rgba(255,77,0,0); } }
+.hero-bg { animation: drift 16s ease-in-out infinite; }
+.hero-tag, .hero h1, .hero-sub, .hero-pitch, .hero-actions { opacity: 0; animation: fadeUp .8s ease forwards; }
+.hero-tag { animation-delay: .05s; } .hero h1 { animation-delay: .15s; } .hero-sub { animation-delay: .35s; } .hero-pitch { animation-delay: .5s; } .hero-actions { animation-delay: .65s; }
+.btn-primary, .btn-ghost, .price-btn { transition: transform .18s ease, opacity .2s, border-color .2s, box-shadow .2s; }
+.btn-primary:hover, .price-btn-filled:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(255,77,0,.28); opacity: 1; }
+.btn-ghost:hover { border-color: var(--orange); transform: translateY(-2px); }
+.price-card { transition: background .25s, transform .25s; }
+.price-card:hover { background: #0e0e0e; transform: translateY(-4px); }
+.price-card.featured:hover { background: #130a02; }
+.step { transition: background .25s; } .step:hover { background: var(--card); }
+.step:hover .step-num { color: var(--orange); } .step-num { transition: color .3s; }
+.addon { transition: background .25s; } .addon:hover { background: var(--card); }
+.hero-visual { position: absolute; right: clamp(24px, 6vw, 110px); top: 46%; transform: translateY(-50%); width: clamp(290px, 30vw, 430px); background: linear-gradient(160deg, #141414, #0b0b0b); border: 1px solid var(--border); border-top: 2px solid var(--orange); padding: 24px 26px; box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 60px rgba(255,77,0,.06); opacity: 0; animation: heroIn 1s ease .5s forwards; }
+.sc-head { display: flex; justify-content: space-between; align-items: center; font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--gray); margin-bottom: 18px; }
+.sc-tag { color: var(--orange); border: 1px solid rgba(255,77,0,.35); border-radius: 999px; padding: 2px 10px; }
+.sc-row { display: grid; grid-template-columns: 92px 1fr 30px; gap: 12px; align-items: center; padding: 9px 0; font-size: 13px; }
+.sc-row span { color: var(--white); font-weight: 500; } .sc-row b { font-family: 'DM Mono', monospace; font-weight: 500; font-size: 12px; color: var(--gray); text-align: right; }
+.sc-bar { height: 6px; background: #1c1c1c; border-radius: 999px; overflow: hidden; }
+.sc-bar i { display: block; height: 100%; width: var(--w); background: linear-gradient(90deg, #ff4d00, #ff8a4d); border-radius: 999px; animation: barfill 1.4s cubic-bezier(.2,.7,.2,1) .9s backwards; }
+.sc-fix { margin-top: 16px; padding: 12px 14px; background: rgba(255,77,0,.07); border: 1px solid rgba(255,77,0,.22); font-size: 12.5px; line-height: 1.55; color: var(--white); }
+.sc-fix small { display: block; font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--orange); margin-bottom: 4px; }
+.sc-foot { margin-top: 14px; font-size: 11px; color: #5a5a5a; line-height: 1.5; }
+.path { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; margin-top: 56px; position: relative; }
+.path::before { content: ''; position: absolute; left: 10%; right: 10%; top: 22px; height: 2px; background: linear-gradient(90deg, var(--orange), rgba(255,77,0,.15)); transform-origin: left; transform: scaleX(0); }
+.path.in::before { animation: draw 1.6s ease .2s forwards; }
+.path-node { text-align: center; padding: 0 10px; position: relative; }
+.path-dot { width: 46px; height: 46px; margin: 0 auto 16px; border-radius: 50%; background: var(--black); border: 2px solid var(--orange); display: flex; align-items: center; justify-content: center; font-family: 'Bebas Neue', sans-serif; font-size: 22px; color: var(--orange); position: relative; z-index: 1; }
+.path.in .path-dot { animation: pulse 2.4s ease-in-out infinite; }
+.path-node h4 { font-size: 15px; font-weight: 500; margin-bottom: 6px; }
+.path-node p { font-size: 12.5px; color: var(--gray); font-weight: 300; line-height: 1.6; }
+.faq { max-width: 820px; margin-top: 40px; border-top: 1px solid var(--border); }
+.faq details { border-bottom: 1px solid var(--border); }
+.faq summary { cursor: pointer; list-style: none; padding: 22px 40px 22px 0; font-size: 17px; font-weight: 500; position: relative; transition: color .2s; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: '+'; position: absolute; right: 6px; top: 50%; transform: translateY(-50%); font-family: 'DM Mono', monospace; font-size: 22px; color: var(--orange); transition: transform .25s; }
+.faq details[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+.faq summary:hover { color: var(--orange); }
+.faq .ans { padding: 0 40px 24px 0; font-size: 15px; color: var(--gray); font-weight: 300; line-height: 1.75; }
+.sticky-cta { display: none; }
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.in { opacity: 1; transform: none; }
+@media(max-width: 900px) {
+  .hero-visual { position: relative; right: auto; top: auto; transform: none; width: 100%; max-width: 440px; margin-top: 44px; animation-name: fadeUp; }
+  .path { grid-template-columns: 1fr; gap: 28px; margin-top: 40px; }
+  .path::before { left: 22px; right: auto; top: 22px; bottom: 22px; width: 2px; height: auto; transform-origin: top; transform: scaleY(0); }
+  .path.in::before { animation: drawy 1.6s ease .2s forwards; }
+  .path-node { display: grid; grid-template-columns: 46px 1fr; gap: 16px; text-align: left; padding: 0; }
+  .path-dot { margin: 0; }
+  .sticky-cta { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: rgba(8,8,8,.94); backdrop-filter: blur(10px); border-top: 1px solid var(--border); }
+  .sticky-cta a { display: block; text-align: center; padding: 14px; background: var(--orange); color: #fff; font-weight: 500; font-size: 14px; letter-spacing: .04em; text-transform: uppercase; text-decoration: none; border-radius: 2px; }
+  body { padding-bottom: 72px; }
+}
+@keyframes drawy { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .hero-tag, .hero h1, .hero-sub, .hero-pitch, .hero-actions, .hero-visual, .reveal { opacity: 1 !important; }
+  .reveal { transform: none !important; }
+  .path::before { transform: none !important; }
+}
+/* ASSESSMENT TWO-UP + SMALL PRINT */
+.two-up { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); margin-top: 48px; max-width: 880px; }
+.two-up .price-card { padding: 36px 32px; }
+.pricing-inner .small { font-size: 13px; color: var(--gray); font-weight: 300; max-width: 720px; margin-top: 24px; line-height: 1.7; }
+.limits { background: var(--card); border: 1px solid var(--border); border-left: 3px solid var(--orange); padding: 24px 28px; margin-top: 40px; max-width: 760px; font-size: 14px; color: var(--gray); line-height: 1.75; font-weight: 300; }
+.limits strong { color: var(--white); font-weight: 500; }
+.niche-links { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); margin-top: 40px; }
+.niche-links a { background: var(--black); padding: 36px 32px; text-decoration: none; color: var(--white); display: block; transition: background .2s; }
+.niche-links a:hover { background: var(--card); }
+.niche-links h3 { font-family: 'Bebas Neue', sans-serif; font-size: 32px; letter-spacing: .04em; margin-bottom: 10px; }
+.niche-links p { font-size: 14px; color: var(--gray); font-weight: 300; line-height: 1.7; margin-bottom: 14px; }
+.niche-links .go { font-family: 'DM Mono', monospace; font-size: 12px; color: var(--orange); letter-spacing: .08em; text-transform: uppercase; }
+.cta-sub { font-size: 14px; color: var(--gray); margin-top: 22px; }
+.cta-sub a { color: var(--white); }
+.price-tier { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--orange); letter-spacing: .1em; text-transform: uppercase; margin-bottom: 12px; display: block; }
+.price-card.featured::before { content: 'RECOMMENDED'; }
+.price-btn + .price-btn { margin-top: 10px; }
+.addon .price-btn { margin-top: 12px; } .addon .price-btn + .price-btn { margin-top: 10px; }
+.deliver-grid.four { grid-template-columns: repeat(4, 1fr); }
+@media(max-width: 1100px) { .deliver-grid.four { grid-template-columns: repeat(2, 1fr); } }
+@media(max-width: 900px) { .deliver-grid.four { grid-template-columns: 1fr; } .two-up { grid-template-columns: 1fr; } .niche-links { grid-template-columns: 1fr; } }
+</style>
+
+<style>
+.terms { max-width: 760px; margin: 0 auto; padding: 140px 24px 90px; }
+.terms h1 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(44px, 7vw, 72px); line-height: .95; letter-spacing: .02em; margin-bottom: 14px; }
+.terms .updated { font-family: 'DM Mono', monospace; font-size: 12px; letter-spacing: .08em; color: var(--gray); text-transform: uppercase; margin-bottom: 36px; }
+.terms h2 { font-family: 'Bebas Neue', sans-serif; font-size: 28px; letter-spacing: .04em; margin: 38px 0 10px; color: var(--white); }
+.terms p, .terms li { font-size: 16px; line-height: 1.75; color: var(--gray); font-weight: 300; margin-bottom: 12px; }
+.terms ul { padding-left: 20px; margin-bottom: 12px; }
+.terms strong { color: var(--white); font-weight: 500; }
+.terms a { color: var(--white); }
+</style>
+</head>
+<body>
+<nav>
+  <a href="/" class="logo" style="text-decoration:none;color:inherit;display:flex;align-items:center;gap:10px;"><img src="/images/logo-badge-griffin.webp" width="40" height="40" alt="Griffin Creative Labs" style="border-radius:50%;display:block;"><span style="color:inherit;">GRIFFIN<span style="color:var(--orange);">CREATIVE</span></span></a>
+  <div class="nav-links">
+    <a href="/#assessment">Assessment</a>
+    <a href="/#fixes">Monthly Services</a>
+    <a href="/#who">Who It's For</a>
+    <a href="#contact" class="nav-cta">Book a Call</a>
+  </div>
+</nav>
+<main class="terms">
+<h1>Terms of Service</h1>
+<div class="updated">Last updated December 1, 2026</div>
+
+<p>These terms cover what you buy from Griffin Creative Labs, operated by Gabriel Wigginton in Sublimity, Oregon ("we", "us"). By paying on our website or booking work with us, you agree to them. Questions: <a href="mailto:hello@griffincreativelab.com">hello@griffincreativelab.com</a>.</p>
+
+<h2>What we provide</h2>
+<ul>
+<li><strong>Assessments</strong> (Practice Assessment and Deep Assessment): a written review of how your business is found, answered and followed up, with a scorecard and a ranked roadmap, as described on the page you bought from.</li>
+<li><strong>Website Audit:</strong> a page-by-page review of your website with a ranked fix list and a short walkthrough.</li>
+<li><strong>Monthly services</strong> (Foundation, Growth, Complete, and Google Rank Build): ongoing work as described on our website for the plan you choose.</li>
+</ul>
+<p>After you pay, we email you within one business day to schedule the work. Delivery times on our website are estimates that start once we have what we need from you, such as your questionnaire or access to your public profiles.</p>
+
+<h2>What our work is not</h2>
+<ul>
+<li>An assessment is our professional review, <strong>not a certified audit</strong>. We do not audit financial statements.</li>
+<li>We do not give legal, medical, tax or insurance advice, and we do not quote insurance rates.</li>
+<li>We do not promise any specific Google ranking, number of customers or amount of revenue. Local rankings depend on many things outside our control and usually take months to move.</li>
+<li>Any automated text assistant we set up for you is clearly identified as automated and hands off to your team for anything unclear.</li>
+</ul>
+
+<h2>Your information</h2>
+<p>Please do not send us patient health information, individual customer or client records, passwords, or payment card numbers. We work from public information and from totals and answers you choose to share. If we need access to something, such as your Google Business Profile, we will ask for the specific access and nothing more.</p>
+
+<h2>Payment</h2>
+<ul>
+<li>Prices are in US dollars and shown on the page where you buy. Payments are processed by Stripe; we never see your card number.</li>
+<li>One-time items (assessments, website audit, and setup fees) are charged once, at checkout.</li>
+<li>Monthly plans and Google Rank Build renew automatically each month until you cancel, at the price you agreed to at checkout. A plan's one-time setup fee is charged with your first payment.</li>
+<li>If we ever want to change the price of a monthly plan you already have, we will tell you in writing before the change, and you can cancel instead.</li>
+</ul>
+
+<h2>Refunds</h2>
+<ul>
+<li><strong>One-time items</strong> (assessments, website audit, plan setup fees): you can ask for a full refund any time before we begin the work. We will tell you by email when work begins. Once work has begun or been delivered, these are not refundable.</li>
+<li><strong>Monthly services:</strong> the current month, once paid, is not refunded.</li>
+<li>To ask for a refund, email <a href="mailto:hello@griffincreativelab.com">hello@griffincreativelab.com</a> from the address you used to pay. Approved refunds go back to your original payment method.</li>
+</ul>
+
+<h2>Cancelling</h2>
+<p>You can cancel a monthly plan or Google Rank Build at any time by emailing us. Service continues through the end of the month you have already paid for, and you will not be billed again. There is no long-term contract.</p>
+
+<h2>Who owns what</h2>
+<p>You keep the reports, roadmaps and content we deliver to you, and you may use them however you like. We keep our own methods, templates and tools. We will not name you or share your results publicly without your permission.</p>
+
+<h2>Limits on our responsibility</h2>
+<p>We will do the work carefully and honestly, but we cannot be responsible for business results. To the extent the law allows, our total responsibility to you for any claim related to a purchase is limited to the amount you paid us for that purchase, and we are not liable for lost profits or indirect losses. Nothing here limits rights you have under the law that cannot be waived.</p>
+
+<h2>Changes and governing law</h2>
+<p>We may update these terms. The version that applies to you is the one in effect when you paid; for monthly plans, we will tell you about material changes before they apply to you. These terms are governed by the laws of the State of Oregon.</p>
+
+<h2>Privacy</h2>
+<p>We use the information you give us (such as your name, email, phone number and business details) to deliver your service and to reply to you. We do not sell it. Payment details are handled by Stripe under its own privacy policy. To ask us to correct or delete your information, email <a href="mailto:hello@griffincreativelab.com">hello@griffincreativelab.com</a>.</p>
+</main>
+<footer>
+  <div class="logo" style="font-size:20px;display:flex;align-items:center;gap:10px;"><img src="/images/logo-badge-griffin.webp" width="44" height="44" alt="" style="border-radius:50%;display:block;"><span>GRIFFIN<span style="color:var(--orange);">CREATIVE</span></span></div>
+  <p>© 2026 Griffin Creative Labs. All rights reserved.</p>
+  <p>Dental practices and insurance agencies in Oregon, California and Hawaii.</p>
+  <p style="margin-top:14px;font-size:13px;">
+    <a href="/dentists.html" style="color:var(--gray);text-decoration:none;">For dental practices</a> &nbsp;·&nbsp;
+    <a href="/insurance-agencies.html" style="color:var(--gray);text-decoration:none;">For insurance agencies</a> &nbsp;·&nbsp;
+    <a href="/outfitters.html" style="color:var(--gray);text-decoration:none;">Marketing for elk outfitters</a> &nbsp;·&nbsp;
+    <a href="/terms.html" style="color:var(--gray);text-decoration:none;">Terms</a>
+  </p>
+</footer>
+</body>
+</html>
