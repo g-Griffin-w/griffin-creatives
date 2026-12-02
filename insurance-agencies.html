@@ -175,7 +175,9 @@ footer p { font-size: 13px; color: #2e2e2e; }
 .cta-sub { font-size: 14px; color: var(--gray); margin-top: 22px; }
 .cta-sub a { color: var(--white); }
 .price-tier { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--orange); letter-spacing: .1em; text-transform: uppercase; margin-bottom: 12px; display: block; }
-@media(max-width: 900px) { .two-up { grid-template-columns: 1fr; } .niche-links { grid-template-columns: 1fr; } }
+.deliver-grid.four { grid-template-columns: repeat(4, 1fr); }
+@media(max-width: 1100px) { .deliver-grid.four { grid-template-columns: repeat(2, 1fr); } }
+@media(max-width: 900px) { .deliver-grid.four { grid-template-columns: 1fr; } .two-up { grid-template-columns: 1fr; } .niche-links { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -203,7 +205,7 @@ footer p { font-size: 13px; color: #2e2e2e; }
   </div>
 </section>
 
-<div class="ticker"><div class="ticker-inner"><span class="ticker-item">Quote Requests <span>✦</span></span><span class="ticker-item">Renewal Reminders <span>✦</span></span><span class="ticker-item">Missed-Call Text-Back <span>✦</span></span><span class="ticker-item">Google Profile <span>✦</span></span><span class="ticker-item">Review Requests <span>✦</span></span><span class="ticker-item">After-Hours Replies <span>✦</span></span><span class="ticker-item">Follow-Up Emails <span>✦</span></span><span class="ticker-item">Quote Requests <span>✦</span></span><span class="ticker-item">Renewal Reminders <span>✦</span></span><span class="ticker-item">Missed-Call Text-Back <span>✦</span></span><span class="ticker-item">Google Profile <span>✦</span></span><span class="ticker-item">Review Requests <span>✦</span></span><span class="ticker-item">After-Hours Replies <span>✦</span></span><span class="ticker-item">Follow-Up Emails <span>✦</span></span></div></div>
+<div class="ticker"><div class="ticker-inner"><span class="ticker-item">Website Audit <span>✦</span></span><span class="ticker-item">Google Rank Build <span>✦</span></span><span class="ticker-item">Quote Requests <span>✦</span></span><span class="ticker-item">Renewal Reminders <span>✦</span></span><span class="ticker-item">Missed-Call Text-Back <span>✦</span></span><span class="ticker-item">Review Requests <span>✦</span></span><span class="ticker-item">Follow-Up Emails <span>✦</span></span><span class="ticker-item">Website Audit <span>✦</span></span><span class="ticker-item">Google Rank Build <span>✦</span></span><span class="ticker-item">Quote Requests <span>✦</span></span><span class="ticker-item">Renewal Reminders <span>✦</span></span><span class="ticker-item">Missed-Call Text-Back <span>✦</span></span><span class="ticker-item">Review Requests <span>✦</span></span><span class="ticker-item">Follow-Up Emails <span>✦</span></span></div></div>
 
 <div id="who" style="background:var(--card);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
   <div class="section" style="padding:80px 40px;">
@@ -238,6 +240,7 @@ footer p { font-size: 13px; color: #2e2e2e; }
         <ul class="price-features">
           <li class="highlight">30-day roadmap, ranked by what to fix first</li>
           <li>Review of how you're found, answered and followed up</li>
+          <li>Website check: mobile, tap-to-call, key pages, search listing</li>
           <li>Four-area scorecard with the evidence behind each finding</li>
           <li>Short owner questionnaire (about 15 minutes)</li>
           <li>30-minute walkthrough call</li>
@@ -253,6 +256,8 @@ footer p { font-size: 13px; color: #2e2e2e; }
         <ul class="price-features">
           <li class="highlight">90-day roadmap with owners and success measures</li>
           <li class="highlight">Everything in the Practice Assessment</li>
+          <li class="highlight">Full website audit, page by page</li>
+          <li class="highlight">Google rank baseline: where you show up today for the searches that matter</li>
           <li>Owner interview and your own totals (counts only, never records)</li>
           <li>Eight-area scorecard</li>
           <li>60-minute walkthrough and a 30-day progress check</li>
@@ -269,13 +274,15 @@ footer p { font-size: 13px; color: #2e2e2e; }
   <h2 class="sec-title">WE FIX WHAT THE<br>ASSESSMENT FINDS.</h2>
   <p style="font-size:17px;color:var(--gray);max-width:620px;font-weight:300;line-height:1.7;">If you want help with the roadmap, we run the pieces for you every month. We only recommend what the findings support, and you can stop any time.</p>
 
-  <div class="deliver-grid" style="margin-top:40px;">
-    <div class="deliver-card"><div class="deliver-num">01</div><h3>Google Profile Management</h3><p>Posts, photos, hours, services and questions kept current, so people who search for you see an active, accurate listing.</p></div>
-    <div class="deliver-card"><div class="deliver-num">02</div><h3>Review Requests &amp; Replies</h3><p>A steady, honest way to ask happy customers for reviews, plus replies drafted for you to approve.</p></div>
-    <div class="deliver-card"><div class="deliver-num">03</div><h3>Automated Email Sequences</h3><p>Written, reviewed and running: follow-ups and reminders that go out without anyone having to remember.</p></div>
-    <div class="deliver-card"><div class="deliver-num">04</div><h3>Missed-Call Text &amp; Replies</h3><p>When a call goes unanswered, a text goes back right away and answers common questions. Always identified as automated, handed to your team for anything unclear.</p><span class="deliver-tag">Pilot</span></div>
-    <div class="deliver-card"><div class="deliver-num">05</div><h3>AI Phone Receptionist</h3><p>An automated voice that picks up when your team can't. We offer it as a pilot for practices that want to try it, and we tell you plainly how it handles calls.</p><span class="deliver-tag">Pilot</span></div>
-    <div class="deliver-card"><div class="deliver-num">06</div><h3>Monthly Scorecard</h3><p>One page every month: what we did, what changed, and what's next. No jargon, no padding.</p></div>
+  <div class="deliver-grid four" style="margin-top:40px;">
+    <div class="deliver-card"><div class="deliver-num">01</div><h3>Website Audit</h3><p>A page-by-page review of your site: how it looks on a phone, how fast it loads, whether people can call or book in one tap, and what's missing. Ranked fix list included.</p><span class="deliver-tag">One time</span></div>
+    <div class="deliver-card"><div class="deliver-num">02</div><h3>Google Profile Management</h3><p>Posts, photos, hours, services and questions kept current, so people who search for you see an active, accurate listing.</p></div>
+    <div class="deliver-card"><div class="deliver-num">03</div><h3>Review Requests &amp; Replies</h3><p>A steady, honest way to ask happy customers for reviews, plus replies drafted for you to approve.</p></div>
+    <div class="deliver-card"><div class="deliver-num">04</div><h3>Automated Email Sequences</h3><p>Written, reviewed and running: follow-ups and reminders that go out without anyone having to remember.</p></div>
+    <div class="deliver-card"><div class="deliver-num">05</div><h3>Google Rank Build</h3><p>Steady work to help you show up higher for the local searches your customers run: your profile, your pages, your listings and your reviews, with a monthly report of where you stand.</p></div>
+    <div class="deliver-card"><div class="deliver-num">06</div><h3>Missed-Call Text &amp; Replies</h3><p>When a call goes unanswered, a text goes back right away and answers common questions. Always identified as automated, handed to your team for anything unclear.</p><span class="deliver-tag">Pilot</span></div>
+    <div class="deliver-card"><div class="deliver-num">07</div><h3>AI Phone Receptionist</h3><p>An automated voice that picks up when your team can't. Offered as a pilot, and we tell you plainly how it handles calls.</p><span class="deliver-tag">Pilot</span></div>
+    <div class="deliver-card"><div class="deliver-num">08</div><h3>Monthly Scorecard</h3><p>One page every month: what we did, what changed, where you show up, and what's next. No jargon, no padding.</p></div>
   </div>
 
   <div class="pricing-grid" style="margin-top:56px;">
@@ -283,7 +290,7 @@ footer p { font-size: 13px; color: #2e2e2e; }
       <div class="price-name">Foundation</div>
       <div class="price-desc">Get found and get reviews.</div>
       <div class="price-amount">$497<span>/mo</span></div>
-      <div class="price-period">+ $500 setup · Month to month</div>
+      <div class="price-period">+ $500 setup, includes a website audit · Month to month</div>
       <ul class="price-features">
         <li class="highlight">Google profile management</li>
         <li class="highlight">Review requests and replies</li>
@@ -294,11 +301,12 @@ footer p { font-size: 13px; color: #2e2e2e; }
     </div>
     <div class="price-card featured">
       <div class="price-name">Growth</div>
-      <div class="price-desc">Never lose a lead to a missed call.</div>
-      <div class="price-amount">$897<span>/mo</span></div>
-      <div class="price-period">+ $500 setup · Month to month</div>
+      <div class="price-desc">Rank higher and never lose a lead to a missed call.</div>
+      <div class="price-amount">$997<span>/mo</span></div>
+      <div class="price-period">+ $500 setup, includes a website audit · Month to month</div>
       <ul class="price-features">
         <li class="highlight">Everything in Foundation</li>
+        <li class="highlight">Google Rank Build</li>
         <li class="highlight">Missed-call text and AI text replies</li>
         <li>Two automated email sequences</li>
         <li>Monthly scorecard</li>
@@ -308,8 +316,8 @@ footer p { font-size: 13px; color: #2e2e2e; }
     <div class="price-card">
       <div class="price-name">Complete</div>
       <div class="price-desc">The full front door.</div>
-      <div class="price-amount">$1,497<span>/mo</span></div>
-      <div class="price-period">+ $1,000 setup · Month to month</div>
+      <div class="price-amount">$1,697<span>/mo</span></div>
+      <div class="price-period">+ $1,000 setup, includes a website audit · Month to month</div>
       <ul class="price-features">
         <li class="highlight">Everything in Growth</li>
         <li class="highlight">AI phone receptionist (pilot)</li>
@@ -319,7 +327,11 @@ footer p { font-size: 13px; color: #2e2e2e; }
       <a href="https://calendly.com/hello-griffincreativelab/15-minute-phone-call" target="_blank" rel="noopener" class="price-btn price-btn-outline">Book a Call →</a>
     </div>
   </div>
-  <p class="small" style="font-size:13px;color:var(--gray);font-weight:300;max-width:720px;margin-top:24px;line-height:1.7;">Starting prices, set after your assessment so they match what it found. Voice and text assistants are offered as pilots and are reviewed with you before anything goes live. For agencies, email sequences are things like renewal reminders and follow-ups on quotes that didn't close.</p>
+  <div class="addons-grid">
+    <div class="addon"><h4>Website Audit (on its own)</h4><p>A full page-by-page audit of your website with a ranked fix list and a short walkthrough call. Not ready for a full assessment? Start here.</p><div class="addon-price">$297<span> one time</span></div></div>
+    <div class="addon"><h4>Google Rank Build (add to Foundation)</h4><p>Local ranking work on its own, added to any plan that doesn't already include it, with a monthly report of where you show up.</p><div class="addon-price">$447<span> per month</span></div></div>
+  </div>
+  <p class="small" style="font-size:13px;color:var(--gray);font-weight:300;max-width:720px;margin-top:24px;line-height:1.7;">Nobody can promise a specific Google ranking, and we won't. Local rankings usually take a few months to move, so we track where you show up and report it every month. Starting prices, set after your assessment so they match what it found. Voice and text assistants are offered as pilots and are reviewed with you before anything goes live. For agencies, email sequences are things like renewal reminders and follow-ups on quotes that didn't close, and Rank Build focuses on searches like &quot;insurance agency in your city&quot; and the lines of coverage you write.</p>
 </div>
 
 <div id="how" style="background:var(--card);border-top:1px solid var(--border);padding:100px 40px;">
