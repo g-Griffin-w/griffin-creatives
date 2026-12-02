@@ -27,7 +27,7 @@ Never promise a ranking. Local rankings usually take a few months to move, so we
 ## Monthly services (pitched after the assessment)
 | | **Foundation** | **Growth** | **Complete** |
 |---|---|---|---|
-| Starting price | **$497/mo** | **$997/mo** (was $897) | **$1,297/mo** (was $1,497) |
+| Starting price | **$497/mo** | **$997/mo** (was $897) | **$1,397/mo** (was $1,497) |
 | Setup (one time, includes a website audit) | $500 | $500 | $750 |
 | Google profile management (posts, photos, hours, Q&A) | yes | yes | yes |
 | Review requests and review replies | yes | yes | yes |
