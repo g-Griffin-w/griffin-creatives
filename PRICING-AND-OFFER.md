@@ -27,14 +27,15 @@ Never promise a ranking. Local rankings usually take a few months to move, so we
 ## Monthly services (pitched after the assessment)
 | | **Foundation** | **Growth** | **Complete** |
 |---|---|---|---|
-| Starting price | **$497/mo** | **$997/mo** (was $897) | **$1,697/mo** (was $1,497) |
-| Setup (one time, includes a website audit) | $500 | $500 | $1,000 |
+| Starting price | **$497/mo** | **$997/mo** (was $897) | **$1,297/mo** (was $1,497) |
+| Setup (one time, includes a website audit) | $500 | $500 | $750 |
 | Google profile management (posts, photos, hours, Q&A) | yes | yes | yes |
 | Review requests and review replies | yes | yes | yes |
 | Automated email sequences | 1 (recall or renewal) | 2 | 3 |
 | Google Rank Build | add-on $447 | yes | yes |
 | Missed-call text-back and AI text replies (pilot) | | yes | yes |
-| AI voice receptionist (pilot) | | | yes |
+| Website changes from the audit (up to 4 hrs/mo) | | | yes |
+| AI voice receptionist | not offered yet (Dec 1 decision: text only for now) | | |
 | Monthly one-page scorecard | yes | yes | yes + quarterly review |
 
 Niche versions: for dentists the email sequences are patient recall and reactivation; for insurance agencies they are renewal reminders and cross-sell. The assessment tells us which gaps matter, so we only sell what the findings support.
