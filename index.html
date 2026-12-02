@@ -26,6 +26,7 @@
   "areaServed": ["Oregon", "California", "Hawaii"]
 }
 </script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How long does an assessment take?", "acceptedAnswer": {"@type": "Answer", "text": "The Practice Assessment is delivered about 3 business days after our call and your short questionnaire. The Deep Assessment takes about 7 business days because it includes an owner interview and a full website audit."}}, {"@type": "Question", "name": "Do you need access to our patient records?", "acceptedAnswer": {"@type": "Answer", "text": "No. We never ask for patient records or protected health information. The Practice Assessment uses public information and a short questionnaire. The Deep Assessment adds your own totals, such as counts of calls or enquiries, never individual records."}}, {"@type": "Question", "name": "Is this a certified audit?", "acceptedAnswer": {"@type": "Answer", "text": "No. It's an assessment: we review how you're found, answered and followed up, and write down what we see with the evidence behind it. We don't do financial audits and we don't give legal, medical or insurance advice."}}, {"@type": "Question", "name": "Can I use the roadmap without hiring you?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The roadmap is yours to keep and use however you like. If you'd rather have us run the fixes, we do that monthly, and you can stop any time."}}, {"@type": "Question", "name": "Can you guarantee a Google ranking?", "acceptedAnswer": {"@type": "Answer", "text": "No, and neither can anyone else. Local rankings usually take a few months to move. We track where you show up and report it every month so you can see the direction."}}, {"@type": "Question", "name": "We're outside Oregon, California and Hawaii. Can you still help?", "acceptedAnswer": {"@type": "Answer", "text": "We're starting in those three states. Get in touch and we'll tell you honestly whether we can help."}}]}</script>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -159,6 +160,72 @@ footer p { font-size: 13px; color: #2e2e2e; }
   
 }
 
+/* LIFE: motion, hero card, path, faq */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+@keyframes heroIn { from { opacity: 0; transform: translateY(calc(-50% + 22px)); } to { opacity: 1; transform: translateY(-50%); } }
+@keyframes drift { 0% { transform: translate(0,0) scale(1); } 50% { transform: translate(-3%, 4%) scale(1.08); } 100% { transform: translate(0,0) scale(1); } }
+@keyframes barfill { from { width: 0; } to { width: var(--w); } }
+@keyframes draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(255,77,0,.45); } 50% { box-shadow: 0 0 0 10px rgba(255,77,0,0); } }
+.hero-bg { animation: drift 16s ease-in-out infinite; }
+.hero-tag, .hero h1, .hero-sub, .hero-pitch, .hero-actions { opacity: 0; animation: fadeUp .8s ease forwards; }
+.hero-tag { animation-delay: .05s; } .hero h1 { animation-delay: .15s; } .hero-sub { animation-delay: .35s; } .hero-pitch { animation-delay: .5s; } .hero-actions { animation-delay: .65s; }
+.btn-primary, .btn-ghost, .price-btn { transition: transform .18s ease, opacity .2s, border-color .2s, box-shadow .2s; }
+.btn-primary:hover, .price-btn-filled:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(255,77,0,.28); opacity: 1; }
+.btn-ghost:hover { border-color: var(--orange); transform: translateY(-2px); }
+.price-card { transition: background .25s, transform .25s; }
+.price-card:hover { background: #0e0e0e; transform: translateY(-4px); }
+.price-card.featured:hover { background: #130a02; }
+.step { transition: background .25s; } .step:hover { background: var(--card); }
+.step:hover .step-num { color: var(--orange); } .step-num { transition: color .3s; }
+.addon { transition: background .25s; } .addon:hover { background: var(--card); }
+.hero-visual { position: absolute; right: clamp(24px, 6vw, 110px); top: 46%; transform: translateY(-50%); width: clamp(290px, 30vw, 430px); background: linear-gradient(160deg, #141414, #0b0b0b); border: 1px solid var(--border); border-top: 2px solid var(--orange); padding: 24px 26px; box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 60px rgba(255,77,0,.06); opacity: 0; animation: heroIn 1s ease .5s forwards; }
+.sc-head { display: flex; justify-content: space-between; align-items: center; font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--gray); margin-bottom: 18px; }
+.sc-tag { color: var(--orange); border: 1px solid rgba(255,77,0,.35); border-radius: 999px; padding: 2px 10px; }
+.sc-row { display: grid; grid-template-columns: 92px 1fr 30px; gap: 12px; align-items: center; padding: 9px 0; font-size: 13px; }
+.sc-row span { color: var(--white); font-weight: 500; } .sc-row b { font-family: 'DM Mono', monospace; font-weight: 500; font-size: 12px; color: var(--gray); text-align: right; }
+.sc-bar { height: 6px; background: #1c1c1c; border-radius: 999px; overflow: hidden; }
+.sc-bar i { display: block; height: 100%; width: var(--w); background: linear-gradient(90deg, #ff4d00, #ff8a4d); border-radius: 999px; animation: barfill 1.4s cubic-bezier(.2,.7,.2,1) .9s backwards; }
+.sc-fix { margin-top: 16px; padding: 12px 14px; background: rgba(255,77,0,.07); border: 1px solid rgba(255,77,0,.22); font-size: 12.5px; line-height: 1.55; color: var(--white); }
+.sc-fix small { display: block; font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--orange); margin-bottom: 4px; }
+.sc-foot { margin-top: 14px; font-size: 11px; color: #5a5a5a; line-height: 1.5; }
+.path { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; margin-top: 56px; position: relative; }
+.path::before { content: ''; position: absolute; left: 10%; right: 10%; top: 22px; height: 2px; background: linear-gradient(90deg, var(--orange), rgba(255,77,0,.15)); transform-origin: left; transform: scaleX(0); }
+.path.in::before { animation: draw 1.6s ease .2s forwards; }
+.path-node { text-align: center; padding: 0 10px; position: relative; }
+.path-dot { width: 46px; height: 46px; margin: 0 auto 16px; border-radius: 50%; background: var(--black); border: 2px solid var(--orange); display: flex; align-items: center; justify-content: center; font-family: 'Bebas Neue', sans-serif; font-size: 22px; color: var(--orange); position: relative; z-index: 1; }
+.path.in .path-dot { animation: pulse 2.4s ease-in-out infinite; }
+.path-node h4 { font-size: 15px; font-weight: 500; margin-bottom: 6px; }
+.path-node p { font-size: 12.5px; color: var(--gray); font-weight: 300; line-height: 1.6; }
+.faq { max-width: 820px; margin-top: 40px; border-top: 1px solid var(--border); }
+.faq details { border-bottom: 1px solid var(--border); }
+.faq summary { cursor: pointer; list-style: none; padding: 22px 40px 22px 0; font-size: 17px; font-weight: 500; position: relative; transition: color .2s; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: '+'; position: absolute; right: 6px; top: 50%; transform: translateY(-50%); font-family: 'DM Mono', monospace; font-size: 22px; color: var(--orange); transition: transform .25s; }
+.faq details[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+.faq summary:hover { color: var(--orange); }
+.faq .ans { padding: 0 40px 24px 0; font-size: 15px; color: var(--gray); font-weight: 300; line-height: 1.75; }
+.sticky-cta { display: none; }
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.in { opacity: 1; transform: none; }
+@media(max-width: 900px) {
+  .hero-visual { position: relative; right: auto; top: auto; transform: none; width: 100%; max-width: 440px; margin-top: 44px; animation-name: fadeUp; }
+  .path { grid-template-columns: 1fr; gap: 28px; margin-top: 40px; }
+  .path::before { left: 22px; right: auto; top: 22px; bottom: 22px; width: 2px; height: auto; transform-origin: top; transform: scaleY(0); }
+  .path.in::before { animation: drawy 1.6s ease .2s forwards; }
+  .path-node { display: grid; grid-template-columns: 46px 1fr; gap: 16px; text-align: left; padding: 0; }
+  .path-dot { margin: 0; }
+  .sticky-cta { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); background: rgba(8,8,8,.94); backdrop-filter: blur(10px); border-top: 1px solid var(--border); }
+  .sticky-cta a { display: block; text-align: center; padding: 14px; background: var(--orange); color: #fff; font-weight: 500; font-size: 14px; letter-spacing: .04em; text-transform: uppercase; text-decoration: none; border-radius: 2px; }
+  body { padding-bottom: 72px; }
+}
+@keyframes drawy { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .hero-tag, .hero h1, .hero-sub, .hero-pitch, .hero-actions, .hero-visual, .reveal { opacity: 1 !important; }
+  .reveal { transform: none !important; }
+  .path::before { transform: none !important; }
+}
 /* ASSESSMENT TWO-UP + SMALL PRINT */
 .two-up { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); margin-top: 48px; max-width: 880px; }
 .two-up .price-card { padding: 36px 32px; }
@@ -194,6 +261,15 @@ footer p { font-size: 13px; color: #2e2e2e; }
 
 <section class="hero">
   <div class="hero-bg"></div>
+  <div class="hero-visual">
+    <div class="sc-head"><span>Sample scorecard</span><span class="sc-tag">Illustration</span></div>
+    <div class="sc-row"><span>Found</span><div class="sc-bar"><i style="--w:72%"></i></div><b>72</b></div>
+    <div class="sc-row"><span>Reachable</span><div class="sc-bar"><i style="--w:48%"></i></div><b>48</b></div>
+    <div class="sc-row"><span>Answered</span><div class="sc-bar"><i style="--w:61%"></i></div><b>61</b></div>
+    <div class="sc-row"><span>Followed up</span><div class="sc-bar"><i style="--w:35%"></i></div><b>35</b></div>
+    <div class="sc-fix"><small>Fix this first</small>Make the phone number tap-to-call on mobile, so a new patient can reach you in one tap.</div>
+    <div class="sc-foot">Example only, not a real client. Your scores come from your own evidence, and anything we can't confirm is marked that way.</div>
+  </div>
   <div class="hero-tag">// Business assessments for dental practices and insurance agencies</div>
   <h1>FIND WHERE<br><span class="outline">YOU'RE LOSING</span><br><span class="accent">NEW BUSINESS.</span></h1>
   <p class="hero-sub">We review how people find you, reach you and hear back from you. You get a scorecard and a written roadmap, and if you want, we run the fixes every month.</p>
@@ -205,6 +281,8 @@ footer p { font-size: 13px; color: #2e2e2e; }
 </section>
 
 <div class="ticker"><div class="ticker-inner"><span class="ticker-item">Practice Assessment <span>✦</span></span><span class="ticker-item">30-Day Roadmap <span>✦</span></span><span class="ticker-item">90-Day Roadmap <span>✦</span></span><span class="ticker-item">Website Audit <span>✦</span></span><span class="ticker-item">Google Rank Build <span>✦</span></span><span class="ticker-item">Review Requests <span>✦</span></span><span class="ticker-item">Missed-Call Text-Back <span>✦</span></span><span class="ticker-item">Practice Assessment <span>✦</span></span><span class="ticker-item">30-Day Roadmap <span>✦</span></span><span class="ticker-item">90-Day Roadmap <span>✦</span></span><span class="ticker-item">Website Audit <span>✦</span></span><span class="ticker-item">Google Rank Build <span>✦</span></span><span class="ticker-item">Review Requests <span>✦</span></span><span class="ticker-item">Missed-Call Text-Back <span>✦</span></span></div></div>
+
+<div id="path" class="section" style="padding-bottom:40px;"><span class="sec-tag">// The Path</span><h2 class="sec-title">FROM SEARCH<br>TO BOOKED.</h2><p style="font-size:17px;color:var(--gray);max-width:620px;font-weight:300;line-height:1.7;">Every customer takes the same five steps. A leak at any one of them costs you business, and most owners only ever see the last step. The assessment follows the whole path.</p><div class="path"><div class="path-node"><div class="path-dot">1</div><div><h4>Searches</h4><p>They look for a dentist or an agent near them.</p></div></div><div class="path-node"><div class="path-dot">2</div><div><h4>Finds you</h4><p>Your Google listing and site show up and say what you do.</p></div></div><div class="path-node"><div class="path-dot">3</div><div><h4>Reaches you</h4><p>One tap to call, book or ask for a quote.</p></div></div><div class="path-node"><div class="path-dot">4</div><div><h4>Hears back</h4><p>Someone answers, or a text goes back right away.</p></div></div><div class="path-node"><div class="path-dot">5</div><div><h4>Comes back</h4><p>Reminders and renewals bring them back.</p></div></div></div></div>
 
 <div id="who" style="background:var(--card);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
   <div class="section" style="padding:80px 40px;">
@@ -352,6 +430,8 @@ footer p { font-size: 13px; color: #2e2e2e; }
   </div>
 </div>
 
+<div id="faq" class="section" style="padding-top:60px;"><span class="sec-tag">// Questions</span><h2 class="sec-title">STRAIGHT ANSWERS.</h2><div class="faq"><details><summary>How long does an assessment take?</summary><div class="ans">The Practice Assessment is delivered about 3 business days after our call and your short questionnaire. The Deep Assessment takes about 7 business days because it includes an owner interview and a full website audit.</div></details><details><summary>Do you need access to our patient records?</summary><div class="ans">No. We never ask for patient records or protected health information. The Practice Assessment uses public information and a short questionnaire. The Deep Assessment adds your own totals, such as counts of calls or enquiries, never individual records.</div></details><details><summary>Is this a certified audit?</summary><div class="ans">No. It's an assessment: we review how you're found, answered and followed up, and write down what we see with the evidence behind it. We don't do financial audits and we don't give legal, medical or insurance advice.</div></details><details><summary>Can I use the roadmap without hiring you?</summary><div class="ans">Yes. The roadmap is yours to keep and use however you like. If you'd rather have us run the fixes, we do that monthly, and you can stop any time.</div></details><details><summary>Can you guarantee a Google ranking?</summary><div class="ans">No, and neither can anyone else. Local rankings usually take a few months to move. We track where you show up and report it every month so you can see the direction.</div></details><details><summary>We're outside Oregon, California and Hawaii. Can you still help?</summary><div class="ans">We're starting in those three states. Get in touch and we'll tell you honestly whether we can help.</div></details></div></div>
+
 <div id="contact" class="cta-section">
   <h2>FIND OUT WHERE<br><span class="outline">IT'S</span> LEAKING.</h2>
   <p>Book a free 15-minute call. We'll tell you what we'd look at first, and whether an assessment makes sense for you.</p>
@@ -369,6 +449,33 @@ footer p { font-size: 13px; color: #2e2e2e; }
     <a href="/outfitters.html" style="color:var(--gray);text-decoration:none;">Marketing for elk outfitters</a>
   </p>
 </footer>
+
+<div class="sticky-cta"><a href="https://calendly.com/hello-griffincreativelab/15-minute-phone-call" target="_blank" rel="noopener">Book a free 15-minute call</a></div>
+
+<script>
+(function () {
+  try {
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || !('IntersectionObserver' in window)) return;
+    var sel = '.sec-title, .sec-tag, .deliver-card, .price-card, .step, .addon, .niche-links a, .limits, .faq details, .path-node, .math-box';
+    var els = Array.prototype.slice.call(document.querySelectorAll(sel));
+    els.forEach(function (el, i) {
+      var sibs = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
+      el.classList.add('reveal');
+      el.style.transitionDelay = Math.min(sibs, 6) * 70 + 'ms';
+    });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    els.forEach(function (el) { io.observe(el); });
+    var path = document.querySelector('.path');
+    if (path) {
+      var po = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { path.classList.add('in'); po.disconnect(); } }, { threshold: 0.3 });
+      po.observe(path);
+    }
+  } catch (err) {}
+})();
+</script>
 
 </body>
 </html>
