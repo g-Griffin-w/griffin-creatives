@@ -367,6 +367,7 @@ async function handleFrontDoorSignup(res, { name, email, niche, answers }) {
         `Your Front Door Check score: ${result.total} / 100. ${fdc.band(result.total)}\n\n` +
         `By area:\n${byArea}\n\n` +
         (fixes ? `Fix these first, weakest area first:\n\n${fixes}\n\n` : `You answered yes to everything, so there is nothing to fix from this list.\n\n`) +
+        `If you would like a second pair of eyes on your score, just reply to this email and tell me what you found. I will tell you what I would fix first.\n\n` +
         `This is a self-check, not our assessment. If you would rather have it done for you, the Practice Assessment is $397: we review your ${n.whoShort} from the outside, score it the same way every time, and hand you a ranked 30-day roadmap.\n\n` +
         `${url}\n\n` +
         `Gabriel\nGriffin Creative Labs`;

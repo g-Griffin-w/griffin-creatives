@@ -1,6 +1,7 @@
 const { google } = require('googleapis');
 const { createClient } = require('@supabase/supabase-js');
 const { CALL_URL, CALL_CTA_LABEL, buildCallPitch } = require('../lib/call-pitch');
+const fdcOut = require('../lib/fdc-outreach');
 
 // ============================================================
 // Follow-up sender
@@ -234,8 +235,9 @@ const EMAIL_FOOTER =
 // Send an in-thread follow-up. Threads via Gmail threadId + RFC
 // In-Reply-To/References headers so it lands as a reply, not a new email.
 // With `cta` ({url, label}) it goes out multipart/alternative with a button.
-async function sendFollowup({ to, subject, body, threadId, inReplyTo, cta }) {
-  body = body + EMAIL_FOOTER;
+async function sendFollowup({ to, subject, body, threadId, inReplyTo, cta, ctas, footer }) {
+  // `ctas` + `footer` are the Front Door Check campaign (lib/fdc-outreach.js).
+  body = body + (footer !== undefined ? footer : EMAIL_FOOTER);
   const fromEmail = process.env.GMAIL_FROM_EMAIL;
   const fromName = process.env.GMAIL_FROM_NAME;
 
@@ -257,13 +259,13 @@ async function sendFollowup({ to, subject, body, threadId, inReplyTo, cta }) {
   }
 
   let message;
-  if (cta) {
+  if (cta || ctas) {
     const boundary = `=_gc_${Math.random().toString(36).slice(2)}`;
     headers.push(`Content-Type: multipart/alternative; boundary="${boundary}"`);
     message =
       headers.join('\r\n') + '\r\n\r\n' +
       `--${boundary}\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Transfer-Encoding: base64\r\n\r\n${b64(body)}\r\n` +
-      `--${boundary}\r\nContent-Type: text/html; charset=utf-8\r\nContent-Transfer-Encoding: base64\r\n\r\n${b64(textToHtml(body, cta))}\r\n` +
+      `--${boundary}\r\nContent-Type: text/html; charset=utf-8\r\nContent-Transfer-Encoding: base64\r\n\r\n${b64(ctas ? fdcOut.ctasToHtml(body, ctas) : textToHtml(body, cta))}\r\n` +
       `--${boundary}--`;
   } else {
     headers.push('Content-Type: text/plain; charset=utf-8', 'Content-Transfer-Encoding: base64');
@@ -495,7 +497,7 @@ module.exports = async (req, res) => {
       .lte('next_followup_at', nowIso)
       .order('next_followup_at', { ascending: true })
       .limit(batchLimit);
-    if (!INCLUDE_DTC) q = q.in('niche', Array.from(GUIDE_NICHES));
+    if (!INCLUDE_DTC) q = q.in('niche', [...Array.from(GUIDE_NICHES), ...Object.keys(fdcOut.NICHES)]);
     const { data: leads, error: fetchError } = await q;
 
     if (fetchError) {
@@ -520,7 +522,7 @@ module.exports = async (req, res) => {
     // tracked link carries, plus the lead's own email as a fallback.
     const signedUpIds = new Set();
     const signedUpEmails = new Set();
-    const guideLeads = leads.filter(isGuideLead);
+    const guideLeads = leads.filter((l) => isGuideLead(l) || fdcOut.isFdcLead(l));
     if (guideLeads.length > 0) {
       const [byLead, byEmail] = await Promise.all([
         supabase.from('lead_magnet_signups').select('outreach_lead_id').in('outreach_lead_id', guideLeads.map((l) => l.id)),
@@ -537,6 +539,7 @@ module.exports = async (req, res) => {
       }
       try {
         const guide = isGuideLead(lead);
+        const fdc = fdcOut.isFdcLead(lead);
         const maxStage = MAX_STAGE;
 
         // No salmon guides exist yet — never send elk guides to a salmon lead.
@@ -555,7 +558,7 @@ module.exports = async (req, res) => {
           continue;
         }
 
-        if (guide && (signedUpIds.has(lead.id) || signedUpEmails.has((lead.email || '').toLowerCase()))) {
+        if ((guide || fdc) && (signedUpIds.has(lead.id) || signedUpEmails.has((lead.email || '').toLowerCase()))) {
           results.skipped_signed_up++;
           if (!dryRun) {
             await supabase.from('outreach_leads').update({ next_followup_at: null }).eq('id', lead.id);
@@ -585,8 +588,9 @@ module.exports = async (req, res) => {
         // Follow-ups stay in-thread "Re:" replies to email 1. Guide leads get
         // the opt-in reminder (with a CTA button); DTC keeps its own copy.
         const subject = replySubject(lead.email_subject);
-        const body = guide ? buildGuideFollowup(lead, stage) : buildFollowupBody(lead, stage);
-        const cta = guide ? { url: signupUrl(lead), label: GUIDE_CTA_LABEL } : null;
+        const fdcF = fdc ? fdcOut.buildFdcFollowup(lead, stage) : null;
+        const body = fdcF ? fdcF.body : guide ? buildGuideFollowup(lead, stage) : buildFollowupBody(lead, stage);
+        const cta = fdcF ? null : guide ? { url: signupUrl(lead), label: GUIDE_CTA_LABEL } : null;
         const newStage = stage + 1;
         const gapDays = DAYS_TO_FOLLOWUP_2;
         // Schedule the next touch only if we haven't hit the cap.
@@ -614,6 +618,7 @@ module.exports = async (req, res) => {
             threadId: lead.gmail_thread_id,
             inReplyTo: lead.rfc_message_id,
             cta,
+            ...(fdcF ? { ctas: fdcF.ctas, footer: fdcOut.fdcFooter() } : {}),
           });
 
           const { error: updateError } = await supabase

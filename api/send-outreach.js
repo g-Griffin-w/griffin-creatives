@@ -2,6 +2,7 @@ const Anthropic = require('@anthropic-ai/sdk');
 const { google } = require('googleapis');
 const { createClient } = require('@supabase/supabase-js');
 const { tipForSite, buildTipEmail } = require('../lib/outreach-audit');
+const fdcOut = require('../lib/fdc-outreach');
 
 // ============================================================
 // Configuration
@@ -517,8 +518,10 @@ const EMAIL_FOOTER =
 // it stays plain text exactly as before.
 // Returns { id, threadId, rfcMessageId } so the caller can persist the thread
 // + message id for later in-thread follow-ups.
-async function sendEmail({ to, subject, body, cta }) {
-  body = body + EMAIL_FOOTER;
+async function sendEmail({ to, subject, body, cta, ctas, footer }) {
+  // `ctas` (an array of {url, label}) is the Front Door Check campaign: several
+  // buttons and its own footer. Everything else keeps the single `cta`.
+  body = body + (footer !== undefined ? footer : EMAIL_FOOTER);
   const fromEmail = process.env.GMAIL_FROM_EMAIL;
   const fromName = process.env.GMAIL_FROM_NAME;
 
@@ -535,13 +538,13 @@ async function sendEmail({ to, subject, body, cta }) {
   ];
 
   let message;
-  if (cta) {
+  if (cta || ctas) {
     const boundary = `=_gc_${Math.random().toString(36).slice(2)}`;
     headers.push(`Content-Type: multipart/alternative; boundary="${boundary}"`);
     message =
       headers.join('\r\n') + '\r\n\r\n' +
       `--${boundary}\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Transfer-Encoding: base64\r\n\r\n${b64(body)}\r\n` +
-      `--${boundary}\r\nContent-Type: text/html; charset=utf-8\r\nContent-Transfer-Encoding: base64\r\n\r\n${b64(textToHtml(body, cta))}\r\n` +
+      `--${boundary}\r\nContent-Type: text/html; charset=utf-8\r\nContent-Transfer-Encoding: base64\r\n\r\n${b64(ctas ? fdcOut.ctasToHtml(body, ctas) : textToHtml(body, cta))}\r\n` +
       `--${boundary}--`;
   } else {
     headers.push('Content-Type: text/plain; charset=utf-8', 'Content-Transfer-Encoding: base64');
@@ -709,7 +712,18 @@ module.exports = async (req, res) => {
       try {
         // Generate personalized email (also scrapes site + classifies niche)
         const isElkTemplate = lead.niche === 'elk_guide';
-        const { subject, body, resolvedNiche, productContext, cta: elkCta } = isElkTemplate ? await buildElkEmailForLead(lead) : await generateEmail(lead);
+        const isFdc = fdcOut.isFdcLead(lead);
+        let fdcCtas = null;
+        let built;
+        if (isFdc) {
+          // Front Door Check campaign: fixed copy, several buttons, no AI.
+          const e = fdcOut.buildFdcEmail(lead);
+          fdcCtas = e.ctas;
+          built = { subject: e.subject, body: e.body, resolvedNiche: lead.niche, productContext: '' };
+        } else {
+          built = isElkTemplate ? await buildElkEmailForLead(lead) : await generateEmail(lead);
+        }
+        const { subject, body, resolvedNiche, productContext, cta: elkCta } = built;
 
         if (dryRun) {
           // Don't actually send — just capture the draft for inspection
@@ -729,12 +743,15 @@ module.exports = async (req, res) => {
             to: lead.email,
             subject,
             body,
-            cta: elkCta || (isGuide && !isElkTemplate ? { url: signupUrl(lead.id), label: GUIDE_CTA_LABEL } : null),
+            ...(isFdc
+              ? { ctas: fdcCtas, footer: fdcOut.fdcFooter() }
+              : { cta: elkCta || (isGuide && !isElkTemplate ? { url: signupUrl(lead.id), label: GUIDE_CTA_LABEL } : null) }),
           });
 
-          // Schedule the first follow-up 3 days out. The follow-up job threads
-          // against gmail_thread_id + rfc_message_id and auto-stops on reply.
-          const nextFollowup = new Date(Date.now() + 3 * 24 * 60 * 60 * 1000);
+          // Schedule the first follow-up 3 days out (4 for the Front Door Check
+          // campaign). The follow-up job threads against gmail_thread_id +
+          // rfc_message_id and auto-stops on reply.
+          const nextFollowup = new Date(Date.now() + (isFdc ? 4 : 3) * 24 * 60 * 60 * 1000);
 
           // Update Supabase: mark as sent, save the content, and write back the
           // niche we resolved from the live site so per-niche reporting is real.

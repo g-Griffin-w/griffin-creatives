@@ -59,6 +59,8 @@ const CSS = `
 .fdc .email-box form { display: flex; gap: 10px; flex-wrap: wrap; }
 .fdc .email-box input[type=text], .fdc .email-box input[type=email] { flex: 1 1 200px; background: #0e0e0e; border: 1px solid var(--border); color: var(--white); padding: 13px 14px; font-size: 15px; font-family: 'DM Sans', sans-serif; border-radius: 2px; }
 .fdc .hp { position: absolute; left: -9999px; }
+.fdc .fdc-reply { margin-top: 22px; color: var(--gray); font-weight: 300; }
+.fdc .fdc-reply a { color: var(--orange); }
 .fdc .msg { margin-top: 12px; font-size: 14px; }
 .fdc .next { margin-top: 34px; background: var(--black); border: 1px solid var(--border); padding: 28px; }
 .fdc .next h3 { font-family: 'Bebas Neue', sans-serif; font-size: 30px; letter-spacing: .04em; margin-bottom: 8px; }
@@ -142,6 +144,9 @@ function page(n) {
     var top = fixes.slice(0, 5);
     document.getElementById('fdc-fixes').innerHTML = top.length ? top.map(function (f) { return '<li><em>' + f.area + '</em>' + f.fix + '</li>'; }).join('') : '<li>You answered yes to everything. Nothing to fix from this list.</li>';
     document.getElementById('fdc-fixhead').style.display = top.length ? 'block' : 'none';
+    var lines = ['My Front Door Check score: ' + total + ' / 100'];
+    AREAS.forEach(function (ar) { var m = miss.filter(function (x) { return x.ar.key === ar.key; })[0]; lines.push(ar.name + ': ' + m.pts + ' / ' + (Q.filter(function (q) { return q.a === ar.key; }).length * 5)); });
+    document.getElementById('fdc-mail').href = 'mailto:hello@griffincreativelab.com?subject=' + encodeURIComponent('My Front Door Check result') + '&body=' + encodeURIComponent(lines.join('\\n') + '\\n\\nWhat I am most unsure about:\\n');
     result.classList.add('show');
     setTimeout(function () { Array.prototype.forEach.call(document.querySelectorAll('.fill'), function (f) { f.style.width = f.getAttribute('data-w') + '%'; }); }, 50);
     result.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -180,6 +185,7 @@ ${areasHtml}
     <div id="fdc-areas"></div>
     <h3 id="fdc-fixhead" style="font-family:'Bebas Neue',sans-serif;font-size:30px;letter-spacing:.04em;margin-top:26px;">FIX THESE FIRST</h3>
     <ol class="fixes" id="fdc-fixes"></ol>
+    <p class="fdc-reply">Want a second opinion? <a id="fdc-mail" href="mailto:hello@griffincreativelab.com">Email us your score</a> and I will tell you what I would fix first.</p>
     <div class="email-box">
       <h3>EMAIL ME THIS</h3>
       <p>We will email your score and the full list of fixes, so you can hand it to your team. One email, not a mailing list.</p>
