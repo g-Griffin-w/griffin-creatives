@@ -240,6 +240,55 @@ function buildStageEmail(stage, { first, companyName, q, fromOutreach }) {
   }
 }
 
+// ---------- Front Door Check follow-up emails (stages 2-5) ----------
+const NICHE_GUIDE_SLUGS = {
+  dentists: { 2: 'dental-missed-call-playbook', 3: 'dental-google-profile-and-reviews', 4: 'dental-recall-emails' },
+  insurance: { 2: 'insurance-missed-call-playbook', 3: 'insurance-google-profile-and-reviews', 4: 'insurance-renewal-emails' },
+};
+function buildNicheStageEmail(stage, { first, q, niche }) {
+  const hi = `Hi ${first || 'there'},\n\n`;
+  const sign = '\n\nGabriel\nGriffin Creative Labs';
+  const dental = niche === 'dentists';
+  const slug = (NICHE_GUIDE_SLUGS[niche] || {})[stage];
+  const url = slug ? `${GUIDE_BASE}${slug}.html${q}` : null;
+  switch (stage) {
+    case 2:
+      return {
+        subject: dental ? 'Free guide: never let a new-patient call go cold' : 'Free guide: never let a quote request go cold',
+        body: hi + (dental
+          ? 'Following up on your Front Door Check. The area most practices lose the most in is the phone: a call comes in at lunch, nobody picks up, and the caller moves on to the next name. This guide has the voicemail, the missed-call text and the callback script, ready to copy.'
+          : 'Following up on your Front Door Check. The area most agencies lose the most in is speed: a call or quote request comes in, nobody gets back in time, and the person moves on. This guide has the voicemail, the missed-call text, the quote acknowledgement and the callback script, ready to copy.') + `\n\n${url}` + sign,
+        cta: { url, label: dental ? 'Read the Missed-Call Playbook' : 'Read the Missed-Call and Quote Playbook' },
+      };
+    case 3:
+      return {
+        subject: 'Free guide: your Google profile and your reviews',
+        body: hi + (dental
+          ? 'Guide 3 is about the first thing a new patient sees: your Google profile. It walks through filling it out, asking for reviews the way Google allows, and replying to every review without revealing anything about a patient.'
+          : 'Guide 3 is about the first thing a new client sees: your Google profile. It walks through filling it out, asking for reviews the way Google allows, and replying to every review without revealing anything about a client or a policy.') + `\n\n${url}` + sign,
+        cta: { url, label: 'Read the Profile and Reviews Guide' },
+      };
+    case 4:
+      return {
+        subject: dental ? 'Free email pack: bring overdue patients back' : 'Free email pack: renewals and quote follow-up',
+        body: hi + (dental
+          ? 'Last guide. Three short emails and a simple calendar to bring overdue patients back, written so they carry no health details.'
+          : 'Last guide. Renewal check-ins and quote follow-ups with the right timing, written to start a conversation, not to quote a rate.') + `\n\n${url}` + sign,
+        cta: { url, label: dental ? 'Read the Recall Email Pack' : 'Read the Renewal Email Pack' },
+      };
+    case 5: {
+      const page = `https://www.griffincreativelab.com${fdc.NICHES[niche].assessmentPage}`;
+      return {
+        subject: 'Want this done for you?',
+        body: hi + `That is the whole free set: the Front Door Check, the missed-call playbook, the Google profile guide and the email pack. Everything in them you can do yourself.\n\nIf you would rather have someone look at your ${fdc.NICHES[niche].whoShort} from the outside and tell you what to fix first, that is the Practice Assessment: a scored review and a ranked 30-day roadmap, $397, about three business days. You can buy it directly or book a quick call first.\n\n${page}` + sign,
+        cta: { url: page, label: 'See the Practice Assessment' },
+      };
+    }
+    default:
+      throw new Error(`unknown niche drip stage ${stage}`);
+  }
+}
+
 // Sends the next stage to one signup and advances its state.
 async function deliverNextStage(signup, { dryRun = false } = {}) {
   const companyName = await getCompanyName(signup);
@@ -247,7 +296,13 @@ async function deliverNextStage(signup, { dryRun = false } = {}) {
   const nextStage = signup.drip_stage + 1;
   // ?lead / ?s let the guide page log who opened it (guide_engagement view).
   const q = signup.outreach_lead_id ? `?lead=${signup.outreach_lead_id}` : `?s=${signup.id}`;
-  const { subject, body, cta } = buildStageEmail(nextStage, { first, companyName, q, fromOutreach: Boolean(signup.outreach_lead_id) });
+  // Front Door Check signups (dentists / insurance) have their own 5-stage flow:
+  // 1 = score email (sent at signup), 2-4 = guides, 5 = the assessment pitch.
+  const isNiche = Boolean(signup.niche && fdc.NICHES[signup.niche]);
+  const { subject, body, cta } = isNiche
+    ? buildNicheStageEmail(nextStage, { first, q, niche: signup.niche })
+    : buildStageEmail(nextStage, { first, companyName, q, fromOutreach: Boolean(signup.outreach_lead_id) });
+  const lastStage = isNiche ? 5 : 6;
 
   if (dryRun) return { email: signup.email, stage: nextStage, subject, body };
 
@@ -256,7 +311,7 @@ async function deliverNextStage(signup, { dryRun = false } = {}) {
     .from('lead_magnet_signups')
     .update({
       drip_stage: nextStage,
-      next_drip_at: nextStage < 6 ? daysFromNow(DRIP_INTERVAL_DAYS) : null,
+      next_drip_at: nextStage < lastStage ? daysFromNow(DRIP_INTERVAL_DAYS) : null,
     })
     .eq('id', signup.id);
   if (updateErr) throw new Error(`supabase update failed: ${updateErr.message}`);
@@ -287,14 +342,14 @@ async function handleFrontDoorSignup(res, { name, email, niche, answers }) {
     if ((count || 0) > INSTANT_DAILY_CAP) sendNow = false;
   } catch { /* keep sending */ }
 
-  const row = { name, email, outreach_lead_id: null, source: 'website', drip_stage: 6, next_drip_at: new Date().toISOString(), niche };
+  // drip_stage 1 = score email sent at signup; the cron sends guides 2-4 and the pitch every 2 days.
+  // If the cap is hit and we skip the email, drip_stage 6 keeps the cron away.
+  const row = { name, email, outreach_lead_id: null, source: 'website', drip_stage: sendNow ? 1 : 6, next_drip_at: daysFromNow(DRIP_INTERVAL_DAYS), niche };
   const { error } = await supabase.from('lead_magnet_signups').insert(row);
   const inserted = !error;
   if (error && error.code === '23505') {
-    // Already on the list. Same niche = already sent, say nothing new.
-    const { data: existing } = await supabase.from('lead_magnet_signups').select('niche').eq('email', email).maybeSingle();
-    if (existing && existing.niche === niche) return res.status(200).json({ ok: true, already: true });
-    await supabase.from('lead_magnet_signups').update({ niche }).eq('email', email);
+    // Already on the list (any flow): do not email again or touch their drip.
+    return res.status(200).json({ ok: true, already: true });
   } else if (error) {
     console.error('front door signup insert failed:', error.message);
     return res.status(500).json({ ok: false, error: 'Something went wrong. Please try again.' });

@@ -5,6 +5,7 @@
 const fs = require('fs');
 const path = require('path');
 const { AREAS, NICHES } = require('../lib/front-door-check');
+const { NICHE_GUIDES } = require('../lib/niche-guides');
 
 const ROOT = path.join(__dirname, '..');
 const home = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
@@ -66,6 +67,11 @@ const CSS = `
 .fdc .next .btns a { display: inline-block; padding: 14px 24px; font-size: 14px; font-weight: 500; letter-spacing: .05em; text-transform: uppercase; text-decoration: none; border-radius: 2px; }
 .fdc .next .buy { background: var(--orange); color: #fff; }
 .fdc .next .book { border: 1px solid var(--border); color: var(--white); }
+.fdc .guides { margin-top: 30px; }
+.fdc .guides h3 { font-family: 'Bebas Neue', sans-serif; font-size: 28px; letter-spacing: .04em; margin-bottom: 8px; }
+.fdc .guides ul { margin-left: 20px; }
+.fdc .guides li { margin-bottom: 8px; }
+.fdc .guides a { color: var(--white); }
 .fdc .fine { margin-top: 26px; font-size: 13px; color: var(--gray); line-height: 1.7; font-weight: 300; }
 @media (max-width: 600px) { .fdc .total { font-size: 76px; } }
 </style>`;
@@ -81,6 +87,7 @@ function page(n) {
       `</section>`;
   }).join('\n');
 
+  const guidesHtml = Object.values(NICHE_GUIDES[Object.keys(NICHES).find((k) => NICHES[k] === n)]).map((g) => `<li><a href="/guides/${g.slug}.html">${esc(g.title.replace(/^The /, ''))}</a></li>`).join('');
   const title = `${n.title} | Griffin Creative Labs`;
   const desc = `A free, 10-minute self-check for ${n.who}: 20 yes/no questions on how you are found, answered, followed up with and booked. Get a score and a fix-first list.`;
   const url = `https://www.griffincreativelab.com/${n.file}`;
@@ -148,7 +155,7 @@ function page(n) {
     fetch('/api/send-starter-kit-drip', { method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ name: ef.name.value, email: ef.email.value, website: ef.website.value, niche: NICHE, answers: lastAnswers }) })
       .then(function (r) { return r.json().catch(function () { return {}; }); })
-      .then(function (d) { if (d && d.ok) { msg.textContent = 'Sent. Check your inbox (and spam) in a minute or two.'; } else { btn.disabled = false; msg.textContent = (d && d.error) || 'Something went wrong. Please try again.'; } })
+      .then(function (d) { if (d && d.ok) { msg.textContent = d.already ? 'You are already on our list, so we have not sent another email. Your score is above.' : 'Sent. Check your inbox (and spam) in a minute or two.'; } else { btn.disabled = false; msg.textContent = (d && d.error) || 'Something went wrong. Please try again.'; } })
       .catch(function () { btn.disabled = false; msg.textContent = 'Something went wrong. Please try again.'; });
   });
 })();
@@ -184,6 +191,7 @@ ${areasHtml}
       </form>
       <div class="msg" id="fdc-msg"></div>
     </div>
+    <div class="guides"><h3>THREE FREE GUIDES TO FIX THE GAPS</h3><ul>${guidesHtml}</ul></div>
     <div class="next">
       <h3>WANT IT DONE PROPERLY?</h3>
       <p>This is a self-check. Our Practice Assessment does it for you: we review your ${n.whoShort} from the outside, score it the same way every time, and hand you a ranked 30-day roadmap. $397, delivered in about 3 business days.</p>

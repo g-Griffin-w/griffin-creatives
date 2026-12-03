@@ -282,6 +282,11 @@ footer p { font-size: 13px; color: #2e2e2e; }
 .fdc .next .btns a { display: inline-block; padding: 14px 24px; font-size: 14px; font-weight: 500; letter-spacing: .05em; text-transform: uppercase; text-decoration: none; border-radius: 2px; }
 .fdc .next .buy { background: var(--orange); color: #fff; }
 .fdc .next .book { border: 1px solid var(--border); color: var(--white); }
+.fdc .guides { margin-top: 30px; }
+.fdc .guides h3 { font-family: 'Bebas Neue', sans-serif; font-size: 28px; letter-spacing: .04em; margin-bottom: 8px; }
+.fdc .guides ul { margin-left: 20px; }
+.fdc .guides li { margin-bottom: 8px; }
+.fdc .guides a { color: var(--white); }
 .fdc .fine { margin-top: 26px; font-size: 13px; color: var(--gray); line-height: 1.7; font-weight: 300; }
 @media (max-width: 600px) { .fdc .total { font-size: 76px; } }
 </style>
@@ -326,6 +331,7 @@ footer p { font-size: 13px; color: #2e2e2e; }
       </form>
       <div class="msg" id="fdc-msg"></div>
     </div>
+    <div class="guides"><h3>THREE FREE GUIDES TO FIX THE GAPS</h3><ul><li><a href="/guides/insurance-missed-call-playbook.html">Missed-Call and Quote-Request Playbook for Insurance Agencies</a></li><li><a href="/guides/insurance-google-profile-and-reviews.html">Google Profile and Reviews Guide for Insurance Agencies</a></li><li><a href="/guides/insurance-renewal-emails.html">Renewal and Quote Follow-Up Email Pack for Insurance Agencies</a></li></ul></div>
     <div class="next">
       <h3>WANT IT DONE PROPERLY?</h3>
       <p>This is a self-check. Our Practice Assessment does it for you: we review your agency from the outside, score it the same way every time, and hand you a ranked 30-day roadmap. $397, delivered in about 3 business days.</p>
@@ -402,7 +408,7 @@ footer p { font-size: 13px; color: #2e2e2e; }
     fetch('/api/send-starter-kit-drip', { method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ name: ef.name.value, email: ef.email.value, website: ef.website.value, niche: NICHE, answers: lastAnswers }) })
       .then(function (r) { return r.json().catch(function () { return {}; }); })
-      .then(function (d) { if (d && d.ok) { msg.textContent = 'Sent. Check your inbox (and spam) in a minute or two.'; } else { btn.disabled = false; msg.textContent = (d && d.error) || 'Something went wrong. Please try again.'; } })
+      .then(function (d) { if (d && d.ok) { msg.textContent = d.already ? 'You are already on our list, so we have not sent another email. Your score is above.' : 'Sent. Check your inbox (and spam) in a minute or two.'; } else { btn.disabled = false; msg.textContent = (d && d.error) || 'Something went wrong. Please try again.'; } })
       .catch(function () { btn.disabled = false; msg.textContent = 'Something went wrong. Please try again.'; });
   });
 })();
