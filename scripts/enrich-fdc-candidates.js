@@ -5,8 +5,9 @@
 const fs = require('fs');
 const E = require('./enrich-emails-from-sites.js');
 const SHARD = parseInt(process.argv[2] || '0', 10), SHARDS = parseInt(process.argv[3] || '1', 10);
-const IN = 'leads-work/outreach/fdc-candidates.json';
-const OUT = SHARDS > 1 ? `leads-work/outreach/fdc-enriched-${SHARD}.json` : 'leads-work/outreach/fdc-enriched.json';
+const IN = process.argv[4] || 'leads-work/outreach/fdc-candidates.json';
+const TAG = process.argv[5] || '';
+const OUT = SHARDS > 1 ? `leads-work/outreach/fdc-enriched${TAG}-${SHARD}.json` : 'leads-work/outreach/fdc-enriched.json';
 const VENDOR = /weomedia\.com|arvory\.com|sesamecommunications|dentalqore|officite|smiles?marketing|pbhs|wixpress|godaddy|squarespace|sentry\.io|example\.com|domain\.com|yourname|email\.com$|2x\.png|\.png|\.jpg/i;
 const CHAIN_TEXT = /(state farm|allstate|farmers insurance|american family insurance|geico|liberty mutual|nationwide|farm bureau|country financial)\b.{0,40}(agent|agency)|(dental support organization|aspen dental|pacific dental services|western dental|gentle dental|heartland dental|smile brands|brightnow)/i;
 (async () => {
