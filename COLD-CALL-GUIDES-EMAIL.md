@@ -38,3 +38,18 @@ Call button: exactly the same orange cell (`#ff4d00`), different text and link.
 3. **Show Gabriel the full draft before every send, every time**, and wait for his OK. Even if he already said "send it", show it first. Never send without that OK.
 4. After sending, update the lead: `first_name`, `reply_received = true`, `next_followup_at = null`, and a note, so automated follow-ups don't also email them.
 5. Send **one** email. Never resend because something looked off; check first.
+
+## Dental practices and insurance agencies (added Dec 4 2026)
+For leads whose `outreach_leads.niche` is `dental_independent` or `insurance_independent`, send the Front Door Check and the three niche guides instead of the outfitter five. Same rules: draft first, button cells with `bgcolor`, call button to `call.html`, show Gabriel before sending, send once, then update the lead.
+
+**Subject:** `[Lead name], the free Front Door Check and 3 guides`
+**Body:** `Hey [lead name], here is the free Front Door Check and the 3 free guides we talked about on the phone. Give me a call or email with any questions!` (no name: `Hey there,`).
+
+Buttons, in order (add `?lead=<outreach_leads.id>` to every link; the guide pages log opens by that id):
+| Button | Dentists | Insurance agencies |
+|---|---|---|
+| Take the Front Door Check | `/front-door-check-dentists.html` | `/front-door-check-insurance-agencies.html` |
+| Read guide 1 | `/guides/dental-missed-call-playbook.html` | `/guides/insurance-missed-call-playbook.html` |
+| Read guide 2 | `/guides/dental-google-profile-and-reviews.html` | `/guides/insurance-google-profile-and-reviews.html` |
+| Read guide 3 | `/guides/dental-recall-emails.html` | `/guides/insurance-renewal-emails.html` |
+All links start with `https://www.griffincreativelab.com`. Then the same orange call button. Optional last line when the call went well: "If you would rather have it done for you, the Practice Assessment is $397." with a button to the assessment section of their niche page (`/dentists.html#assessment` or `/insurance-agencies.html#assessment`).
