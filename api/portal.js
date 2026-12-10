@@ -11,6 +11,7 @@
 //   /api/save-onboarding       onboarding form submit
 //   /api/get-upload-url        onboarding form photo/logo uploads
 //   /api/send-review-requests  daily cron (Bearer CRON_SECRET)
+//   /api/stripe-webhook        Stripe calls this when a client pays (lib/client-brain.js)
 //
 // The handlers live in handlers/ (files in api/ each count as a function).
 // They are required lazily so a request only loads what it needs.
@@ -22,6 +23,7 @@ const LOADERS = {
   'save-onboarding': () => require('../handlers/save-onboarding'),
   'get-upload-url': () => require('../handlers/get-upload-url'),
   'send-review-requests': () => require('../handlers/send-review-requests'),
+  'stripe-webhook': () => require('../handlers/stripe-webhook'),
 };
 
 function actionOf(req) {
