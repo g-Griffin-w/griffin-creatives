@@ -172,6 +172,8 @@ async function maybeSendGuides({ lead, messageId, fromAddr, dryRun, results }) {
     (headers.find((h) => h.name.toLowerCase() === name) || {}).value || '';
 
   if (isAutomated(fromAddr, headers)) return null;
+  // Only answer fresh replies. An old "yes" that turns up late is left for a human.
+  if (Date.now() - Number(msg.internalDate || 0) > 48 * 60 * 60 * 1000) return null;
   if (!wantsGuides(plainBodyOf(msg.payload))) return null;
   if (dryRun) return 'would_send';
 
@@ -222,14 +224,23 @@ module.exports = async (req, res) => {
 
   try {
     // 1. Pull sent leads that haven't been marked as replied yet.
-    const { data: leads, error: fetchError } = await supabase
-      .from('outreach_leads')
-      .select('id,email,first_name,job_title,company_name,company_state,niche,gmail_thread_id,guides_sent_at,phone')
-      .eq('status', 'sent')
-      .eq('reply_received', false);
+    // Supabase returns at most 1000 rows per request, so page through all of them.
+    // Without this, newer leads were never checked and "stop" replies were missed.
+    const leads = [];
+    for (let from = 0; ; from += 1000) {
+      const { data, error: fetchError } = await supabase
+        .from('outreach_leads')
+        .select('id,email,first_name,job_title,company_name,company_state,niche,gmail_thread_id,guides_sent_at,phone')
+        .eq('status', 'sent')
+        .eq('reply_received', false)
+        .order('id', { ascending: false })
+        .range(from, from + 999);
 
-    if (fetchError) {
-      return res.status(500).json({ error: 'Supabase fetch failed', detail: fetchError.message });
+      if (fetchError) {
+        return res.status(500).json({ error: 'Supabase fetch failed', detail: fetchError.message });
+      }
+      leads.push(...(data || []));
+      if (!data || data.length < 1000) break;
     }
 
     // Prospects often reply from a different address than the one we emailed
