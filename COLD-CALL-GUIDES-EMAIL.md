@@ -52,4 +52,4 @@ Buttons, in order (add `?lead=<outreach_leads.id>` to every link; the guide page
 | Read guide 1 | `/guides/dental-missed-call-playbook.html` | `/guides/insurance-missed-call-playbook.html` |
 | Read guide 2 | `/guides/dental-google-profile-and-reviews.html` | `/guides/insurance-google-profile-and-reviews.html` |
 | Read guide 3 | `/guides/dental-recall-emails.html` | `/guides/insurance-renewal-emails.html` |
-All links start with `https://www.griffincreativelab.com`. Then the same orange call button. Optional last line when the call went well: "If you would rather have it done for you, the Practice Assessment is $397." with a button to the assessment section of their niche page (`/dentists.html#assessment` or `/insurance-agencies.html#assessment`).
+All links start with `https://www.griffincreativelab.com`. Then the same orange call button. Optional last line when the call went well: "If you would rather have it done for you, the Starter Assessment is $397." with a button to the assessment section of their niche page (`/dentists.html#assessment` or `/insurance-agencies.html#assessment`).

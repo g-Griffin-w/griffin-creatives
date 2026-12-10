@@ -8,7 +8,7 @@ One agreement per thing we sell, all month to month where the item is monthly. S
 | Growth Plan | $997/mo + $500 setup | month to month |
 | Complete Plan | $1,397/mo + $750 setup | month to month |
 | Google Rank Build | $447/mo | month to month |
-| Practice Assessment | $397 | one time |
+| Starter Assessment | $397 | one time |
 | Deep Assessment | $1,497 | one time |
 | Website Audit | $297 | one time |
 

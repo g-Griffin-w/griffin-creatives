@@ -41,7 +41,7 @@ function world(known, allowLocal = true) {
   w.deps = { ownerEmail: OWNER, allowLocal, findClient: async () => known, saveWork: async (id, work) => { w.saved = work; }, send: async (m) => w.mail.push(m) };
   return w;
 }
-const order = (over = {}) => ({ stripe_session_id: 'cs_test_w', product_key: 'practice_assessment', product_name: 'Practice Assessment', customer_email: 'dana@whitfielddental.example', business_name: 'Whitfield Family Dentistry', niche: 'dental_independent', jobs: brain.jobsFor(brain.PRODUCTS.plink_1Ui6jVRPexrMSOIgCbwpk4PA), ...over });
+const order = (over = {}) => ({ stripe_session_id: 'cs_test_w', product_key: 'practice_assessment', product_name: 'Starter Assessment', customer_email: 'dana@whitfielddental.example', business_name: 'Whitfield Family Dentistry', niche: 'dental_independent', jobs: brain.jobsFor(brain.PRODUCTS.plink_1Ui6jVRPexrMSOIgCbwpk4PA), ...over });
 const job = (w, key) => (w.saved.jobs.find((j) => j.key === key) || {});
 
 let failed = 0;

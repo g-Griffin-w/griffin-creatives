@@ -280,8 +280,8 @@ function buildNicheStageEmail(stage, { first, q, niche }) {
       const page = `https://www.griffincreativelab.com${fdc.NICHES[niche].assessmentPage}`;
       return {
         subject: 'Want this done for you?',
-        body: hi + `That is the whole free set: the Front Door Check, the missed-call playbook, the Google profile guide and the email pack. Everything in them you can do yourself.\n\nIf you would rather have someone look at your ${fdc.NICHES[niche].whoShort} from the outside and tell you what to fix first, that is the Practice Assessment: a scored review and a ranked 30-day roadmap, $397, about three business days. You can buy it directly or book a quick call first.\n\n${page}` + sign,
-        cta: { url: page, label: 'See the Practice Assessment' },
+        body: hi + `That is the whole free set: the Front Door Check, the missed-call playbook, the Google profile guide and the email pack. Everything in them you can do yourself.\n\nIf you would rather have someone look at your ${fdc.NICHES[niche].whoShort} from the outside and tell you what to fix first, that is the Starter Assessment: a scored review and a ranked 30-day roadmap, $397, about three business days. You can buy it directly or book a quick call first.\n\n${page}` + sign,
+        cta: { url: page, label: 'See the Starter Assessment' },
       };
     }
     default:
@@ -368,10 +368,10 @@ async function handleFrontDoorSignup(res, { name, email, niche, answers }) {
         `By area:\n${byArea}\n\n` +
         (fixes ? `Fix these first, weakest area first:\n\n${fixes}\n\n` : `You answered yes to everything, so there is nothing to fix from this list.\n\n`) +
         `If you would like a second pair of eyes on your score, just reply to this email and tell me what you found. I will tell you what I would fix first.\n\n` +
-        `This is a self-check, not our assessment. If you would rather have it done for you, the Practice Assessment is $397: we review your ${n.whoShort} from the outside, score it the same way every time, and hand you a ranked 30-day roadmap.\n\n` +
+        `This is a self-check, not our assessment. If you would rather have it done for you, the Starter Assessment is $397: we review your ${n.whoShort} from the outside, score it the same way every time, and hand you a ranked 30-day roadmap.\n\n` +
         `${url}\n\n` +
         `Gabriel\nGriffin Creative Labs`;
-      await sendEmail({ to: email, subject: `Your Front Door Check score: ${result.total}/100`, body, cta: { url, label: 'See the Practice Assessment' } });
+      await sendEmail({ to: email, subject: `Your Front Door Check score: ${result.total}/100`, body, cta: { url, label: 'See the Starter Assessment' } });
     } catch (err) {
       console.error('front door email failed:', err.message);
       // Remove the row we just added so a retry sends instead of being treated as "already sent".

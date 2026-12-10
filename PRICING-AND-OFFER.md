@@ -6,7 +6,7 @@
 3. Niches: independent dental practices and insurance agencies (brokerages fold in). States: Oregon, California, Hawaii. Hawaii is 2 hours behind Pacific in winter (3 in summer), so Hawaii business hours land at about 11am to 5pm PT.
 
 ## Assessments
-| | **Practice Assessment** | **Deep Assessment** |
+| | **Starter Assessment** | **Deep Assessment** |
 |---|---|---|
 | Starting price | **$397** | **$1,497** |
 | Based on | Public information + a short owner questionnaire | Everything in Practice + owner interview + their own aggregate numbers (counts only, no client or patient records) |

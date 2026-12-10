@@ -39,7 +39,7 @@ function build(nicheKey, g) {
   const toc = g.steps.map((s, i) => `<li><a href="#s${i + 1}">${esc(s.title)}</a></li>`).join('');
   const steps = g.steps.map((s, i) => `<section class="step" id="s${i + 1}"><div class="step-h"><div class="num">${i + 1}</div><h2>${esc(s.title)}</h2></div>${s.blocks.map(renderBlock).join('\n')}</section>`).join('\n\n');
   const check = `<section class="check"><span class="tag">// Check yourself</span><div class="cnt" style="font-family:'DM Mono',monospace;font-size:13px;color:var(--gray)"></div><div class="bar"><i></i></div>${g.check.map((c) => `<label class="chk"><input type="checkbox"><span>${esc(c)}</span></label>`).join('')}</section>`;
-  const cta = `<section class="cta"><span class="tag">// ${esc(g.cta[0])}</span><h2>Let us do it for you, or start with the Practice Assessment.</h2><p>${esc(g.cta[1])}</p><a class="btn" href="${STRIPE_PRACTICE}">Practice Assessment $397</a> <a class="btn ghost" href="${CAL}">Book a Call First</a></section>`;
+  const cta = `<section class="cta"><span class="tag">// ${esc(g.cta[0])}</span><h2>Let us do it for you, or start with the Starter Assessment.</h2><p>${esc(g.cta[1])}</p><a class="btn" href="${STRIPE_PRACTICE}">Starter Assessment $397</a> <a class="btn ghost" href="${CAL}">Book a Call First</a></section>`;
   const pn = `<div class="pn"><a href="${g.next.prev[0]}">&larr; ${esc(g.next.prev[1])}</a><a href="${g.next.next[0]}">${esc(g.next.next[1])} &rarr;</a></div>`;
   const pills = g.pills.map((p) => `<span class="pill">${esc(p[0])}: <b>${esc(p[1])}</b></span>`).join('');
 

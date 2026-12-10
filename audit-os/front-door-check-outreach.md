@@ -22,9 +22,9 @@ I put together a free 10-minute self-check: twenty yes or no questions about how
 
 If you take it, I would love to hear how you scored. Just reply with your result if it is convenient, and I will tell you what I would fix first.
 
-Or, if you would rather skip the self-check and have it done for you: the Practice Assessment is a written review of your business from the outside, scored the same way every time, with a ranked 30-day roadmap of what to fix first. It is $397 and takes about three business days.
+Or, if you would rather skip the self-check and have it done for you: the Starter Assessment is a written review of your business from the outside, scored the same way every time, with a ranked 30-day roadmap of what to fix first. It is $397 and takes about three business days.
 
-[BUTTON: See the Practice Assessment]
+[BUTTON: See the Starter Assessment]
 
 Either way, I hope it saves you some time.
 
@@ -55,7 +55,7 @@ Gabriel
 Griffin Creative Labs · griffincreativelab.com
 
 ## When someone takes the check
-- They can email their score from the result page (a pre-filled message to hello@), or reply to the score email they receive. When a reply comes in, answer by hand with what you would fix first, and offer the Practice Assessment ($397) or a 15-minute call (Buy Now / Book a Call First). Do not pitch the monthly plans until after an assessment.
+- They can email their score from the result page (a pre-filled message to hello@), or reply to the score email they receive. When a reply comes in, answer by hand with what you would fix first, and offer the Starter Assessment ($397) or a 15-minute call (Buy Now / Book a Call First). Do not pitch the monthly plans until after an assessment.
 - If they ask for the score email, they also get guides 2 to 4 every two days, then one assessment pitch.
 
 ## First batch (ready, not queued)

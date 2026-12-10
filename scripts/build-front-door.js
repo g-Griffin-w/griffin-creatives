@@ -200,7 +200,7 @@ ${areasHtml}
     <div class="guides"><h3>THREE FREE GUIDES TO FIX THE GAPS</h3><ul>${guidesHtml}</ul></div>
     <div class="next">
       <h3>WANT IT DONE PROPERLY?</h3>
-      <p>This is a self-check. Our Practice Assessment does it for you: we review your ${n.whoShort} from the outside, score it the same way every time, and hand you a ranked 30-day roadmap. $397, delivered in about 3 business days.</p>
+      <p>This is a self-check. Our Starter Assessment does it for you: we review your ${n.whoShort} from the outside, score it the same way every time, and hand you a ranked 30-day roadmap. $397, delivered in about 3 business days.</p>
       <div class="btns"><a class="buy" href="${STRIPE_PRACTICE}" target="_blank" rel="noopener">Buy Now &rarr;</a><a class="book" href="${CAL}" target="_blank" rel="noopener">Book a Call First &rarr;</a></div>
     </div>
   </section>

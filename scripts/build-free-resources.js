@@ -62,7 +62,7 @@ const sets = SETS.map((s) => `<section class="set">
 ${card(s.check, 'Start here, 10 minutes', true)}
 ${s.guides.map((g, i) => card(g, 'Free guide ' + (i + 1) + ' of 3')).join('\n')}
 </div>
-<p class="next">Want it done for you instead? The <a href="${s.assess}">Practice Assessment is $397</a>, or <a href="${CAL}">book a 15-minute call first</a>.</p>
+<p class="next">Want it done for you instead? The <a href="${s.assess}">Starter Assessment is $397</a>, or <a href="${CAL}">book a 15-minute call first</a>.</p>
 </section>`).join('\n');
 
 const main = `<main class="fr">
