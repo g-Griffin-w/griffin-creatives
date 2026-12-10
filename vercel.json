@@ -26,7 +26,7 @@
   ],
   "routes": [
     {
-      "src": "/api/(connect-mailbox|log-hunters|review-link|save-onboarding|get-upload-url|send-review-requests|stripe-webhook)",
+      "src": "/api/(connect-mailbox|log-hunters|review-link|save-onboarding|get-upload-url|send-review-requests|stripe-webhook|textback-voice|textback-sms|textback-report)",
       "dest": "/api/portal.js?action=$1"
     },
     {

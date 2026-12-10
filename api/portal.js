@@ -12,6 +12,7 @@
 //   /api/get-upload-url        onboarding form photo/logo uploads
 //   /api/send-review-requests  daily cron (Bearer CRON_SECRET)
 //   /api/stripe-webhook        Stripe calls this when a client pays (lib/client-brain.js)
+//   /api/textback-*            missed-call text-back: Twilio webhooks and the client report (lib/textback.js)
 //
 // The handlers live in handlers/ (files in api/ each count as a function).
 // They are required lazily so a request only loads what it needs.
@@ -24,6 +25,9 @@ const LOADERS = {
   'get-upload-url': () => require('../handlers/get-upload-url'),
   'send-review-requests': () => require('../handlers/send-review-requests'),
   'stripe-webhook': () => require('../handlers/stripe-webhook'),
+  'textback-voice': () => require('../handlers/textback'),
+  'textback-sms': () => require('../handlers/textback'),
+  'textback-report': () => require('../handlers/textback'),
 };
 
 function actionOf(req) {
