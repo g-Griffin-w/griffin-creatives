@@ -21,3 +21,6 @@ create table if not exists public.client_orders (
 
 -- Row level security on with no policies: only the server's service key can read or write it.
 alter table public.client_orders enable row level security;
+
+-- Step 2: what the workers produced (website check, draft report, fact check).
+alter table public.client_orders add column if not exists results jsonb;

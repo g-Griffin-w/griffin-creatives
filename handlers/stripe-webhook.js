@@ -5,6 +5,7 @@
 // Needs in Vercel: STRIPE_WEBHOOK_SECRET (from the webhook endpoint created in Stripe), plus the existing
 // SUPABASE_URL, SUPABASE_SERVICE_KEY, GMAIL_CLIENT_ID, GMAIL_CLIENT_SECRET, GMAIL_REFRESH_TOKEN, GMAIL_FROM_EMAIL.
 const brain = require('../lib/client-brain');
+const { runWorkers } = require('../lib/client-workers');
 
 async function readRaw(req) {
   const chunks = [];
@@ -43,6 +44,20 @@ function realDeps() {
     async markWelcome(sessionId, status) {
       await sb.from('client_orders').update({ welcome_status: status }).eq('stripe_session_id', sessionId);
     },
+    // For the workers: what we already know about this client from outreach.
+    async findClient(email) {
+      const cols = 'company_website,company_city,company_name';
+      const exact = await sb.from('outreach_leads').select(cols).ilike('email', email).not('company_website', 'is', null).limit(1);
+      if (exact.data && exact.data[0]) return exact.data[0];
+      if (FREE.test(email)) return null;
+      const domain = email.split('@')[1].replace(/[%_]/g, '');
+      const byDomain = await sb.from('outreach_leads').select(cols).ilike('email', `%@${domain}`).not('company_website', 'is', null).limit(1);
+      return (byDomain.data && byDomain.data[0]) || null;
+    },
+    async saveWork(sessionId, { jobs, results }) {
+      const { error } = await sb.from('client_orders').update({ jobs, results }).eq('stripe_session_id', sessionId);
+      if (error) throw new Error('could not save the work: ' + error.message);
+    },
     async send({ to, subject, text, html }) {
       const raw = buildRawReply({ to, fromEmail: process.env.GMAIL_FROM_EMAIL, fromName: process.env.GMAIL_FROM_NAME, subject, text, html });
       await gmail.users.messages.send({ userId: 'me', requestBody: { raw } });
@@ -60,7 +75,18 @@ function makeHandler(depsFactory, secretOf = () => process.env.STRIPE_WEBHOOK_SE
     let event;
     try { event = JSON.parse(raw); } catch { return res.status(400).json({ error: 'Bad JSON' }); }
     try {
-      const result = await brain.handlePayment(event, depsFactory());
+      const deps = depsFactory();
+      const { order, ...result } = await brain.handlePayment(event, deps);
+      // A new order: start the workers now. If they fail, the order and welcome email already went through,
+      // so tell Gabriel and still answer Stripe with success (a retry would only be ignored as a duplicate).
+      if (order && deps.findClient && deps.saveWork) {
+        try {
+          result.workers = await runWorkers(order, deps);
+        } catch (err) {
+          console.error('workers failed:', err.message);
+          await deps.send({ to: deps.ownerEmail, subject: 'The workers failed on a new order', text: `Order ${order.stripe_session_id} (${order.business_name || order.customer_email}) was saved, but the workers stopped: ${err.message}`, html: `<p>An order was saved, but the workers stopped. Ask Claude to run them again.</p>` }).catch(() => {});
+        }
+      }
       return res.status(200).json({ received: true, ...result });
     } catch (err) {
       console.error('stripe-webhook failed:', err.message);
