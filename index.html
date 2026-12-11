@@ -125,6 +125,7 @@ nav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; padding: 20px 40p
 
 /* ADD-ONS */
 .addons-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); margin-top: 48px; }
+.addons-grid .addon:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .addon { background: var(--black); padding: 28px; }
 .addon h4 { font-size: 15px; font-weight: 500; margin-bottom: 6px; }
 .addon p { font-size: 13px; color: var(--gray); font-weight: 300; line-height: 1.6; margin-bottom: 14px; }
@@ -250,7 +251,6 @@ footer p { font-size: 13px; color: #2e2e2e; }
 .deliver-grid.four { grid-template-columns: repeat(4, 1fr); }
 @media(max-width: 1100px) { .deliver-grid.four { grid-template-columns: repeat(2, 1fr); } }
 @media(max-width: 900px) { .deliver-grid.four { grid-template-columns: 1fr; } .two-up { grid-template-columns: 1fr; } .niche-links { grid-template-columns: 1fr; } }
-@media(min-width: 901px) { .deliver-grid.four .deliver-card:last-child:nth-child(4n+3) { grid-column: span 2; } }
 </style>
 </head>
 <body>
@@ -286,7 +286,7 @@ footer p { font-size: 13px; color: #2e2e2e; }
   </div>
 </section>
 
-<div class="ticker"><div class="ticker-inner"><span class="ticker-item">Starter Assessment <span>✦</span></span><span class="ticker-item">30-Day Roadmap <span>✦</span></span><span class="ticker-item">90-Day Roadmap <span>✦</span></span><span class="ticker-item">Website Audit <span>✦</span></span><span class="ticker-item">Google Rank Build <span>✦</span></span><span class="ticker-item">Review Requests <span>✦</span></span><span class="ticker-item">Starter Assessment <span>✦</span></span><span class="ticker-item">30-Day Roadmap <span>✦</span></span><span class="ticker-item">90-Day Roadmap <span>✦</span></span><span class="ticker-item">Website Audit <span>✦</span></span><span class="ticker-item">Google Rank Build <span>✦</span></span><span class="ticker-item">Review Requests <span>✦</span></span></div></div>
+<div class="ticker"><div class="ticker-inner"><span class="ticker-item">Starter Assessment <span>✦</span></span><span class="ticker-item">30-Day Roadmap <span>✦</span></span><span class="ticker-item">90-Day Roadmap <span>✦</span></span><span class="ticker-item">Website Audit <span>✦</span></span><span class="ticker-item">Google Rank Build <span>✦</span></span><span class="ticker-item">Review Requests <span>✦</span></span><span class="ticker-item">Missed-Call Text-Back <span>✦</span></span><span class="ticker-item">Starter Assessment <span>✦</span></span><span class="ticker-item">30-Day Roadmap <span>✦</span></span><span class="ticker-item">90-Day Roadmap <span>✦</span></span><span class="ticker-item">Website Audit <span>✦</span></span><span class="ticker-item">Google Rank Build <span>✦</span></span><span class="ticker-item">Review Requests <span>✦</span></span><span class="ticker-item">Missed-Call Text-Back <span>✦</span></span></div></div>
 
 <div id="path" class="section" style="padding-bottom:40px;"><span class="sec-tag">// The Path</span><h2 class="sec-title">FROM SEARCH<br>TO BOOKED.</h2><p style="font-size:17px;color:var(--gray);max-width:620px;font-weight:300;line-height:1.7;">Every customer takes the same five steps. A leak at any one of them costs you business, and most owners only ever see the last step. The assessment follows the whole path.</p><div class="path"><div class="path-node"><div class="path-dot">1</div><div><h4>Searches</h4><p>They look for a dentist or an agent near them.</p></div></div><div class="path-node"><div class="path-dot">2</div><div><h4>Finds you</h4><p>Your Google listing and site show up and say what you do.</p></div></div><div class="path-node"><div class="path-dot">3</div><div><h4>Reaches you</h4><p>One tap to call, book or ask for a quote.</p></div></div><div class="path-node"><div class="path-dot">4</div><div><h4>Hears back</h4><p>Someone answers, or a text goes back right away.</p></div></div><div class="path-node"><div class="path-dot">5</div><div><h4>Comes back</h4><p>Reminders and renewals bring them back.</p></div></div></div></div>
 
@@ -359,8 +359,9 @@ footer p { font-size: 13px; color: #2e2e2e; }
     <div class="deliver-card"><div class="deliver-num">03</div><h3>Review Requests &amp; Replies</h3><p>A steady, honest way to ask happy customers for reviews, plus replies drafted for you to approve.</p></div>
     <div class="deliver-card"><div class="deliver-num">04</div><h3>Automated Email Sequences</h3><p>Written, reviewed and running: follow-ups and reminders that go out without anyone having to remember.</p></div>
     <div class="deliver-card"><div class="deliver-num">05</div><h3>Google Rank Build</h3><p>Steady work to help you show up higher for the local searches your customers run: your profile, your pages, your listings and your reviews, with a monthly report of where you stand.</p></div>
-    <div class="deliver-card"><div class="deliver-num">06</div><h3>Website Changes</h3><p>We work through the fix list from your website audit: a set number of hours a month of real changes to your site, on the Complete plan.</p></div>
-    <div class="deliver-card"><div class="deliver-num">07</div><h3>Monthly Scorecard</h3><p>One page every month: what we did, what changed, where you show up, and what's next. No jargon, no padding.</p></div>
+    <div class="deliver-card"><div class="deliver-num">06</div><h3>Missed-Call Text-Back</h3><p>When you miss a call, the caller gets a text right away saying you'll call them back, and you get an email with their number. The text says it is automated, and they can reply STOP.</p><span class="deliver-tag">Pilot</span></div>
+    <div class="deliver-card"><div class="deliver-num">07</div><h3>Website Changes</h3><p>We work through the fix list from your website audit: a set number of hours a month of real changes to your site, on the Complete plan.</p></div>
+    <div class="deliver-card"><div class="deliver-num">08</div><h3>Monthly Scorecard</h3><p>One page every month: what we did, what changed, where you show up, and what's next. No jargon, no padding.</p></div>
   </div>
 
   <div class="pricing-grid" style="margin-top:56px;">
@@ -379,12 +380,13 @@ footer p { font-size: 13px; color: #2e2e2e; }
     </div>
     <div class="price-card featured">
       <div class="price-name">Growth</div>
-      <div class="price-desc">Foundation, plus local ranking work.</div>
+      <div class="price-desc">Rank higher, and text back the calls you miss.</div>
       <div class="price-amount">$997<span>/mo</span></div>
       <div class="price-period">+ $500 setup, includes a website audit · Month to month</div>
       <ul class="price-features">
         <li class="highlight">Everything in Foundation</li>
         <li class="highlight">Google Rank Build</li>
+        <li class="highlight">Missed-call text-back</li>
         <li>Two automated email sequences</li>
         <li>Monthly scorecard</li>
       </ul>
@@ -407,8 +409,9 @@ footer p { font-size: 13px; color: #2e2e2e; }
   <div class="addons-grid">
     <div class="addon"><h4>Website Audit (on its own)</h4><p>A full page-by-page audit of your website with a ranked fix list and a short walkthrough call. Not ready for a full assessment? Start here.</p><div class="addon-price">$297<span> one time</span></div><a href="https://buy.stripe.com/9B600laoL1PTaMAbnRbII0e" target="_blank" rel="noopener" class="price-btn price-btn-filled">Buy Now &rarr;</a><a href="https://calendly.com/hello-griffincreativelab/15-minute-phone-call" target="_blank" rel="noopener" class="price-btn price-btn-outline">Book a Call First &rarr;</a></div>
     <div class="addon"><h4>Google Rank Build (add to Foundation)</h4><p>Local ranking work on its own, added to any plan that doesn't already include it, with a monthly report of where you show up.</p><div class="addon-price">$447<span> per month</span></div><a href="https://buy.stripe.com/9B6cN7eF13Y12g4gIbbII0f" target="_blank" rel="noopener" class="price-btn price-btn-filled">Buy Now &rarr;</a><a href="https://calendly.com/hello-griffincreativelab/15-minute-phone-call" target="_blank" rel="noopener" class="price-btn price-btn-outline">Book a Call First &rarr;</a></div>
+    <div class="addon"><h4>Missed-Call Text-Back (on its own)</h4><p>When you miss a call, the caller gets a text right away saying you'll call them back, and you get an email with their number. Already included in Growth and Complete.</p><div class="addon-price">$950<span> to start, includes setup. Then $497 per month</span></div><a href="https://calendly.com/hello-griffincreativelab/15-minute-phone-call" target="_blank" rel="noopener" class="price-btn price-btn-filled">Book a Call &rarr;</a></div>
   </div>
-  <p class="small" style="font-size:13px;color:var(--gray);font-weight:300;max-width:720px;margin-top:24px;line-height:1.7;">Nobody can promise a specific Google ranking, and we won't. Local rankings usually take a few months to move, so we track where you show up and report it every month. We only recommend what your assessment supports. Buy now to pay online, or book a call first; if you buy online, Gabriel will email you within one business day to schedule the work. An AI phone receptionist is not available yet; we will offer it only after testing it carefully, and you can ask to be considered.</p>
+  <p class="small" style="font-size:13px;color:var(--gray);font-weight:300;max-width:720px;margin-top:24px;line-height:1.7;">Nobody can promise a specific Google ranking, and we won't. Local rankings usually take a few months to move, so we track where you show up and report it every month. We only recommend what your assessment supports. Buy now to pay online, or book a call first; if you buy online, Gabriel will email you within one business day to schedule the work. Missed-call text-back is a pilot and is tested with you before anything goes live. An AI phone receptionist is not available yet; we will offer it only after testing it carefully, and you can ask to be considered.</p>
 </div>
 
 <div id="how" style="background:var(--card);border-top:1px solid var(--border);padding:100px 40px;">

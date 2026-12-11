@@ -22,6 +22,7 @@
 |---|---|---|
 | **Website Audit** (one time) | **$297** | Full page-by-page audit, ranked fix list, short walkthrough. Entry product for someone not ready for an assessment. Option: credit it toward an assessment booked within 30 days. |
 | **Google Rank Build** (add-on) | **$447/mo** | Local ranking work (profile, pages, listings, reviews) plus a monthly rank report. Included in Growth and Complete. |
+| **Missed-Call Text-Back** (on its own, pilot) | **$950 to start, then $497/mo** | Texts back missed callers and emails you their number. $950 covers setup and the first month. Included in Growth and Complete. |
 Never promise a ranking. Local rankings usually take a few months to move, so we track and report where they show up. Consider a 3-month minimum on Rank Build; the site currently says month to month.
 
 ## Monthly services (pitched after the assessment)

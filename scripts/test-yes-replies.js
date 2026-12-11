@@ -29,11 +29,16 @@ check('already answered: ignored', read(thread('yes', { extra: [msg('c', `Griffi
 check('an old reply is ignored', read(thread('yes', { replyOpts: { at: Date.now() - 72 * 3600e3 } })) === null);
 check('an out-of-office is ignored', read(thread('yes', { replyOpts: { headers: [{ name: 'Auto-Submitted', value: 'auto-replied' }] } })) === null);
 
-for (const p of y.PRODUCTS) {
+for (const p of y.PRODUCTS.filter((x) => x.url)) {
   const m = y.yesEmail(p, { first: 'Scott', niche: 'insurance_independent' });
   check(`${p.name}: email has its own link, a button, no blanks, no booking link`, m.text.includes(p.url) && m.html.includes(`href="${p.url}"`) && !/undefined|null|\[|PASTE/.test(m.text) && !/calendly/.test(m.text + m.html));
 }
-check('everything sends by itself except Growth and Complete', y.PRODUCTS.filter((p) => !p.approved).map((p) => p.key).join() === 'growth,complete');
+check('everything sends by itself except Growth, Complete and texting', y.PRODUCTS.filter((p) => !p.approved).map((p) => p.key).join() === 'growth,complete,textback');
+const TEXTING = 'Missed-call text-back is $950 to start, then $497 a month. Just reply "yes".';
+check('a texting offer is never mistaken for Foundation', y.offeredIn(TEXTING).map((p) => p.key).join() === 'textback', y.offeredIn(TEXTING).map((p) => p.key));
+check('texting priced without the $950 still does not send Foundation', y.offeredIn('Missed-call texting is $497 a month. Reply yes').length === 0);
+check('a Foundation offer still works', y.offeredIn('The Foundation plan is $497 a month. Reply yes').map((p) => p.key).join() === 'foundation');
+check('"yes the texting one" picks texting', read(thread('yes the texting one', { offer: TEXTING }))?.product.key === 'textback');
 check('a business name is not used as a first name', y.firstName(null, 'Protectors Insurance <info@x.com>') === 'there' && y.firstName(null, 'Scott Hanson <s@x.com>') === 'Scott');
 
 function world(t, { paid = false, failSend = false } = {}) {
@@ -61,6 +66,9 @@ function world(t, { paid = false, failSend = false } = {}) {
   w = world(thread('yes', { offer: 'It is $997 a month. Just reply "yes".' }));
   r = await y.run(w.deps);
   check('an unapproved product goes to Gabriel only', r.waiting_for_gabriel === 1 && w.mail.length === 1 && /To: hello@/.test(w.mail[0].raw), r);
+  w = world(thread('yes', { offer: TEXTING }));
+  r = await y.run(w.deps);
+  check('a yes to texting sends the customer nothing and says there is no link yet', r.waiting_for_gabriel === 1 && w.mail.length === 1 && /To: hello@/.test(w.mail[0].raw), r);
   w = world(thread('Yes'), { failSend: true });
   r = await y.run(w.deps);
   check('a failed send is tried again later', r.failed === 1 && w.rows.size === 0, r);
