@@ -80,7 +80,7 @@ const toOwner = (w) => w.mail.filter((m) => m.to === OWNER);
   w = world({ approved: true });
   await post(w, event(session()));
   check('once approved: the client gets exactly one welcome email', toClient(w).length === 1 && toClient(w)[0].to === 'dana@whitfielddental.example');
-  check('the welcome email uses a button and asks about patients', /<a href="https:\/\/calendly[^"]*" style="background:#ff4d00/.test(toClient(w)[0].html) && /patients/.test(toClient(w)[0].text));
+  check('the welcome email asks about patients and has no booking link (that comes with the report)', !/calendly/.test(toClient(w)[0].html + toClient(w)[0].text) && /patients/.test(toClient(w)[0].text) && !/undefined|null/.test(toClient(w)[0].text));
 
   w = world({ approved: true });
   await post(w, event(session({ livemode: false })));

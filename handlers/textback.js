@@ -1,9 +1,10 @@
 // The web addresses for missed-call text-back (routed through api/portal.js: api/ is at Vercel's 12-function limit).
 //   /api/textback-voice   Twilio calls this when a forwarded (missed) call arrives
 //   /api/textback-sms     Twilio calls this when someone texts back
+//   /api/textback-voicemail  Twilio calls this after a caller leaves a message
 //   /api/textback-report  the monthly numbers page for one business (?key=...)
 //
-// Needs in Vercel: TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, plus the existing Supabase and Gmail settings.
+// Needs in Vercel: TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN, plus the existing Anthropic, Supabase and Gmail settings.
 const tb = require('../lib/textback');
 
 const BASE = () => process.env.TEXTBACK_BASE_URL || 'https://www.griffincreativelab.com';
@@ -50,6 +51,21 @@ function realDeps() {
       const raw = buildRawReply({ to, fromEmail: process.env.GMAIL_FROM_EMAIL, fromName: process.env.GMAIL_FROM_NAME, subject, text, html });
       await google.gmail({ version: 'v1', auth }).users.messages.send({ userId: 'me', requestBody: { raw } });
     },
+    async history(clientId, hash, since) {
+      return must(await sb.from('textback_messages').select('direction,body').eq('client_id', clientId).eq('caller_hash', hash).gte('created_at', since.toISOString()).order('id').limit(40));
+    },
+    async remember(clientId, hash, direction, body) {
+      must(await sb.from('textback_messages').insert({ client_id: clientId, caller_hash: hash, direction, body }));
+      must(await sb.from('textback_messages').delete().lt('created_at', new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString()));
+    },
+    async leadSince(clientId, hash, since) {
+      return must(await sb.from('textback_events').select('id').eq('client_id', clientId).eq('caller_hash', hash).eq('action', 'lead').gte('received_at', since.toISOString()).limit(1)).length > 0;
+    },
+    // Twilio gives up after 15 seconds, so one quick try; if it fails the caller gets the plain fallback text.
+    ai: process.env.ANTHROPIC_API_KEY ? (client, history) => {
+      const Anthropic = require('@anthropic-ai/sdk');
+      return require('../lib/textback-ai').nextTurn(client, history, new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY, timeout: 9000, maxRetries: 0 }));
+    } : null,
     async reportData(key) {
       const client = must(await sb.from('textback_clients').select('*').eq('report_key', key).maybeSingle());
       if (!client) return null;
@@ -96,6 +112,18 @@ function makeHandler(depsFactory, tokenOf = () => process.env.TWILIO_AUTH_TOKEN)
     const p = await readForm(req);
     if (!tb.validSignature(token, `${BASE()}/api/${route}`, p, req.headers['x-twilio-signature'])) return res.status(403).json({ error: 'Bad signature' });
 
+    if (route === 'textback-voicemail') {
+      // Twilio calls twice: once when they hang up, then again when the message has been typed up.
+      if (!p.TranscriptionStatus) return xml(res, '<Say>Thanks. Goodbye.</Say><Hangup/>');
+      try {
+        await tb.handleVoicemail({ from: p.From, to: p.To, words: p.TranscriptionText, recording: p.RecordingUrl }, depsFactory());
+      } catch (err) {
+        console.error('textback voicemail failed:', err.message);
+        return res.status(500).json({ error: 'Could not process' });
+      }
+      return xml(res, '');
+    }
+
     if (route === 'textback-sms') {
       try {
         await tb.handleReply({ from: p.From, to: p.To, body: p.Body, sid: p.MessageSid }, depsFactory());
@@ -113,8 +141,10 @@ function makeHandler(depsFactory, tokenOf = () => process.env.TWILIO_AUTH_TOKEN)
     } catch (err) {
       console.error('textback voice failed:', err.message);
     }
-    const say = result.action === 'sent' ? "Sorry we missed your call. We're sending you a text message now." : 'Sorry we missed your call. Please try again soon.';
-    return xml(res, `<Say>${say}</Say><Hangup/>`);
+    if (result.reason === 'no_client') return xml(res, '<Say>Sorry, this number is not taking calls.</Say><Hangup/>');
+    const say = result.action === 'sent' ? "Sorry we missed your call. We're sending you a text message now. You can also leave a message after the tone." : 'Sorry we missed your call. Please leave a message after the tone.';
+    const after = `${BASE()}/api/textback-voicemail`;
+    return xml(res, `<Say>${say}</Say><Record maxLength="120" playBeep="true" action="${after}" transcribe="true" transcribeCallback="${after}"/><Hangup/>`);
   };
 }
 
