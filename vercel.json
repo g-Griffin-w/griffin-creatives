@@ -16,6 +16,10 @@
       "use": "@vercel/static"
     },
     {
+      "src": "forms/*.pdf",
+      "use": "@vercel/static"
+    },
+    {
       "src": "robots.txt",
       "use": "@vercel/static"
     },
