@@ -1,3 +1,5 @@
+# SUPERSEDED Dec 11 2026 (v3). Gabriel: there is no free offer right now. Live wording is in lib/fdc-outreach.js and sells ONLY the $397 Starter Assessment (day 0: assessment + example report buttons; day 4: example report; day 8: assessment, last note). Subjects: A 'A business assessment for {Agency}', B '{Agency}: where are you losing new clients?'. The text below is the old v2 (free scorecard) kept for history only.
+
 # Cold email v2. Approved by Gabriel and switched on Dec 11 2026. Code: lib/fdc-outreach.js. Tests: node scripts/test-fdc-outreach.js
 
 Why: about 200 automatic emails went out Dec 4 to Dec 11 with the v1 wording and none got a positive reply (2 said "stop", 1 was an auto-reply). v1 opens with who we are, not with their problem, has two asks (check, then $397), and gives no proof. v2 opens with one question about how a new customer sees them (Google, website, reaching them, follow-up), offers one free thing, and shows a finished example with dollars.
