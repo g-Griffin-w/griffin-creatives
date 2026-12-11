@@ -34,9 +34,9 @@ for (const p of y.PRODUCTS.filter((x) => x.url)) {
   check(`${p.name}: email has its own link, a button, no blanks, no booking link`, m.text.includes(p.url) && m.html.includes(`href="${p.url}"`) && !/undefined|null|\[|PASTE/.test(m.text) && !/calendly/.test(m.text + m.html));
 }
 check('everything sends by itself except Growth, Complete and texting', y.PRODUCTS.filter((p) => !p.approved).map((p) => p.key).join() === 'growth,complete,textback');
-const TEXTING = 'Missed-call text-back is $950 to start, then $497 a month. Just reply "yes".';
-check('a texting offer is never mistaken for Foundation', y.offeredIn(TEXTING).map((p) => p.key).join() === 'textback', y.offeredIn(TEXTING).map((p) => p.key));
-check('texting priced without the $950 still does not send Foundation', y.offeredIn('Missed-call texting is $497 a month. Reply yes').length === 0);
+const TEXTING = 'The missed-call text assistant is $799 to start, then $299 a month. Just reply "yes".';
+check('a texting offer is only ever read as texting', y.offeredIn(TEXTING).map((p) => p.key).join() === 'textback', y.offeredIn(TEXTING).map((p) => p.key));
+check('the $297 Website Audit is not mistaken for texting', y.offeredIn('It is $297. Reply yes').map((p) => p.key).join() === 'website_audit');
 check('a Foundation offer still works', y.offeredIn('The Foundation plan is $497 a month. Reply yes').map((p) => p.key).join() === 'foundation');
 check('"yes the texting one" picks texting', read(thread('yes the texting one', { offer: TEXTING }))?.product.key === 'textback');
 check('a business name is not used as a first name', y.firstName(null, 'Protectors Insurance <info@x.com>') === 'there' && y.firstName(null, 'Scott Hanson <s@x.com>') === 'Scott');
