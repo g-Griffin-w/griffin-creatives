@@ -9,10 +9,12 @@ const fdcOut = require('../lib/fdc-outreach');
 // ============================================================
 // Daily send volume. Override via Vercel env OUTREACH_BATCH_SIZE (no redeploy
 // needed after env change — just redeploy once to pick up this code).
-// Ramp plan: 25 → 40 → 50/day, one bump per week, watch bounce/spam signals.
+// Gabriel raised this from 25 to 50 on Dec 11 2026 (the old plan was 25 → 40 → 50, one bump a week).
+// Watch bounces and "stop" replies; if bounces pass about 3% in a day, set OUTREACH_BATCH_SIZE back down.
+// The 9am run sends about 25 before its time budget ends, and the 1pm run tops up the rest.
 const BATCH_SIZE = Math.max(
   1,
-  Math.min(100, parseInt(process.env.OUTREACH_BATCH_SIZE, 10) || 25),
+  Math.min(100, parseInt(process.env.OUTREACH_BATCH_SIZE, 10) || 50),
 );
 const DELAY_MS_MIN = 5000;
 const DELAY_MS_MAX = 15000;
@@ -650,7 +652,7 @@ module.exports = async (req, res) => {
   const dryRun = req.query?.dry_run === '1';
 
   // Optional: ?limit=N caps the batch size (useful for fast dry-run tests).
-  // Defaults to BATCH_SIZE (25). Clamped 1..BATCH_SIZE.
+  // Defaults to BATCH_SIZE (50). Clamped 1..BATCH_SIZE.
   const rawLimit = parseInt(req.query?.limit, 10);
   let batchLimit = Number.isFinite(rawLimit)
     ? Math.max(1, Math.min(BATCH_SIZE, rawLimit))

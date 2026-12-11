@@ -4,7 +4,7 @@ Nothing sends until Gabriel turns it on. Why this replaced the "three things I n
 
 ## How it runs (built Dec 2 2026, switched OFF until approved)
 - Prospects are queued in Supabase `outreach_leads` with niche `dental_independent` or `insurance_independent` (`scripts/queue-fdc-prospects.js`, dry run by default, `--apply` to queue).
-- `api/send-outreach.js` sends up to 25 first emails per day, weekdays at 9am Pacific (cron `0 17 * * 1-5` UTC; a second weekday run at 21:00 UTC only tops up if the first run sent fewer than 25).
+- `api/send-outreach.js` sends up to 50 first emails per day (raised from 25 on Dec 11 2026), weekdays at 9am Pacific (cron `0 17 * * 1-5` UTC; a second weekday run at 21:00 UTC tops up whatever the first run did not finish).
 - `api/send-followups.js` sends the day-4 and day-8 follow-ups in the same thread. Any reply (or "stop") ends the sequence; someone who takes the Front Door Check also ends it.
 - Emails come from `lib/fdc-outreach.js` (fixed text, no AI).
 - Footer: every email ends with the business street address (203 SE 7th St, Sublimity, OR 97385) and a reply-"stop" line, as US commercial-email law requires. Chosen by Gabriel Dec 2 2026. `OUTREACH_MAILING_ADDRESS` in Vercel overrides it (e.g. a PO Box later).
