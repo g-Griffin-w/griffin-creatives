@@ -33,7 +33,7 @@ for (const p of y.PRODUCTS) {
   const m = y.yesEmail(p, { first: 'Scott', niche: 'insurance_independent' });
   check(`${p.name}: email has its own link, a button, no blanks, no booking link`, m.text.includes(p.url) && m.html.includes(`href="${p.url}"`) && !/undefined|null|\[|PASTE/.test(m.text) && !/calendly/.test(m.text + m.html));
 }
-check('only the Starter Assessment sends by itself so far', y.PRODUCTS.filter((p) => p.approved).map((p) => p.key).join() === 'practice_assessment');
+check('everything sends by itself except Growth and Complete', y.PRODUCTS.filter((p) => !p.approved).map((p) => p.key).join() === 'growth,complete');
 check('a business name is not used as a first name', y.firstName(null, 'Protectors Insurance <info@x.com>') === 'there' && y.firstName(null, 'Scott Hanson <s@x.com>') === 'Scott');
 
 function world(t, { paid = false, failSend = false } = {}) {
@@ -58,7 +58,7 @@ function world(t, { paid = false, failSend = false } = {}) {
   check('the next run does not send again', r.sent === 0 && w.mail.length === 2, r);
   w = world(thread('Yes'), { paid: true });
   check('someone who already paid gets nothing', (await y.run(w.deps)).sent === 0 && w.mail.length === 0);
-  w = world(thread('yes the deep one'));
+  w = world(thread('yes', { offer: 'It is $997 a month. Just reply "yes".' }));
   r = await y.run(w.deps);
   check('an unapproved product goes to Gabriel only', r.waiting_for_gabriel === 1 && w.mail.length === 1 && /To: hello@/.test(w.mail[0].raw), r);
   w = world(thread('Yes'), { failSend: true });
