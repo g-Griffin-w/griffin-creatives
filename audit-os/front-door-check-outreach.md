@@ -1,5 +1,7 @@
 # Front Door Check: cold email (one shared draft for dentists and insurance agencies)
 
+> **Dec 11 2026: the email wording below is the OLD v1.** The live wording is v2, see `audit-os/front-door-check-outreach-v2.md` and `lib/fdc-outreach.js`. The sending rules below (queueing, limits, follow-up timing, footer) still apply.
+
 Nothing sends until Gabriel turns it on. Why this replaced the "three things I noticed" email: it makes no claims about the recipient's website, so nothing in it can be wrong.
 
 ## How it runs (built Dec 2 2026, switched OFF until approved)
